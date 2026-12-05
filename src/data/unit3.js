@@ -125,13 +125,22 @@ export const unit3 = {
           tag: 'Short Note - 4M',
           points: [
             {
-              text: '**1. Diphycercal (Protocercal):** Symmetrical tail; vertebral column extends straight to the posterior tip dividing fin equally (e.g., **Dipnoi / Lungfishes**, Cyclostomes).',
+              text: '**Functional Role:** The caudal (tail) fin is the **primary propulsive organ** and rudder in fishes; its internal skeletal support reflects evolutionary grade.',
             },
             {
-              text: '**2. Heterocercal:** Asymmetrical tail; vertebral column bends **upward** into the larger dorsal **epicaudal lobe**, while ventral hypocaudal lobe is smaller (e.g., **Chondrichthyes** — *Scoliodon*, *Acipenser*).',
+              text: '**1. Diphycercal (Protocercal) Tail:** Primitive, both externally and internally **symmetrical**; vertebral column extends straight to the posterior tip, dividing the fin into equal dorsal and ventral lobes (e.g., **Dipnoi / Lungfishes** like *Protopterus*, **Cyclostomes** like *Petromyzon*, *Latimeria*).',
             },
             {
-              text: '**3. Homocercal:** Externally symmetrical, but internally the terminal **urostyle** bends upward into the upper lobe (e.g., most **Teleosts** — *Labeo*, *Catla*).',
+              text: '**2. Heterocercal Tail:** Both externally and internally **asymmetrical**; posterior end of vertebral column bends sharply **upward** into the larger dorsal **epicaudal lobe**, while the ventral **hypocaudal lobe** is smaller (e.g., **Chondrichthyes** like *Scoliodon*, Sturgeons *Acipenser*).',
+              subpoints: [
+                '**Hydrodynamics:** Generates **upward lift** at the tail (counteracting sinking in sharks that lack a swim bladder!).',
+              ],
+            },
+            {
+              text: '**3. Hypocercal (Reversed Heterocercal):** Vertebral column bends **downward** into a larger ventral lobe (seen in extinct **Ostracoderms** like *Pteraspis*).',
+            },
+            {
+              text: '**4. Homocercal Tail:** Externally **symmetrical** (equal dorsal & ventral lobes), but **internally asymmetrical** — terminal vertebrae fuse into an upward-tilted **urostyle** with **hypural bones** supporting fin rays (e.g., most advanced **Teleosts** — *Labeo*, *Catla*, *Salmo*).',
             },
           ],
         },
@@ -141,10 +150,21 @@ export const unit3 = {
           tag: 'Short Note - 4M',
           points: [
             {
-              text: '**Catadromous Migration:** Fishes live in **freshwater** and migrate to **sea (marine)** for spawning (e.g., **European/American Eel *Anguilla*** migrates to **Sargasso Sea**, spawns once, and dies; transparent **Leptocephalus larva** drifts back to rivers).',
+              text: '**Definition:** **Diadromous migration** is regular, cyclic movement of fishes between **freshwater and marine** habitats for feeding or breeding, requiring profound **osmoregulatory remodeling** (chloride cells, prolactin, cortisol).',
             },
             {
-              text: '**Anadromous Migration:** Fishes live in **sea** and migrate to **freshwater rivers** to spawn (e.g., **Salmon *Salmo***, **Hilsa *Tenualosa ilisha***).',
+              text: '**1. Catadromous Migration (Freshwater → Sea):** Fishes spend adult feeding life in **freshwater rivers/ponds** and migrate to the **ocean** solely to spawn.',
+              subpoints: [
+                '**Classic Example — Freshwater Eel (*Anguilla anguilla*, *A. rostrata*):** Adult **Yellow eels** transform into **Silver eels** (enlarged eyes, fat reserves, gut degenerates), migrate ~5,000 km to the **Sargasso Sea** (Atlantic), spawn at 400 m depth, and **die (semelparous)**.',
+                '**Larval Return:** Leaf-like transparent **Leptocephalus larva** drifts via Gulf Stream for 1–3 years → metamorphoses into **Glass eel → Elver** and swims back upstream into freshwater.',
+              ],
+            },
+            {
+              text: '**2. Anadromous Migration (Sea → Freshwater):** Fishes grow and mature in **marine waters** and migrate upstream into **freshwater rivers** to spawn.',
+              subpoints: [
+                '**Examples:** **Atlantic/Pacific Salmon (*Salmo*, *Oncorhynchus*)**, **Hilsa (*Tenualosa ilisha*)**, **Lamprey (*Petromyzon*)**, and **Sturgeon (*Acipenser*)**.',
+                '**Homing:** Guided by **olfactory imprinting** of natal stream water chemistry and geomagnetic cues.',
+              ],
             },
           ],
         },
@@ -154,23 +174,45 @@ export const unit3 = {
           tag: 'Short Note - 2M/4M',
           points: [
             {
-              text: '**Protection by Coiling / Nesting:** *Ichthyophis* (female coils around eggs in damp burrows); *Hyla* (builds mud/leaf nests).',
+              text: '**Adaptive Significance:** Amphibians lay soft, shell-less **anamniotic eggs** vulnerable to predators, fungi, and desiccation; parental care dramatically increases offspring survival.',
             },
             {
-              text: '**Carrying on / inside Body:** *Alytes* (**Midwife Toad** — male carries egg strings around hindlegs); *Pipa americana* (**Surinam Toad** — eggs embedded in dorsal skin pockets); *Rhinoderma darwinii* (male broods tadpoles in **vocal sac**).',
+              text: '**1. Selection of Safe Sites & Nests:**',
+              subpoints: [
+                '**Mud / Leaf Nests:** *Hyla faber* (Gladiator frog) builds circular **mud craters** in shallow water; *Rhacophorus* (Tree frog) beats secretions into **foam nests** overhanging water.',
+                '**Burrow Guarding:** *Ichthyophis* (Apoda) **coils its body around eggs** in damp soil burrows until hatching.',
+              ],
+            },
+            {
+              text: '**2. Direct Carrying on or inside Body:**',
+              subpoints: [
+                '**Midwife Toad (*Alytes obstetricans*):** Male winds fertilized **egg strings around his hindlegs**, keeps them moist, and releases tadpoles into water.',
+                '**Surinam Toad (*Pipa americana*):** Eggs sink into spongy **dorsal skin pockets** of female; young emerge as miniature froglets.',
+                '**Darwin’s Frog (*Rhinoderma darwinii*):** Male swallows tadpoles into his **enlarged vocal sac** where they complete metamorphosis.',
+                '**Gastric Brooding (*Rheobatrachus*):** Female broods embryos inside her **stomach** (acid secretion inhibited by **prostaglandin E2**).',
+              ],
             },
           ],
         },
         {
           id: 'u3-reptile-skulls',
-          title: 'Anapsid vs. Diapsid Skull in Reptiles',
+          title: 'Anapsid vs. Diapsid Skull in Reptiles (Temporal Fossae)',
           tag: '2M Distinction',
           points: [
             {
-              text: '**Anapsid Skull:** **No temporal fossae/vacuities** behind the orbit; solid skull roof (e.g., **Order Chelonia** — Turtles & Tortoises).',
+              text: '**Basis of Classification:** Amniote skulls are classified by the number and position of **temporal fossae (vacuities)** — openings behind the orbit that allow **jaw adductor muscles** to bulge and lengthen for a stronger bite.',
             },
             {
-              text: '**Diapsid Skull:** **Two temporal fossae** (supratemporal & infratemporal) on each side behind the orbit (e.g., *Sphenodon*, **Lizards, Snakes, Crocodiles, Birds**).',
+              text: '**1. Anapsid Skull:** **No temporal fossae** behind the orbit; solid continuous dermal skull roof (e.g., **Order Chelonia** — Turtles *Chelone*, Tortoises *Testudo*, and extinct Cotylosaurs).',
+            },
+            {
+              text: '**2. Diapsid Skull:** **Two temporal fossae** on each side behind the orbit — **supratemporal (upper)** and **infratemporal (lower)** separated by postorbital–squamosal bar (e.g., *Sphenodon*, **Crocodiles**, **Lizards & Snakes** [modified diapsid with lost lower/both bars], and **Birds**).',
+            },
+            {
+              text: '**3. Synapsid Skull (Mammalian Line):** **Single lower (lateral) temporal fossa** bounded above by postorbital–squamosal bar (extinct **Pelycosaurs, Therapsids → Mammals**).',
+            },
+            {
+              text: '**4. Parapsid / Euryapsid Skull:** **Single upper temporal fossa** (extinct marine reptiles like **Ichthyosaurs & Plesiosaurs**).',
             },
           ],
         },
@@ -180,10 +222,27 @@ export const unit3 = {
           tag: 'Short Note - 4M',
           points: [
             {
-              text: '**Reptilian Features:** **Teeth** in both jaws, **long bony tail** (20 free caudal vertebrae), **3 clawed digits** on forelimbs, solid non-pneumatic bones, no keel on sternum.',
+              text: '**Discovery & Age:** Discovered in **1861** in **Upper Jurassic (~150 Ma) Solnhofen lithographic limestone** (Bavaria, Germany); crow-sized transitional fossil (**missing link / connecting link**) between **theropod reptiles and birds**.',
             },
             {
-              text: '**Avian Features:** **Feathers** on wings & tail, forelimbs modified into **wings**, **furcula (wishbone)**, **beak**, **opposable hallux** for perching.',
+              text: '**Reptilian Characters (Primitive):**',
+              subpoints: [
+                'Jaws bearing **thecodont conical teeth** (no horny beak).',
+                '**Long, lizard-like bony tail** of ~20 free **caudal vertebrae** (no pygostyle).',
+                'Forelimbs with **3 free digits ending in sharp claws**; solid (non-pneumatic) bones.',
+                '**Flat, keel-less sternum**; **amphicoelous vertebrae**; abdominal ribs (**gastralia**).',
+              ],
+            },
+            {
+              text: '**Avian Characters (Derived):**',
+              subpoints: [
+                'Body covered with **true asymmetrical contour & flight feathers** (remiges on wings, rectrices on tail).',
+                'Forelimbs modified into **wings**; clavicles fused into V-shaped **furcula (wishbone)**.',
+                '**Opposable hallux (1st toe)** on foot for perching; **fused tarsometatarsus**.',
+              ],
+            },
+            {
+              text: '**Evolutionary Significance:** Demonstrates **mosaic evolution** — feathers and flight evolved **before** tooth loss, tail reduction, and keeled sternum.',
             },
           ],
         },
@@ -193,13 +252,29 @@ export const unit3 = {
           tag: 'Long Answer - 8M',
           points: [
             {
-              text: '**Morphological:** Streamlined **spindle-shaped body**, **feathers** (lightweight airfoil + insulation), forelimbs → **wings**, short tail with **rectrices**, mobile neck & beak.',
+              text: '**1. Morphological Adaptations:**',
+              subpoints: [
+                '**Spindle-shaped (streamlined) body** minimizes air resistance; center of gravity lies low and central.',
+                '**Feathers:** Lightweight, waterproof, insulating, interlocking **contour feathers** form broad **wings (airfoils)** and **tail (rectrices for steering/braking)**.',
+                '**Bipedalism & Mobile Neck:** Forelimbs completely freed as **wings**; long flexible **S-shaped neck** + **horny beak** replace hands.',
+              ],
             },
             {
-              text: '**Anatomical / Skeletal:** **Pneumatic bones** (hollow with air spaces), **keeled sternum (carina)** for **pectoralis major & minor** flight muscles, **synsacrum**, **pygostyle**, **furcula**, fusion of carpometacarpus & tarsometatarsus.',
+              text: '**2. Skeletal & Muscular Adaptations (Strength + Lightness):**',
+              subpoints: [
+                '**Pneumatic Bones:** Hollow medullary cavities filled with **air spaces** and internal struts (**trabeculae**).',
+                '**Keeled Sternum (Carina):** Boat-shaped breastbone with deep median **keel** providing attachment for massive **pectoralis major** (downstroke) and **pectoralis minor / supracoracoideus** (upstroke via **triosseal canal** pulley).',
+                '**Rigid Trunk Fusion:** **Synsacrum** (fused thoracic/lumbar/sacral/caudal vertebrae), **pygostyle** (tail-feather support), **furcula** (spring-like wishbone), **carpometacarpus**, and **tibiotarsus/tarsometatarsus**; **uncinate processes** on ribs.',
+              ],
             },
             {
-              text: '**Physiological:** **9 Air Sacs** (double respiration), **4-chambered heart** & high BMR (40–42°C), **absence of urinary bladder** & **single left ovary** (weight reduction).',
+              text: '**3. Physiological & Visceral Weight-Reduction Adaptations:**',
+              subpoints: [
+                '**Respiratory:** Compact lungs + **9 Air Sacs** provide **unidirectional double respiration** for continuous O₂ supply at high altitude.',
+                '**Circulatory & Thermoregulatory:** Large **4-chambered heart**, rapid pulse, high **BMR (40–42°C)**.',
+                '**Weight Reduction:** **No teeth** (replaced by gizzard), **no urinary bladder** (uricotelic semi-solid excreta), **single left ovary & oviduct** in females, **no gall bladder** in pigeons.',
+                '**Sensory & Nervous:** Huge **optic lobes** (acute vision + **pecten**), huge **convoluted cerebellum** (3D flight balance).',
+              ],
             },
           ],
         },

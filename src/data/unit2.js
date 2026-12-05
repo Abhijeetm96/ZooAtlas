@@ -19,13 +19,25 @@ export const unit2 = {
           title: 'General Characteristics & Classification of Cephalochordata',
           points: [
             {
-              text: '**Diagnostic Features:** Exclusively marine, small (5–8 cm), translucent, fish-like; **notochord extends from anterior rostrum to posterior tail** throughout life (hence *Cephalo-chordata*).',
+              text: '**Diagnostic Hallmark:** Exclusively marine, small (5–8 cm), translucent, laterally compressed, **fish-like lancelet**; **notochord extends from anterior tip of rostrum to posterior end of tail** throughout life (hence *Cephalo-chordata*).',
             },
             {
-              text: '**Musculature & Fins:** **V-shaped (<) myotomes** separated by myocommata; median dorsal, ventral, and caudal fins without true fin rays (supported by fin-ray boxes); paired **metapleural folds**.',
+              text: '**Body Plan & Appendages:** Head, cranium, jaws, and paired fins are **absent**; median **dorsal, ventral, and caudal fins** supported by **fin-ray boxes** (not true fin rays); paired ventro-lateral **metapleural folds** stabilize swimming.',
             },
             {
-              text: '**Classification:** Single **Class Leptocardii** (Family Branchiostomidae), e.g., *Branchiostoma lanceolatum* (*Amphioxus*), *Asymmetron*.',
+              text: '**Musculature:** Trunk & tail muscles arranged as **~60 pairs of V-shaped (<) myotomes** separated by connective tissue **myocommata**; left & right myotomes alternate asymmetrically for **lateral undulatory swimming**.',
+            },
+            {
+              text: '**Feeding & Atrium:** **Ciliary filter feeder** with **150–200 pairs of pharyngeal gill slits** protected externally by an **ectoderm-lined atrium** opening via mid-ventral **atriopore**; **endostyle** (thyroid homologue) + **Hatschek’s pit** (pituitary homologue).',
+            },
+            {
+              text: '**Circulation & Excretion:** **Closed** circulatory system **without heart or RBCs/haemoglobin**; **hepatic portal system** present; **~90 pairs of segmental protonephridia with solenocytes** (plus Hatschek’s nephridium & Brown funnels).',
+            },
+            {
+              text: '**Nervous System & Reproduction:** **Dorsal tubular nerve cord** without true brain; **ocelli of Hesse** & **Kölliker’s pit**; **dioecious**, ~26 pairs of **metameric gonads without gonoducts** (gametes shed into atrium → atriopore); **holoblastic radial cleavage**, **enterocoelic coelom**.',
+            },
+            {
+              text: '**Classification:** Single **Class Leptocardii**, Family **Branchiostomidae** — *Branchiostoma lanceolatum* (*Amphioxus*), *B. indicum*, and *Asymmetron* (single row of gonads on right side only).',
             },
           ],
         },
@@ -150,16 +162,36 @@ export const unit2 = {
           tag: 'Long Answer - 15M',
           points: [
             {
-              text: '**Ascidian Tadpole Larva:** Free-swimming, non-feeding, pelagic larva (1.5 mm) displaying **all 4 chordate characters** clearly:',
+              text: '**Definition (`[2M]`):** **Retrogressive metamorphosis** is a developmental transformation in which an **active, free-swimming, advanced chordate larva** degenerates into a **sessile, simple, invertebrate-like adult** by losing its notochord, dorsal nerve cord, tail, and sense organs.',
+            },
+            {
+              text: '**Ascidian Tadpole Larva (1.5 mm):** Free-swimming, non-feeding, **lecithotrophic** pelagic larva showing **all 4 fundamental chordate characters**:',
               subpoints: [
-                '3 anterior **adhesive papillae** for attachment.',
-                'Anterior **sensory vesicle** with **statocyst (otocyst)** and **ocellus (eye)**. ',
-                '**Dorsal hollow nerve cord** extending into tail; **notochord** restricted to **tail** (*Uro-chordata*).',
-                '**Pharyngeal gill slits** (stigmata) + **endostyle**.',
+                '**3 Anterior Adhesive Papillae (Chin Warts):** Ectodermal glandular cones for **attachment** to rocks.',
+                '**Sensory Vesicle:** Enlarged anterior brain vesicle housing a photoreceptive **ocellus (eye)** and gravity-sensing **statocyst (otocyst)**.',
+                '**Dorsal Hollow Nerve Cord:** Extends from sensory vesicle into tail (**visceral ganglion** at base of tail).',
+                '**Notochord (Urochord):** Rigid rod of vacuolated cells **restricted solely to the tail**, flanked by **striated caudal muscle bands**.',
+                '**Pharynx & Gut:** **6 pairs of gill stigmata**, **endostyle**, **atrium**, **rudimentary gut** (mouth closed by test membrane), and **pericardium/heart**.',
               ],
             },
             {
-              text: '**Retrogressive Metamorphosis:** Transformation of an **active, advanced chordate larva** into a **sessile, degenerate adult** lacking notochord, dorsal nerve cord, tail, and sense organs.',
+              text: '**1. Larval Tropisms & Fixation:** Initially **photopositive & geonegative** (swims to surface for ~3 hours for dispersal), then becomes **photonegative & geopositive**, sinking to settle head-down on a shaded rock using **adhesive papillae**.',
+            },
+            {
+              text: '**2. Retrogressive (Degenerative) Changes:**',
+              subpoints: [
+                '**Tail, caudal muscles, and notochord** undergo **autolysis & phagocytosis** by test cells and are completely **resorbed**.',
+                '**Hollow dorsal nerve cord** shrinks into a **solid cerebral ganglion**.',
+                '**Ocellus, statocyst, and adhesive papillae** degenerate completely.',
+              ],
+            },
+            {
+              text: '**3. Progressive (Adult Specialization) Changes:**',
+              subpoints: [
+                'Rapid differential growth between attachment point and mouth rotates the visceral mass through **180°**, bringing **branchial & atrial siphons** to the free upper end.',
+                'Point of attachment elongates into the **vascularized foot**.',
+                '**Pharynx** enlarges massively into the **branchial sac** with numerous stigmata; **stomach, liver, pyloric gland, test (tunicin) & hermaphrodite gonads** mature.',
+              ],
             },
           ],
         },

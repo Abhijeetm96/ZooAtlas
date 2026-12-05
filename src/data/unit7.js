@@ -99,13 +99,26 @@ export const unit7 = {
         },
         {
           id: 'u7-ducts',
-          title: 'Evolution of Urinogenital Ducts',
+          title: 'Evolution of Urinogenital Ducts (Wolffian & Müllerian)',
           points: [
             {
-              text: '**Wolffian (Mesonephric) Duct:** In **Anamniote males** (fishes/amphibians), acts as **urogenital duct** (carries both urine & sperm). In **Amniote males** (reptiles/birds/mammals), freed from urine transport (taken over by **ureter**) and becomes **exclusively genital → Vas deferens & Epididymis** (degenerates in females).',
+              text: '**Embryonic Origin:** Primitive **archinephric (pronephric) duct** splits longitudinally in Elasmobranchs (or forms alongside a new groove in tetrapods) into **Wolffian (Mesonephric)** and **Müllerian (Paramesonephric)** ducts.',
             },
             {
-              text: '**Müllerian (Paramesonephric) Duct:** Forms the **Oviduct / Fallopian tube & Uterus** in **females** of all jawed vertebrates (degenerates in males).',
+              text: '**Wolffian (Mesonephric) Duct:**',
+              subpoints: [
+                '**Anamniote Males (Fishes & Amphibians):** Acts as a **common urinogenital duct** carrying **both urine and sperm** (in frogs, sperms enter anterior mesonephric tubules via **vasa efferentia → Bidder’s canal → Wolffian duct**).',
+                '**Anamniote Females:** Carries **only urine**.',
+                '**Amniote Males (Reptiles, Birds, Mammals):** Urine transport is taken over by the new **metanephric ureter**; the Wolffian duct becomes **exclusively genital → Epididymis, Vas deferens, and Seminal vesicle**.',
+                '**Amniote Females:** Degenerates (vestigial remnants: **epoophoron, paroophoron, Gartner’s duct**).',
+              ],
+            },
+            {
+              text: '**Müllerian (Paramesonephric) Duct:**',
+              subpoints: [
+                '**Females (all Gnathostomes):** Forms the **Oviduct / Fallopian tube, Uterus, and upper Vagina** (in **Birds**, only **left oviduct** persists; right degenerates to save weight).',
+                '**Males:** Degenerates completely (vestigial **uterus masculinus / appendix testis** in mammals).',
+              ],
             },
           ],
         },

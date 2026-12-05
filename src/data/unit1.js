@@ -143,19 +143,25 @@ export const unit1 = {
           title: 'Hemichordata: General Characters & Classification',
           points: [
             {
-              text: '**Status:** Exclusively marine, solitary or colonial, **triploblastic, enterocoelomate** deuterostomes; body divided into **Proboscis, Collar, and Trunk**.',
+              text: '**Taxonomic Status:** Originally placed as a subphylum of Chordata (Bateson, 1885) due to supposed "notochord"; now classified as an **independent invertebrate phylum (Hemichordata)** by **Hyman (1959)** & **Van der Horst**.',
             },
             {
-              text: '**Key Features:** **Stomochord** (buccal diverticulum in proboscis, formerly mistaken for notochord), **dorsal & ventral nerve cords** (collar cord hollow in some), **U-shaped pharyngeal gill slits**, open circulation with **dorsal heart vesicle**.',
+              text: '**General Characteristics:** Exclusively **marine**, solitary or colonial, soft-bodied, **vermiform**, unsegmented, **bilaterally symmetrical**, **triploblastic**, and **enterocoelomate** deuterostomes.',
             },
             {
-              text: '**Class 1. Enteropneusta (Acorn Worms):** Solitary, burrowing, worm-like, numerous gill slits, straight gut (e.g., *Balanoglossus*, *Saccoglossus*, *Ptychodera*).',
+              text: '**Body Division:** Distinctly divided into three regions — anterior **Proboscis (Protosome)**, middle **Collar (Mesosome)**, and posterior **Trunk (Metasome)**, housing **protocoel, mesocoel, and metacoel** respectively.',
             },
             {
-              text: '**Class 2. Pterobranchia:** Colonial, tubicolous, U-shaped gut, lophophore with ciliated tentacles, 0–1 pair gill slits (e.g., *Cephalodiscus*, *Rhabdopleura*).',
+              text: '**Diagnostic Organs:** **Stomochord** (short anterior endodermal buccal diverticulum), **U-shaped pharyngeal gill slits** (1 to many pairs), **open circulatory system** with dorsal **heart vesicle**, **proboscis gland (glomerulus)** for excretion, and **intra-epidermal nerve plexus** (hollow collar cord in some).',
             },
             {
-              text: '**Class 3. Planctosphaeroidea:** Known only from large transparent pelagic larva (*Planctosphaera pelagica*) with branched ciliary bands.',
+              text: '**Class 1. Enteropneusta (Acorn / Tongue Worms):** Solitary, burrowing, worm-like; no tentacles/lophophore; numerous pairs of gill slits; straight alimentary canal with terminal anus; **Tornaria larva** (e.g., *Balanoglossus*, *Saccoglossus*, *Ptychodera*, *Harrimania*).',
+            },
+            {
+              text: '**Class 2. Pterobranchia:** Colonial or pseudocolonial, **tubicolous** (secretes coenecium); **U-shaped gut** (anus near mouth); **lophophore** with ciliated tentacles; 0–1 pair of gill slits; asexual budding common (e.g., *Cephalodiscus*, *Rhabdopleura*, *Atubaria*).',
+            },
+            {
+              text: '**Class 3. Planctosphaeroidea:** Known only from a single large (10 mm), transparent, spherical pelagic larva (*Planctosphaera pelagica*) with extensively branched **ciliary bands** and L-shaped gut.',
             },
           ],
         },

@@ -19,10 +19,16 @@ export const unit6 = {
           title: 'Cutaneous Respiration (Skin)',
           points: [
             {
-              text: '**Mechanism:** Gaseous exchange across thin, moist, scaleless, highly vascularized skin.',
+              text: '**Structural Requirements:** Thin, **scaleless, richly vascularized epidermis** kept continuously moist by **mucous glands** (dry keratinized skin of reptiles/birds/mammals cannot perform significant cutaneous gas exchange).',
             },
             {
-              text: '**Examples:** **Amphibians** (*Rana* — vital during **hibernation & aestivation**, accounts for ~30–35% of O₂ uptake; lungless salamanders like *Plethodon* rely 100% on skin + buccopharynx); **Eels** (*Anguilla*) and **Mudskippers** (*Periophthalmus*).',
+              text: '**Amphibia (*Rana*, *Bufo*, Salamanders):** Accounts for **~30–35% of O₂ uptake** and **>75% of CO₂ elimination** in active frogs; becomes the **100% sole mode of respiration during winter hibernation & summer aestivation** in mud.',
+              subpoints: [
+                '**Lungless Salamanders (Family Plethodontidae, e.g., *Plethodon*):** Completely lack lungs and gills as adults — rely **100% on cutaneous + buccopharyngeal respiration**.',
+              ],
+            },
+            {
+              text: '**Fishes & Aquatic Reptiles:** **Eels (*Anguilla*)** absorb up to 60% O₂ through moist skin when migrating over damp land; **Mudskippers (*Periophthalmus*)** and **Soft-shelled turtles (*Trionyx*)** also use vascularized skin/buccopharynx.',
             },
           ],
         },
@@ -47,16 +53,16 @@ export const unit6 = {
           title: 'Pulmonary Respiration (Lungs — Amphibians to Mammals)',
           points: [
             {
-              text: '**Amphibia:** Simple **saccular lungs** with shallow internal septa; **positive-pressure buccal force pumping** (swallowing air; no ribs/diaphragm).',
+              text: '**Amphibia (Positive-Pressure Buccal Force Pump):** Simple **saccular lungs** with shallow septa (lined by simple alveoli). Because amphibians **lack ribs & diaphragm**, they **swallow air** in a 4-stroke cycle: (1) buccal floor lowers, drawing air via nares; (2) glottis opens, lung air exits; (3) nares close, buccal floor rises, forcing fresh air into lungs; (4) glottis closes.',
             },
             {
-              text: '**Reptilia:** Spongy lungs with **internal septa & alveoli** (incomplete partition in snakes — left lung reduced/absent); **negative-pressure aspiration** using **ribs & intercostal muscles**.',
+              text: '**Reptilia (Negative-Pressure Aspiration):** Spongy lungs with **internal septa & honeycomb alveoli** (in snakes, **left lung is reduced/absent** while right lung extends posteriorly as an air sac). Ribs & **intercostal muscles** expand thoracic cavity to draw air in.',
             },
             {
-              text: '**Aves:** Compact, **inelastic** lungs tightly pressed to ribs; bronchi branch into **parabronchi** (air capillaries — **no blind alveoli**); connected to **9 Air Sacs** enabling **unidirectional airflow & Double Respiration**.',
+              text: '**Aves (Parabronchial Lungs + 9 Air Sacs):** Compact, **inelastic** lungs tightly pressed to dorsal ribs; **no blind alveoli** — air flows through open-ended **parabronchi** & **air capillaries** via **cross-current gas exchange**, driven by **9 bellows-like Air Sacs** (**Double Respiration**).',
             },
             {
-              text: '**Mammalia:** Highly elastic, **alveolar lungs** (huge surface area) enclosed in **pleural cavities**; **negative-pressure breathing** driven by **muscular diaphragm** and **intercostal muscles**.',
+              text: '**Mammalia (Alveolar Lungs + Muscular Diaphragm):** Spongy, highly elastic lungs divided into lobes inside **pleural cavities**; bronchioles terminate in **millions of blind alveoli** (lined by **pulmonary surfactant**); **negative-pressure inhalation** driven by dome-shaped **muscular diaphragm** + external intercostals.',
             },
           ],
         },

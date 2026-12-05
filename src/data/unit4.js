@@ -84,10 +84,23 @@ export const unit4 = {
           title: 'Axial & Appendicular Skeleton Overview',
           points: [
             {
-              text: '**Axial Skeleton:** **Skull** (neurocranium + dermatocranium + splanchnocranium), **Vertebral column** (amphicoelous in fishes → procoelous/heterocoelous in birds → acoelous/amphiplatyan in mammals), **Ribs & Sternum** (absent in fishes/snakes; **keeled sternum** in birds).',
+              text: '**1. Skull (3 Components):** **Neurocranium** (chondrocranium/braincase), **Dermatocranium** (dermal roofing bones), and **Splanchnocranium** (visceral arches).',
+              subpoints: [
+                '**Occipital Condyles:** **Monocondylic** (1 median condyle — **Reptilia & Aves**, allows wide head rotation) vs. **Dicondylic** (2 condyles — **Amphibia & Mammalia**, allows nodding).',
+              ],
             },
             {
-              text: '**Appendicular Skeleton:** **Pectoral & Pelvic girdles** + paired fins/pentadactyl limbs.',
+              text: '**2. Vertebral Column (Centra Types):**',
+              subpoints: [
+                '**Amphicoelous:** Concave on both faces (most **Fishes**, caecilians, *Sphenodon*).',
+                '**Procoelous:** Concave anteriorly, convex posteriorly (**Anura** like *Rana*, most **Reptiles**).',
+                '**Opisthocoelous:** Convex anteriorly, concave posteriorly (**Urodeles**, neck of ungulates).',
+                '**Heterocoelous (Saddle-shaped):** Characteristic of **Bird cervical vertebrae** (extreme neck flexibility).',
+                '**Acoelous / Amphiplatyan:** Flat faces with intervertebral discs (**Mammals**; **7 cervical vertebrae** in nearly all mammals from mouse to giraffe!).',
+              ],
+            },
+            {
+              text: '**3. Ribs, Sternum & Appendicular Girdles:** Sternum is **absent in fishes & snakes**; **keeled (carina)** in flying birds; **6-piece** in mammals. **Pectoral girdle** (coracoid + scapula + clavicle; **furcula** in birds) & **Pelvic girdle** (ilium, ischium, pubis; open **pubic symphysis** in birds for egg-laying).',
             },
           ],
         },

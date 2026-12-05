@@ -17,13 +17,13 @@ export const unit8 = {
       pointers: [
         {
           id: 'u8-vesicles',
-          title: 'Primary & Secondary Brain Vesicles',
+          title: 'Primary & Secondary Brain Vesicles, Meninges & Cranial Nerves',
           points: [
             {
               text: '**1. Forebrain (Prosencephalon):** Divides into:',
               subpoints: [
-                '**Telencephalon:** **Olfactory lobes** (rhinencephalon) + **Cerebral hemispheres** (cerebrum, containing **lateral ventricles I & II**).',
-                '**Diencephalon (Thalamencephalon):** Epithalamus (**pineal body**), Thalamus, Hypothalamus (**infundibulum + pituitary**); encloses **3rd ventricle (diocoel)**.',
+                '**Telencephalon:** **Olfactory lobes** (rhinencephalon) + **Cerebral hemispheres** (cerebrum, containing **lateral ventricles I & II** communicating via **Foramina of Monro**).',
+                '**Diencephalon (Thalamencephalon):** Epithalamus (**pineal body** + **anterior choroid plexus**), Thalamus (sensory relay), Hypothalamus (**infundibulum + pituitary**); encloses **3rd ventricle (diocoel)**.',
               ],
             },
             {
@@ -33,11 +33,19 @@ export const unit8 = {
               text: '**3. Hindbrain (Rhombencephalon):** Divides into:',
               subpoints: [
                 '**Metencephalon:** Dorsal **Cerebellum** (coordination & equilibrium) + ventral **Pons Varolii** (mammals only).',
-                '**Myelencephalon:** **Medulla oblongata** (vital autonomic centres); encloses **4th ventricle (metacoel)**.',
+                '**Myelencephalon:** **Medulla oblongata** (cardiac, respiratory & vasomotor centres); encloses **4th ventricle (metacoel)** roofed by **posterior choroid plexus**.',
               ],
             },
             {
-              text: '**Cranial Nerves:** **10 pairs** in **Anamniotes** (Pisces & Amphibia); **12 pairs** in **Amniotes** (Reptilia, Aves & Mammalia — adds XI Spinal Accessory & XII Hypoglossal).',
+              text: '**4. Evolution of Meninges (Protective Membranes):** Single **meninx primitiva** in Fishes → **2 layers** (**dura mater** + **pia-arachnoid**) in Amphibians, Reptiles, Birds → **3 distinct layers** (**Dura mater, Arachnoid mater, Pia mater**) in **Mammals**.',
+            },
+            {
+              text: '**5. Cranial Nerves (10 Pairs in Anamniotes → 12 Pairs in Amniotes):**',
+              subpoints: [
+                '**Sensory:** **I Olfactory**, **II Optic**, **VIII Auditory (Vestibulocochlear)**.',
+                '**Motor:** **III Oculomotor**, **IV Trochlear**, **VI Abducens**, **XI Spinal Accessory** *(amniotes only)*, **XII Hypoglossal** *(amniotes only)*.',
+                '**Mixed:** **V Trigeminal**, **VII Facial**, **IX Glossopharyngeal**, **X Vagus** (longest visceral nerve).',
+              ],
             },
           ],
         },

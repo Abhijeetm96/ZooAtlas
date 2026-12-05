@@ -19,19 +19,19 @@ export const unit5 = {
           title: 'Buccal Cavity, Tongue & Pharynx',
           points: [
             {
-              text: '**Pisces:** Non-muscular, non-protrusible **primary tongue** supported by hyoid; pharynx perforated by **gill slits** (respiratory + feeding).',
+              text: '**Pisces:** Non-muscular, non-protrusible **primary tongue** (hyoid fold lacking intrinsic muscles, bearing sensory papillae/teeth); wide **pharynx** perforated by **4–7 pairs of gill slits** (shared respiratory & digestive passage).',
             },
             {
-              text: '**Amphibia:** **Protrusible sticky tongue** attached anteriorly in frogs/toads for insect capture; **choanae** (internal nares) open into buccal roof.',
+              text: '**Amphibia:** **Protrusible, bifid, sticky tongue** attached **anteriorly** at the jaw symphysis in frogs/toads (*Rana*, *Bufo*) so its free posterior tip flips outward to catch insects; **internal nares (choanae)** open anteriorly into buccal roof.',
             },
             {
-              text: '**Reptilia:** Bifid sensory tongue in snakes/monitor lizards; **sticky projectile tongue** in *Chamaeleon*; **false palate** starts in crocodilians.',
+              text: '**Reptilia:** Diverse tongue adaptations — **bifid retractile sensory tongue** in snakes & monitor lizards (transfers scent molecules to **Jacobson’s / vomeronasal organ**); **sticky projectile tongue** in *Chamaeleon*; **immovable fleshy tongue** in crocodiles; **incomplete false palate** starts in turtles/crocodiles.',
             },
             {
-              text: '**Aves:** Toothless **horny beak (rhamphotheca)**; pointed horny tongue; **palatal folds**; pharynx short without gill slits.',
+              text: '**Aves:** Toothless **horny beak (rhamphotheca)** adapted to diet (seed-cracking, tearing, probing); **narrow, pointed, cornified tongue** with backward-directed papillae; **palatal folds**; short pharynx without gill slits.',
             },
             {
-              text: '**Mammalia:** **Secondary hard & soft palate** completely separates nasal passage from buccal cavity (allows **simultaneous chewing & breathing**); muscular mobile tongue with **taste papillae**.',
+              text: '**Mammalia:** **Secondary palate** (anterior bony **hard palate** + posterior muscular **soft palate** ending in uvula) **completely separates** nasal passage from buccal cavity, allowing **simultaneous chewing/suckling & breathing**; highly muscular **tongue** with **filiform, fungiform, foliate & circumvallate taste papillae**.',
             },
           ],
         },
