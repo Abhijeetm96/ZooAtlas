@@ -14,6 +14,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { UNITS } from './data';
+import { UNIT_EXTRAS } from './data/quizAndSpecs';
 import { Sidebar } from './components/Layout/Sidebar';
 import { TopNav } from './components/Layout/TopNav';
 import { FormattedText } from './components/common/FormattedText';
@@ -25,6 +26,8 @@ import { MnemonicCard } from './components/Interactive/MnemonicCard';
 import { FlashcardDeck } from './components/Interactive/FlashcardDeck';
 import { StepWalkthrough } from './components/Interactive/StepWalkthrough';
 import { InteractiveSimulation } from './components/Interactive/InteractiveSimulation';
+import { QuickSpecCard } from './components/Interactive/QuickSpecCard';
+import { ExamQuizPanel } from './components/Interactive/ExamQuizPanel';
 import { SnakeIdentificationKey } from './components/Interactive/SnakeIdentificationKey';
 import { DentalFormulaExplorer } from './components/Interactive/DentalFormulaExplorer';
 import { AorticArchesExplorer } from './components/Interactive/AorticArchesExplorer';
@@ -169,6 +172,7 @@ export function App() {
 
   const activeUnitIndex = UNITS.findIndex((u) => u.id === activeUnitId);
   const activeUnit = UNITS[activeUnitIndex] || UNITS[0];
+  const unitExtras = UNIT_EXTRAS[activeUnit.id] || {};
 
   const totalTopics = useMemo(
     () => UNITS.reduce((sum, u) => sum + (u.topics?.length || 0), 0),
@@ -452,6 +456,14 @@ export function App() {
 
               <TopicVisuals unit={activeUnit} topicId={activeTopic.id} />
 
+              {unitExtras.quiz?.length > 0 && (
+                <ExamQuizPanel
+                  questions={unitExtras.quiz}
+                  unitTitle={`Unit ${activeUnit.number}`}
+                  videoQuery={unitExtras.videoQuery}
+                />
+              )}
+
               <div className="no-print flex items-center justify-between gap-3">
                 <button
                   type="button"
@@ -512,13 +524,21 @@ export function App() {
                 </p>
               </div>
 
+              {(unitExtras.specs?.length > 0 || unitExtras.videoQuery) && (
+                <QuickSpecCard
+                  specs={unitExtras.specs}
+                  title={unitExtras.specTitle}
+                  videoQuery={unitExtras.videoQuery}
+                />
+              )}
+
               {/* Clean Unit Section Tabs */}
               <div className="no-print flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                 {[
                   { id: 'topics', label: 'Topics & Subtopics', icon: BookOpen },
                   { id: 'visuals', label: 'Diagrams & Virtual Labs', icon: Eye },
                   { id: 'maps', label: 'Mind Maps & Tables', icon: Network },
-                  { id: 'recall', label: 'Mnemonics & Flashcards', icon: Brain },
+                  { id: 'recall', label: 'Quiz, Mnemonics & Flashcards', icon: Brain },
                   { id: 'all', label: 'Full Unit (Print)', icon: Layers },
                 ].map((tab) => {
                   const Icon = tab.icon;
@@ -609,6 +629,13 @@ export function App() {
 
               {(unitTab === 'recall' || unitTab === 'all') && (
                 <div className="space-y-6">
+                  {unitExtras.quiz?.length > 0 && (
+                    <ExamQuizPanel
+                      questions={unitExtras.quiz}
+                      unitTitle={`Unit ${activeUnit.number}`}
+                      videoQuery={unitExtras.videoQuery}
+                    />
+                  )}
                   {activeUnit.mnemonics?.length > 0 && (
                     <div id="unit-mnemonics" className="space-y-3">
                       <h2 className="text-base font-bold text-slate-900 dark:text-white">
