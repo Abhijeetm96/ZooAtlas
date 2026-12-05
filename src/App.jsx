@@ -5,9 +5,13 @@ import {
   GraduationCap,
   Clock,
   CheckCircle2,
-  Layers,
+  Circle,
   ArrowLeft,
   BookOpen,
+  Eye,
+  Network,
+  Brain,
+  Layers,
 } from 'lucide-react';
 import { UNITS } from './data';
 import { Sidebar } from './components/Layout/Sidebar';
@@ -29,12 +33,43 @@ import { BrainComparisonViewer } from './components/Interactive/BrainComparisonV
 const STORAGE_REVISED_KEY = 'zoo_b050502t_revised_topics_v1';
 const STORAGE_DARK_KEY = 'zoo_b050502t_dark_mode_v1';
 
+function parseHashRoute() {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  if (!raw) return { unitId: UNITS[0].id, topicId: null, sectionId: null };
+  const [unitId, topicId = null, sectionId = null] = raw.split('/');
+  const validUnit = UNITS.some((u) => u.id === unitId) ? unitId : UNITS[0].id;
+  return { unitId: validUnit, topicId: topicId || null, sectionId: sectionId || null };
+}
+
+function writeHashRoute(unitId, topicId = null, sectionId = null) {
+  const parts = [unitId];
+  if (topicId) parts.push(topicId);
+  if (sectionId) parts.push(sectionId);
+  const nextHash = `#/${parts.join('/')}`;
+  if (window.location.hash !== nextHash) {
+    window.location.hash = nextHash;
+  }
+}
+
 export function App() {
-  const [activeUnitId, setActiveUnitId] = useState(UNITS[0].id);
-  const [activeTopicId, setActiveTopicId] = useState(null);
-  const [activeSectionId, setActiveSectionId] = useState(null);
-  const [fullUnitMode, setFullUnitMode] = useState(false);
+  const initialRoute = parseHashRoute();
+  const [activeUnitId, setActiveUnitId] = useState(initialRoute.unitId);
+  const [activeTopicId, setActiveTopicId] = useState(initialRoute.topicId);
+  const [activeSectionId, setActiveSectionId] = useState(initialRoute.sectionId);
+  const [unitTab, setUnitTab] = useState('topics'); // 'topics' | 'visuals' | 'maps' | 'recall' | 'all'
   const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const r = parseHashRoute();
+      setActiveUnitId(r.unitId);
+      setActiveTopicId(r.topicId);
+      setActiveSectionId(r.sectionId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   const [darkMode, setDarkMode] = useState(() => {
     try {
@@ -55,15 +90,12 @@ export function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    if (darkMode) root.classList.add('dark');
+    else root.classList.remove('dark');
     try {
       localStorage.setItem(STORAGE_DARK_KEY, String(darkMode));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [darkMode]);
 
@@ -71,7 +103,7 @@ export function App() {
     try {
       localStorage.setItem(STORAGE_REVISED_KEY, JSON.stringify(revisedTopics));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [revisedTopics]);
 
@@ -94,7 +126,6 @@ export function App() {
     [revisedTopics]
   );
 
-  // Flatten all subtopics (sections) in the active unit for Prev/Next Subtopic navigation
   const flatSections = useMemo(() => {
     const list = [];
     for (const t of activeUnit.topics || []) {
@@ -130,47 +161,26 @@ export function App() {
     }));
   };
 
-  const handleSelectUnit = (unitId) => {
-    setActiveUnitId(unitId);
-    setActiveTopicId(null);
-    setActiveSectionId(null);
-    setFullUnitMode(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleSelectTopic = (unitId, topicId) => {
-    setActiveUnitId(unitId);
-    setActiveTopicId(topicId);
-    setActiveSectionId(null);
-    setFullUnitMode(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleSelectSection = (unitId, topicId, sectionId) => {
+  const navigateTo = (unitId, topicId = null, sectionId = null) => {
     setActiveUnitId(unitId);
     setActiveTopicId(topicId);
     setActiveSectionId(sectionId);
-    setFullUnitMode(false);
+    if (!topicId && !sectionId) setUnitTab('topics');
+    writeHashRoute(unitId, topicId, sectionId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectSearchResult = (res) => {
-    setActiveUnitId(res.unitId);
-    setFullUnitMode(false);
     if (res.topicId) {
-      setActiveTopicId(res.topicId);
-      setActiveSectionId(null);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      navigateTo(res.unitId, res.topicId, null);
     } else if (res.section === 'mnemonics') {
+      setActiveUnitId(res.unitId);
       setActiveTopicId(null);
       setActiveSectionId(null);
-      setTimeout(() => {
-        document.getElementById('unit-mnemonics')?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
+      setUnitTab('recall');
+      writeHashRoute(res.unitId);
     } else {
-      setActiveTopicId(null);
-      setActiveSectionId(null);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      navigateTo(res.unitId);
     }
   };
 
@@ -179,9 +189,9 @@ export function App() {
   ).length;
   const unitTotalCount = activeUnit.topics?.length || 0;
 
-  const isFocusedSubtopic = !fullUnitMode && Boolean(activeSectionEntry);
-  const isFocusedTopic = !fullUnitMode && !activeSectionEntry && Boolean(activeTopic);
-  const isUnitOverview = fullUnitMode || (!activeSectionEntry && !activeTopic);
+  const isSubtopicPage = Boolean(activeSectionEntry);
+  const isTopicPage = !activeSectionEntry && Boolean(activeTopic);
+  const isUnitPage = !isSubtopicPage && !isTopicPage;
 
   return (
     <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-slate-950 text-slate-800 dark:text-slate-100">
@@ -191,9 +201,9 @@ export function App() {
         activeTopicId={activeTopicId}
         activeSectionId={activeSectionId}
         revisedTopics={revisedTopics}
-        onSelectUnit={handleSelectUnit}
-        onSelectTopic={handleSelectTopic}
-        onSelectSection={handleSelectSection}
+        onSelectUnit={(uId) => navigateTo(uId)}
+        onSelectTopic={(uId, tId) => navigateTo(uId, tId)}
+        onSelectSection={(uId, tId, sId) => navigateTo(uId, tId, sId)}
         isOpen={sidebarOpen}
         onCloseMobile={() => {
           if (window.innerWidth < 1024) {
@@ -215,13 +225,13 @@ export function App() {
         />
 
         <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-          {/* Breadcrumb & View Mode Bar */}
-          {(isFocusedTopic || isFocusedSubtopic) && (
+          {/* Breadcrumb Bar for Topic / Subtopic pages */}
+          {(isTopicPage || isSubtopicPage) && (
             <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-xs">
               <div className="flex flex-wrap items-center gap-1.5 text-slate-500 dark:text-slate-400">
                 <button
                   type="button"
-                  onClick={() => handleSelectUnit(activeUnit.id)}
+                  onClick={() => navigateTo(activeUnit.id)}
                   className="inline-flex items-center gap-1 font-semibold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
@@ -232,9 +242,9 @@ export function App() {
                     <span>›</span>
                     <button
                       type="button"
-                      onClick={() => handleSelectTopic(activeUnit.id, activeTopic.id)}
+                      onClick={() => navigateTo(activeUnit.id, activeTopic.id)}
                       className={`hover:underline cursor-pointer ${
-                        isFocusedTopic
+                        isTopicPage
                           ? 'font-bold text-slate-900 dark:text-white'
                           : 'font-medium text-slate-600 dark:text-slate-300'
                       }`}
@@ -243,7 +253,7 @@ export function App() {
                     </button>
                   </>
                 )}
-                {isFocusedSubtopic && (
+                {isSubtopicPage && (
                   <>
                     <span>›</span>
                     <span className="font-bold text-slate-900 dark:text-white">
@@ -258,90 +268,104 @@ export function App() {
                 onClick={() => {
                   setActiveTopicId(null);
                   setActiveSectionId(null);
-                  setFullUnitMode(true);
+                  setUnitTab('all');
+                  writeHashRoute(activeUnit.id);
                 }}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer"
               >
                 <Layers className="w-3.5 h-3.5 text-teal-600" />
-                View Full Unit
+                Full Unit Print View
               </button>
             </div>
           )}
 
-          {/* Unit Hero Banner */}
-          <div className="rounded-2xl border border-teal-700/20 dark:border-teal-700/40 bg-gradient-to-br from-teal-800 via-teal-700 to-emerald-800 text-white p-6 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-white/15 text-teal-50 backdrop-blur-xs">
-                <GraduationCap className="w-3.5 h-3.5" />
-                B.Sc. Zoology (Sem V) · Course B050502T
-              </span>
-
-              <div className="flex items-center gap-3 text-xs font-medium text-teal-100">
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5" />
-                  {activeUnit.lectures} Lectures
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  {unitDoneCount}/{unitTotalCount} Revised
-                </span>
-              </div>
-            </div>
-
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-              <FormattedText
-                text={activeUnit.title}
-                className="[&_em]:text-amber-200"
-              />
-            </h1>
-            <p className="mt-1.5 text-sm text-teal-100/95 leading-relaxed max-w-3xl">
-              <FormattedText
-                text={activeUnit.subtitle}
-                className="[&_em]:text-amber-200"
-              />
-            </p>
-          </div>
-
-          {/* MODE 1: FOCUSED SINGLE SUBTOPIC VIEW */}
-          {isFocusedSubtopic && (
+          {/* PAGE 1: DEDICATED SUBTOPIC PAGE */}
+          {isSubtopicPage && (
             <div className="space-y-5">
-              <PointerAccordion
-                key={activeSectionEntry.section.id}
-                topic={{
-                  ...activeSectionEntry.topic,
-                  pointers: [activeSectionEntry.section],
-                }}
-                isRevised={Boolean(revisedTopics[activeSectionEntry.topic.id])}
-                onToggleRevised={toggleRevised}
-                defaultOpen={true}
-                activeSectionId={activeSectionEntry.section.id}
-              />
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+                <div className="px-6 py-5 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-teal-800 to-emerald-800 text-white flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-teal-200">
+                      Unit {activeUnit.number} · <FormattedText text={activeSectionEntry.topic.title} className="[&_em]:text-amber-200" />
+                    </div>
+                    <h1 className="text-xl sm:text-2xl font-bold mt-1">
+                      <FormattedText text={activeSectionEntry.section.title} className="[&_em]:text-amber-200" />
+                    </h1>
+                  </div>
 
-              {/* Prev / Next Subtopic Navigation */}
-              <div className="no-print flex items-center justify-between gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleRevised(activeSectionEntry.topic.id)}
+                    className={`no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                      revisedTopics[activeSectionEntry.topic.id]
+                        ? 'bg-emerald-500 text-white border-emerald-400'
+                        : 'bg-white/15 text-white border-white/25 hover:bg-white/25'
+                    }`}
+                  >
+                    {revisedTopics[activeSectionEntry.topic.id] ? (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        Topic Revised
+                      </>
+                    ) : (
+                      <>
+                        <Circle className="w-3.5 h-3.5" />
+                        Mark Topic Revised
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="p-6">
+                  <ul className="space-y-3 text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                    {(activeSectionEntry.section.points || []).map((pt, pIdx) => {
+                      const text = typeof pt === 'string' ? pt : pt.text;
+                      const subpoints = typeof pt === 'string' ? [] : pt.subpoints || [];
+                      return (
+                        <li key={pIdx} className="flex items-start gap-3">
+                          <span className="mt-2 w-2 h-2 rounded-full bg-teal-600 dark:bg-teal-400 shrink-0" />
+                          <div className="flex-1">
+                            <FormattedText text={text} />
+                            {subpoints.length > 0 && (
+                              <ul className="mt-2 space-y-1.5 pl-4 border-l-2 border-teal-200 dark:border-teal-800/70 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                                {subpoints.map((sub, sIdx) => (
+                                  <li key={sIdx} className="flex items-start gap-2">
+                                    <span className="text-teal-600 dark:text-teal-400 font-bold">›</span>
+                                    <span><FormattedText text={sub} /></span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="no-print flex items-center justify-between gap-3">
                 <button
                   type="button"
                   disabled={activeSectionIndex <= 0}
                   onClick={() => {
                     const prev = flatSections[activeSectionIndex - 1];
-                    if (prev) handleSelectSection(activeUnit.id, prev.topic.id, prev.section.id);
+                    if (prev) navigateTo(activeUnit.id, prev.topic.id, prev.section.id);
                   }}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   Previous Subtopic
                 </button>
-
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                <span className="text-xs text-slate-500 font-medium">
                   Subtopic {activeSectionIndex + 1} of {flatSections.length}
                 </span>
-
                 <button
                   type="button"
                   disabled={activeSectionIndex >= flatSections.length - 1}
                   onClick={() => {
                     const next = flatSections[activeSectionIndex + 1];
-                    if (next) handleSelectSection(activeUnit.id, next.topic.id, next.section.id);
+                    if (next) navigateTo(activeUnit.id, next.topic.id, next.section.id);
                   }}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-40 cursor-pointer"
                 >
@@ -352,8 +376,8 @@ export function App() {
             </div>
           )}
 
-          {/* MODE 2: FOCUSED SINGLE TOPIC VIEW */}
-          {isFocusedTopic && (
+          {/* PAGE 2: DEDICATED TOPIC PAGE */}
+          {isTopicPage && (
             <div className="space-y-5">
               <PointerAccordion
                 key={activeTopic.id}
@@ -364,31 +388,28 @@ export function App() {
                 activeSectionId={activeSectionId}
               />
 
-              {/* Prev / Next Topic Navigation */}
-              <div className="no-print flex items-center justify-between gap-3 pt-2">
+              <div className="no-print flex items-center justify-between gap-3">
                 <button
                   type="button"
                   disabled={activeTopicIndex <= 0}
                   onClick={() => {
                     const prev = activeUnit.topics[activeTopicIndex - 1];
-                    if (prev) handleSelectTopic(activeUnit.id, prev.id);
+                    if (prev) navigateTo(activeUnit.id, prev.id);
                   }}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   Previous Topic
                 </button>
-
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                <span className="text-xs text-slate-500 font-medium">
                   Topic {activeTopicIndex + 1} of {activeUnit.topics.length}
                 </span>
-
                 <button
                   type="button"
                   disabled={activeTopicIndex >= activeUnit.topics.length - 1}
                   onClick={() => {
                     const next = activeUnit.topics[activeTopicIndex + 1];
-                    if (next) handleSelectTopic(activeUnit.id, next.id);
+                    if (next) navigateTo(activeUnit.id, next.id);
                   }}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-40 cursor-pointer"
                 >
@@ -399,72 +420,154 @@ export function App() {
             </div>
           )}
 
-          {/* MODE 3: UNIT OVERVIEW (Topics Index + Interactive Visuals, or Full Unit when toggled) */}
-          {isUnitOverview && (
+          {/* PAGE 3: TABBED UNIT DASHBOARD (Separated cleanly by tabs!) */}
+          {isUnitPage && (
             <>
-              {!fullUnitMode ? (
-                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <BookOpen className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-                      <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                        Topics &amp; Subtopics in Unit {activeUnit.number}
-                      </h2>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setFullUnitMode(true)}
-                      className="no-print text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
-                    >
-                      Expand All Topics on One Page →
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {(activeUnit.topics || []).map((topic) => (
-                      <div
-                        key={topic.id}
-                        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 p-4 space-y-2.5"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => handleSelectTopic(activeUnit.id, topic.id)}
-                          className="text-left text-sm font-bold text-teal-800 dark:text-teal-300 hover:underline cursor-pointer block"
-                        >
-                          <FormattedText text={topic.title} />
-                        </button>
-                        <div className="space-y-1">
-                          {(topic.pointers || []).map((sec) => (
-                            <button
-                              key={sec.id}
-                              type="button"
-                              onClick={() =>
-                                handleSelectSection(activeUnit.id, topic.id, sec.id)
-                              }
-                              className="w-full text-left text-xs text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 flex items-start gap-1.5 py-0.5 cursor-pointer"
-                            >
-                              <span className="text-teal-600 font-bold">›</span>
-                              <span>
-                                <FormattedText text={sec.title} />
-                              </span>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
+              <div className="rounded-2xl border border-teal-700/20 dark:border-teal-700/40 bg-gradient-to-br from-teal-800 via-teal-700 to-emerald-800 text-white p-6 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-white/15 text-teal-50 backdrop-blur-xs">
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    B.Sc. Zoology (Sem V) · Course B050502T
+                  </span>
+                  <div className="flex items-center gap-3 text-xs font-medium text-teal-100">
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" />
+                      {activeUnit.lectures} Lectures
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      {unitDoneCount}/{unitTotalCount} Revised
+                    </span>
                   </div>
                 </div>
-              ) : (
-                <div className="space-y-5">
-                  <div className="no-print flex justify-end">
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
+                  <FormattedText text={activeUnit.title} className="[&_em]:text-amber-200" />
+                </h1>
+                <p className="mt-1.5 text-sm text-teal-100/95 leading-relaxed max-w-3xl">
+                  <FormattedText text={activeUnit.subtitle} className="[&_em]:text-amber-200" />
+                </p>
+              </div>
+
+              {/* Clean Unit Section Tabs */}
+              <div className="no-print flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                {[
+                  { id: 'topics', label: 'Topics & Subtopics', icon: BookOpen },
+                  { id: 'visuals', label: 'Diagrams & Virtual Labs', icon: Eye },
+                  { id: 'maps', label: 'Mind Maps & Tables', icon: Network },
+                  { id: 'recall', label: 'Mnemonics & Flashcards', icon: Brain },
+                  { id: 'all', label: 'Full Unit (Print)', icon: Layers },
+                ].map((tab) => {
+                  const Icon = tab.icon;
+                  const active = unitTab === tab.id;
+                  return (
                     <button
+                      key={tab.id}
                       type="button"
-                      onClick={() => setFullUnitMode(false)}
-                      className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
+                      onClick={() => setUnitTab(tab.id)}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
+                          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-500'
+                      }`}
                     >
-                      ← Back to Unit Overview
+                      <Icon className="w-3.5 h-3.5" />
+                      {tab.label}
                     </button>
-                  </div>
+                  );
+                })}
+              </div>
+
+              {unitTab === 'topics' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {(activeUnit.topics || []).map((topic) => (
+                    <div
+                      key={topic.id}
+                      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-3"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => navigateTo(activeUnit.id, topic.id)}
+                        className="text-left text-base font-bold text-teal-800 dark:text-teal-300 hover:underline cursor-pointer block"
+                      >
+                        <FormattedText text={topic.title} />
+                      </button>
+                      {topic.summary && (
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                          <FormattedText text={topic.summary} />
+                        </p>
+                      )}
+                      <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        {(topic.pointers || []).map((sec) => (
+                          <button
+                            key={sec.id}
+                            type="button"
+                            onClick={() => navigateTo(activeUnit.id, topic.id, sec.id)}
+                            className="w-full text-left text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50/60 dark:hover:bg-teal-950/30 px-2.5 py-1.5 rounded-lg flex items-start gap-2 transition-colors cursor-pointer"
+                          >
+                            <span className="text-teal-600 font-bold">›</span>
+                            <span><FormattedText text={sec.title} /></span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {(unitTab === 'visuals' || unitTab === 'all') && (
+                <div className="space-y-6">
+                  {activeUnit.diagrams?.length > 0 && (
+                    <InteractiveDiagram diagrams={activeUnit.diagrams} />
+                  )}
+                  {activeUnit.simulations?.length > 0 && (
+                    <InteractiveSimulation simulations={activeUnit.simulations} />
+                  )}
+                  {(activeUnit.walkthroughs || []).map((wt) => (
+                    <StepWalkthrough key={wt.id} walkthrough={wt} />
+                  ))}
+                  {activeUnit.hasSnakeKey && <SnakeIdentificationKey />}
+                  {activeUnit.hasDentalExplorer && <DentalFormulaExplorer />}
+                  {activeUnit.hasAorticExplorer && <AorticArchesExplorer />}
+                  {activeUnit.hasBrainViewer && <BrainComparisonViewer />}
+                </div>
+              )}
+
+              {(unitTab === 'maps' || unitTab === 'all') && (
+                <div className="space-y-6">
+                  {activeUnit.mindMaps?.length > 0 && (
+                    <MindMapViewer mindMaps={activeUnit.mindMaps} />
+                  )}
+                  {(activeUnit.comparativeTables || []).map((tbl) => (
+                    <ComparativeTable key={tbl.id} tableData={tbl} />
+                  ))}
+                </div>
+              )}
+
+              {(unitTab === 'recall' || unitTab === 'all') && (
+                <div className="space-y-6">
+                  {activeUnit.mnemonics?.length > 0 && (
+                    <div id="unit-mnemonics" className="space-y-3">
+                      <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                        Exam Memory Hacks &amp; Mnemonics
+                      </h2>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {activeUnit.mnemonics.map((mn) => (
+                          <MnemonicCard key={mn.id} mnemonic={mn} />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {activeUnit.flashcards?.length > 0 && (
+                    <FlashcardDeck
+                      flashcards={activeUnit.flashcards}
+                      unitTitle={`Unit ${activeUnit.number}`}
+                    />
+                  )}
+                </div>
+              )}
+
+              {unitTab === 'all' && (
+                <div className="space-y-5">
                   {(activeUnit.topics || []).map((topic, idx) => (
                     <PointerAccordion
                       key={topic.id}
@@ -472,63 +575,9 @@ export function App() {
                       isRevised={Boolean(revisedTopics[topic.id])}
                       onToggleRevised={toggleRevised}
                       defaultOpen={idx === 0}
-                      activeSectionId={activeSectionId}
                     />
                   ))}
                 </div>
-              )}
-
-              {/* Interactive Mind Maps */}
-              {activeUnit.mindMaps?.length > 0 && (
-                <MindMapViewer mindMaps={activeUnit.mindMaps} />
-              )}
-
-              {/* Interactive Diagrams */}
-              {activeUnit.diagrams?.length > 0 && (
-                <InteractiveDiagram diagrams={activeUnit.diagrams} />
-              )}
-
-              {/* Interactive Simulations */}
-              {activeUnit.simulations?.length > 0 && (
-                <InteractiveSimulation simulations={activeUnit.simulations} />
-              )}
-
-              {/* Step-by-Step Walkthroughs */}
-              {(activeUnit.walkthroughs || []).map((wt) => (
-                <StepWalkthrough key={wt.id} walkthrough={wt} />
-              ))}
-
-              {/* Unit-Specific Interactive Explorers */}
-              {activeUnit.hasSnakeKey && <SnakeIdentificationKey />}
-              {activeUnit.hasDentalExplorer && <DentalFormulaExplorer />}
-              {activeUnit.hasAorticExplorer && <AorticArchesExplorer />}
-              {activeUnit.hasBrainViewer && <BrainComparisonViewer />}
-
-              {/* Comparative Tables */}
-              {(activeUnit.comparativeTables || []).map((tbl) => (
-                <ComparativeTable key={tbl.id} tableData={tbl} />
-              ))}
-
-              {/* Mnemonics */}
-              {activeUnit.mnemonics?.length > 0 && (
-                <div id="unit-mnemonics" className="space-y-3 scroll-mt-20">
-                  <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                    Exam Memory Hacks &amp; Mnemonics
-                  </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {activeUnit.mnemonics.map((mn) => (
-                      <MnemonicCard key={mn.id} mnemonic={mn} />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Active-Recall Flashcards */}
-              {activeUnit.flashcards?.length > 0 && (
-                <FlashcardDeck
-                  flashcards={activeUnit.flashcards}
-                  unitTitle={`Unit ${activeUnit.number}`}
-                />
               )}
             </>
           )}
@@ -540,7 +589,7 @@ export function App() {
               disabled={activeUnitIndex <= 0}
               onClick={() =>
                 activeUnitIndex > 0 &&
-                handleSelectUnit(UNITS[activeUnitIndex - 1].id)
+                navigateTo(UNITS[activeUnitIndex - 1].id)
               }
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
@@ -555,7 +604,7 @@ export function App() {
               disabled={activeUnitIndex >= UNITS.length - 1}
               onClick={() =>
                 activeUnitIndex < UNITS.length - 1 &&
-                handleSelectUnit(UNITS[activeUnitIndex + 1].id)
+                navigateTo(UNITS[activeUnitIndex + 1].id)
               }
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
