@@ -412,6 +412,14 @@ export const unit8 = {
       ],
     },
   ],
+  simulations: [
+    {
+      id: 'sim-brain-enceph',
+      title: 'Vertebrate Brain Stimulus & Encephalization Lab',
+      description: 'Select a sensory or cognitive stimulus to see which brain region dominates and which vertebrate class is most specialized.',
+      type: 'brain-encephalization',
+    },
+  ],
   mnemonics: [
     {
       id: 'mn-u8-vesicles',

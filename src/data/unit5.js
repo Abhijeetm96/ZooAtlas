@@ -518,6 +518,14 @@ export const unit5 = {
       ],
     },
   ],
+  simulations: [
+    {
+      id: 'sim-ruminant-gut',
+      title: 'Ruminant 4-Chambered Stomach & Cud-Chewing Simulator',
+      description: 'Watch the animated food bolus travel through Rumen → Reticulum (cud) → Omasum → Abomasum.',
+      type: 'ruminant-gut',
+    },
+  ],
   mnemonics: [
     {
       id: 'mn-u5-ruminant',
