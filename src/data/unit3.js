@@ -816,6 +816,69 @@ export const unit3 = {
         },
       ],
     },
+    {
+      id: 'diag-bird-migration',
+      title: 'Navigation Mechanisms in Migratory Birds',
+      tabLabel: 'Bird Migration Cues',
+      subtitle: 'Click pins 1–4 to inspect Sun Compass, Star Compass, Geomagnetic Field & Topographical Landmarks',
+      viewBox: '0 0 800 260',
+      svgElements: [
+        // Sky gradient band
+        { tag: 'rect', x: '40', y: '25', width: '720', height: '140', rx: '14', fill: '#E0F2FE', stroke: '#0284C7', strokeWidth: '2' },
+        // Sun
+        { tag: 'circle', cx: '145', cy: '72', r: '26', fill: '#FDE047', stroke: '#CA8A04', strokeWidth: '2.5' },
+        // Stars (night sky patch)
+        { tag: 'rect', x: '310', y: '35', width: '165', height: '75', rx: '10', fill: '#1E1B4B' },
+        { tag: 'circle', cx: '350', cy: '60', r: '4', fill: '#FEF08A' },
+        { tag: 'circle', cx: '390', cy: '50', r: '5', fill: '#FEF08A' },
+        { tag: 'circle', cx: '430', cy: '72', r: '4', fill: '#FEF08A' },
+        // Magnetic field lines
+        { tag: 'path', d: 'M 540 140 Q 620 45 700 140', fill: 'none', stroke: '#E11D48', strokeWidth: '2.5', strokeDasharray: '5 4' },
+        // Bird silhouette
+        { tag: 'path', d: 'M 365 135 Q 395 112 425 135 Q 395 128 365 135 Z', fill: '#0F766E', stroke: '#115E59', strokeWidth: '2' },
+        // Mountains / Coastline landmarks
+        { tag: 'polygon', points: '60,225 160,165 260,225', fill: '#94A3B8', stroke: '#475569', strokeWidth: '2' },
+        { tag: 'path', d: 'M 260 225 Q 480 190 740 225', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2' },
+      ],
+      hotspots: [
+        {
+          id: 'bm-sun',
+          x: 145,
+          y: 72,
+          label: 'Sun Compass',
+          structure: 'Sun Compass & Circadian Clock (Diurnal Migrants)',
+          functionText: 'Birds track the sun’s azimuth while compensating for time of day using an **endogenous circadian clock**.',
+          examRelevance: 'Proved by Kramer’s orientation cage experiments.',
+        },
+        {
+          id: 'bm-stars',
+          x: 390,
+          y: 65,
+          label: 'Star Compass',
+          structure: 'Celestial / Star Compass (Nocturnal Migrants)',
+          functionText: 'Nocturnal songbirds orient by **circumpolar constellations** around the North Star (Polaris).',
+          examRelevance: 'Proved by Sauer’s planetarium experiments.',
+        },
+        {
+          id: 'bm-magnet',
+          x: 620,
+          y: 92,
+          label: 'Geomagnetic Field',
+          structure: 'Magnetoreception (Earth’s Magnetic Field)',
+          functionText: 'Detects magnetic inclination & intensity via **cryptochrome** proteins in the retina and **magnetite** in the beak.',
+          examRelevance: 'Works even under overcast skies.',
+        },
+        {
+          id: 'bm-landmarks',
+          x: 160,
+          y: 195,
+          label: 'Landmarks & Olfaction',
+          structure: 'Topographical Landmarks & Olfactory Map',
+          functionText: 'Coastlines, mountain ranges, river valleys, and **olfactory cues** (e.g., homing pigeons) guide final approach.',
+          examRelevance: 'Combined with **Zugunruhe** (migratory restlessness).',
+        },
+      ],
+    },
   ],
   comparativeTables: [
     {

@@ -33,6 +33,66 @@ import { BrainComparisonViewer } from './components/Interactive/BrainComparisonV
 const STORAGE_REVISED_KEY = 'zoo_b050502t_revised_topics_v1';
 const STORAGE_DARK_KEY = 'zoo_b050502t_dark_mode_v1';
 
+const TOPIC_VISUAL_IDS = {
+  // Unit 1
+  'u1-origin': { diagrams: ['diag-chordate-plan'], sims: ['sim-chordate-fate'], tables: ['u1-comp-chord-nonchord'] },
+  'u1-classification': { mindMaps: ['mm-chordata'] },
+  'u1-hemichordata': { diagrams: ['diag-balanoglossus', 'diag-tornaria', 'diag-balano-ls', 'diag-balano-ts'] },
+  // Unit 2
+  'u2-cephalochordata': { diagrams: ['diag-amphioxus', 'diag-amphioxus-ts', 'diag-amphioxus-circ'], tables: ['u2-comp-proto'] },
+  'u2-urochordata': { diagrams: ['diag-herdmania', 'diag-ascidian-tadpole'], sims: ['sim-herdmania-heart'], walkthroughs: ['wt-retrogressive'] },
+  // Unit 3
+  'u3-classification': { mindMaps: ['mm-pisces', 'mm-amphibia', 'mm-reptilia', 'mm-aves', 'mm-mammalia'] },
+  'u3-snakes': { diagrams: ['diag-snake-fangs', 'diag-snake-scales', 'diag-snake-skull'], walkthroughs: ['wt-snake-bite'], tables: ['u3-comp-snakes'], snakeKey: true },
+  'u3-neoteny': { diagrams: ['diag-axolotl'], sims: ['sim-axolotl'] },
+  'u3-migration': { diagrams: ['diag-bird-migration'] },
+  'u3-dentition': { dentalExplorer: true },
+  // Unit 4
+  'u4-integument': { diagrams: ['diag-mammalian-skin', 'diag-fish-scales', 'diag-feather'], tables: ['u4-comp-integument'] },
+  'u4-skeletal': { diagrams: ['diag-visceral-arches'], sims: ['sim-jaw-ear'], tables: ['u4-comp-jaw-susp'] },
+  // Unit 5
+  'u5-alimentary': { diagrams: ['diag-bird-ruminant', 'diag-spiral-valve'], sims: ['sim-ruminant-gut'], walkthroughs: ['wt-ruminant-cud'], tables: ['u5-comp-digestive'], mindMaps: ['mm-digestive-trends'] },
+  'u5-glands-dentition': { diagrams: ['diag-tooth-attach', 'diag-tooth-ls'] },
+  // Unit 6
+  'u6-comp-resp': { diagrams: ['diag-avian-airsacs', 'diag-gill-types'], sims: ['sim-gill-exchange'], walkthroughs: ['wt-avian-respiration'], tables: ['u6-comp-resp-table'] },
+  'u6-accessory-fish': { diagrams: ['diag-fish-accessory'], mindMaps: ['mm-respiration'] },
+  // Unit 7
+  'u7-circulatory': { diagrams: ['diag-heart-evol'], sims: ['sim-heart-mixing'], walkthroughs: ['wt-heart-evolution'], aorticExplorer: true },
+  'u7-urinogenital': { diagrams: ['diag-mammalian-uteri', 'diag-kidney-succession'], tables: ['u7-comp-kidney'] },
+  // Unit 8
+  'u8-brain-plan': { diagrams: ['diag-brain-ventricles'], mindMaps: ['mm-brain-divisions'] },
+  'u8-brain-comparative': { diagrams: ['diag-mammal-brain-sagittal'], sims: ['sim-brain-enceph'], walkthroughs: ['wt-brain-trends'], tables: ['u8-comp-brain'], brainViewer: true },
+};
+
+function TopicVisuals({ unit, topicId }) {
+  const cfg = TOPIC_VISUAL_IDS[topicId];
+  if (!cfg) return null;
+
+  const diagrams = (unit.diagrams || []).filter((d) => cfg.diagrams?.includes(d.id));
+  const sims = (unit.simulations || []).filter((s) => cfg.sims?.includes(s.id));
+  const walkthroughs = (unit.walkthroughs || []).filter((w) => cfg.walkthroughs?.includes(w.id));
+  const mindMaps = (unit.mindMaps || []).filter((m) => cfg.mindMaps?.includes(m.id));
+  const tables = (unit.comparativeTables || []).filter((t) => cfg.tables?.includes(t.id));
+
+  return (
+    <div className="space-y-5">
+      {diagrams.length > 0 && <InteractiveDiagram diagrams={diagrams} />}
+      {sims.length > 0 && <InteractiveSimulation simulations={sims} />}
+      {walkthroughs.map((wt) => (
+        <StepWalkthrough key={wt.id} walkthrough={wt} />
+      ))}
+      {cfg.snakeKey && <SnakeIdentificationKey />}
+      {cfg.dentalExplorer && <DentalFormulaExplorer />}
+      {cfg.aorticExplorer && <AorticArchesExplorer />}
+      {cfg.brainViewer && <BrainComparisonViewer />}
+      {mindMaps.length > 0 && <MindMapViewer mindMaps={mindMaps} />}
+      {tables.map((tbl) => (
+        <ComparativeTable key={tbl.id} tableData={tbl} />
+      ))}
+    </div>
+  );
+}
+
 function parseHashRoute() {
   const raw = window.location.hash.replace(/^#\/?/, '');
   if (!raw) return { unitId: UNITS[0].id, topicId: null, sectionId: null };
@@ -344,6 +404,8 @@ export function App() {
                 </div>
               </div>
 
+              <TopicVisuals unit={activeUnit} topicId={activeSectionEntry.topic.id} />
+
               <div className="no-print flex items-center justify-between gap-3">
                 <button
                   type="button"
@@ -387,6 +449,8 @@ export function App() {
                 defaultOpen={true}
                 activeSectionId={activeSectionId}
               />
+
+              <TopicVisuals unit={activeUnit} topicId={activeTopic.id} />
 
               <div className="no-print flex items-center justify-between gap-3">
                 <button
