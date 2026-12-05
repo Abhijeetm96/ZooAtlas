@@ -37,6 +37,10 @@ export const unit7 = {
             },
             {
               text: '**Aves & Mammalia (Complete 4-Chambered Heart):** **2 Auricles + 2 completely separated Ventricles**; **no sinus venosus** (absorbed into right auricle as SA node); **no conus arteriosus**; **complete double circulation** (strict separation of oxygenated & deoxygenated blood for endothermy).',
+              subpoints: [
+                '**Valves of Mammalian Heart (`[2M]`):** **Tricuspid valve** (right AV), **Bicuspid / Mitral valve** (left AV), **Pulmonary & Aortic Semilunar valves**, **Eustachian valve** (inferior vena cava), and **Thebesian valve** (coronary sinus).',
+                '**Heart of Lizard vs. Man (`[8M]`):** Lizard has **distinct sinus venosus**, **incomplete interventricular septum** (3.5 chambers, partial mixing), **3 aortic trunks** (left systemic, right systemic, pulmonary), and **ectothermic** slow circulation. Man has **no sinus venosus**, **complete 4 chambers** (zero mixing), **2 trunks** (single left systemic aorta + pulmonary), and **endothermic** high-pressure circulation.',
+              ],
             },
           ],
         },
@@ -49,7 +53,7 @@ export const unit7 = {
               text: '**Embryonic Plan:** 6 pairs of aortic arches (**I–VI**) connect the **ventral aorta** to the paired **dorsal aortae** through the visceral arches.',
             },
             {
-              text: '**Pisces:** Arches **I & II disappear** (in teleosts); **III, IV, V, VI** persist as **4 branchial arches** supplying gills.',
+              text: '**Pisces:** Arches **I & II disappear** (in teleosts); **III, IV, V, VI** persist as **4 branchial arches** supplying gills. *(Note **`[2M]`**: In **Scoliodon**, **5 pairs** of functional aortic arches persist to supply 5 gill pairs!)*',
             },
             {
               text: '**Amphibia:** Arches **I, II, V disappear**; **III → Carotid arch**; **IV → Both Systemic arches**; **VI → Pulmocutaneous arch** (lungs + skin).',

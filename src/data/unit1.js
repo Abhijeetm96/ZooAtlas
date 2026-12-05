@@ -116,8 +116,8 @@ export const unit1 = {
             {
               text: '**Division 1. Agnatha (Jawless Vertebrates):** True jaws & paired appendages absent; single median nostril.',
               subpoints: [
-                '**Class Ostracodermi (Extinct):** Earliest armoured fishes of Ordovician–Devonian (e.g., *Cephalaspis*, *Pteraspis*).',
-                '**Class Cyclostomata:** Circular suctorial mouth, eel-like scaleless body, **Ammocoetes larva** in lamprey (e.g., *Petromyzon* [Lamprey], *Myxine* [Hagfish]).',
+                '**Class Ostracodermi (Extinct — `[2M]`):** Earliest armoured, jawless fishes of Ordovician–Devonian; heavy **dermal bony head-shield**, hypocercal tail, no paired fins (e.g., *Cephalaspis*, *Pteraspis*).',
+                '**Class Cyclostomata (`[2M]`):** Circular **suctorial mouth** without jaws, eel-like **scaleless slimy skin**, 6–14 pairs of **pouch-like gills**, persistent notochord, single median nostril, **Ammocoetes larva** in lamprey (e.g., *Petromyzon* [Lamprey], *Myxine* [Hagfish]).',
               ],
             },
             {

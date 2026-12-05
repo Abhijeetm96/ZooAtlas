@@ -119,6 +119,9 @@ export const unit8 = {
           points: [
             {
               text: '**Cerebrum (Telencephalization):** Enormously enlarged **Neopallium (Neocortex)** thrown into folds (**gyri**) and grooves (**sulci**) to maximize cortical surface area (intelligence, memory, reasoning).',
+              subpoints: [
+                '**Four Lobes of Human Cerebrum (`[2M]`):** **Frontal lobe** (motor & reasoning), **Parietal lobe** (touch & spatial sense), **Temporal lobe** (hearing & memory), and **Occipital lobe** (vision).',
+              ],
             },
             {
               text: '**Corpus Callosum:** Thick transverse band of nerve fibres connecting the two cerebral hemispheres (**unique to Placental/Eutherian mammals**; absent in Monotremes & Marsupials).',
