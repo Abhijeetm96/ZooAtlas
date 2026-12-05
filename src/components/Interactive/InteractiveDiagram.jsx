@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Eye,
+  EyeOff,
   Info,
   X,
   Sparkles,
@@ -10,6 +11,8 @@ import {
   Target,
   CheckCircle2,
   XCircle,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
 
@@ -41,6 +44,8 @@ export function InteractiveDiagram({ diagrams = [] }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [selectedHotspotId, setSelectedHotspotId] = useState(null);
   const [zoom, setZoom] = useState(1);
+  const [showPins, setShowPins] = useState(true);
+  const [fullscreen, setFullscreen] = useState(false);
 
   // Label Quiz Mode state
   const [quizMode, setQuizMode] = useState(false);
@@ -98,7 +103,13 @@ export function InteractiveDiagram({ diagrams = [] }) {
   };
 
   return (
-    <div className="print-break-inside-avoid rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+    <div
+      className={`${
+        fullscreen
+          ? 'fixed inset-4 z-50 flex flex-col shadow-2xl overflow-auto'
+          : 'print-break-inside-avoid'
+      } rounded-2xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] shadow-2xs overflow-hidden`}
+    >
       {/* Header */}
       <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -119,21 +130,45 @@ export function InteractiveDiagram({ diagrams = [] }) {
         </div>
 
         <div className="no-print flex flex-wrap items-center gap-2">
+          {/* Show / Hide Labels */}
+          {!quizMode && hotspots.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowPins((s) => !s)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D] cursor-pointer"
+            >
+              {showPins ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              {showPins ? 'Hide Pins' : 'Show Pins'}
+            </button>
+          )}
+
           {/* Explore vs Quiz Mode toggle */}
           {hotspots.length > 1 && (
             <button
               type="button"
-              onClick={() => (quizMode ? setQuizMode(false) : startQuiz())}
+              onClick={() => {
+                setShowPins(true);
+                quizMode ? setQuizMode(false) : startQuiz();
+              }}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 quizMode
-                  ? 'bg-amber-500 text-white border-amber-500'
-                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-teal-500'
+                  ? 'bg-[#D97706] text-white border-[#D97706]'
+                  : 'bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] border-[#E0E7E1] dark:border-[#20382F] hover:border-[#40976D]'
               }`}
             >
               <Target className="w-3.5 h-3.5" />
-              {quizMode ? 'Exit Label Quiz' : 'Label Quiz Mode'}
+              {quizMode ? 'Exit Quiz' : 'Practice Labels'}
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={() => setFullscreen((f) => !f)}
+            aria-label={fullscreen ? 'Exit fullscreen' : 'Fullscreen diagram'}
+            className="p-1.5 rounded-lg border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D] cursor-pointer"
+          >
+            {fullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+          </button>
 
           {/* Zoom Controls */}
           <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden">
@@ -214,7 +249,7 @@ export function InteractiveDiagram({ diagrams = [] }) {
               ))
             )}
 
-            {hotspots.map((hs, idx) => {
+            {showPins && hotspots.map((hs, idx) => {
               const isSelected = !quizMode && selectedHotspot?.id === hs.id;
               const isQuizTargetReveal =
                 quizMode && quizFeedback && currentTarget?.id === hs.id;
@@ -394,7 +429,7 @@ export function InteractiveDiagram({ diagrams = [] }) {
                 Labeled Parts ({hotspots.length})
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {hotspots.map((hs, idx) => {
+                {showPins && hotspots.map((hs, idx) => {
                   const active = selectedHotspot?.id === hs.id;
                   return (
                     <button

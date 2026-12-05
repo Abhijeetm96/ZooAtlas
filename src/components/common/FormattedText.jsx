@@ -8,7 +8,6 @@ import React from 'react';
 export function FormattedText({ text, className = '' }) {
   if (!text) return null;
 
-  // Split by **bold** or *italic* tokens
   const parts = String(text).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
 
   return (
@@ -18,7 +17,7 @@ export function FormattedText({ text, className = '' }) {
           return (
             <strong
               key={idx}
-              className="font-semibold text-slate-900 dark:text-slate-50"
+              className="font-semibold text-[#123E33] dark:text-[#D8EDB9]"
             >
               {part.slice(2, -2)}
             </strong>
@@ -28,7 +27,7 @@ export function FormattedText({ text, className = '' }) {
           return (
             <em
               key={idx}
-              className="italic font-serif-academic text-teal-800 dark:text-teal-300 font-medium"
+              className="italic font-serif-academic text-[#2B6E4F] dark:text-[#7CCFA4] font-medium"
             >
               {part.slice(1, -1)}
             </em>
