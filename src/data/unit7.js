@@ -238,6 +238,73 @@ export const unit7 = {
         },
       ],
     },
+    {
+      id: 'diag-kidney-succession',
+      title: 'Succession of Vertebrate Kidney (Pronephros → Mesonephros → Metanephros)',
+      tabLabel: 'Kidney Succession',
+      subtitle: 'Click pins 1–4 to trace the anterior-to-posterior replacement of embryonic & adult kidneys',
+      viewBox: '0 0 820 270',
+      svgElements: [
+        // Nephrogenic ridge
+        { tag: 'rect', x: '70', y: '105', width: '670', height: '70', rx: '14', fill: '#F1F5F9', stroke: '#64748B', strokeWidth: '2' },
+        // Pronephros (anterior)
+        { tag: 'rect', x: '95', y: '115', width: '110', height: '50', rx: '10', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2.5' },
+        // Mesonephros (middle)
+        { tag: 'rect', x: '275', y: '115', width: '175', height: '50', rx: '10', fill: '#BAE6FD', stroke: '#0284C7', strokeWidth: '2.5' },
+        // Metanephros (posterior)
+        { tag: 'ellipse', cx: '635', cy: '140', rx: '65', ry: '34', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2.5' },
+        // Wolffian duct
+        { tag: 'path', d: 'M 205 160 L 730 160', stroke: '#0F766E', strokeWidth: '5', strokeLinecap: 'round' },
+        // Ureter (from metanephros)
+        { tag: 'path', d: 'M 635 174 L 635 210 L 730 210', fill: 'none', stroke: '#BE123C', strokeWidth: '4.5', strokeLinecap: 'round' },
+      ],
+      hotspots: [
+        {
+          id: 'kd-pro',
+          x: 150,
+          y: 140,
+          label: 'Pronephros',
+          structure: 'Pronephros (Head Kidney)',
+          functionText: 'Anterior-most; **ciliated nephrostomes** + **external glomerulus**; functional in **adult Cyclostomes** & larval fishes/amphibians.',
+          examRelevance: 'Degenerates in adult gnathostomes.',
+        },
+        {
+          id: 'kd-meso',
+          x: 362,
+          y: 140,
+          label: 'Mesonephros',
+          structure: 'Mesonephros (Middle Kidney / Wolffian Body)',
+          functionText: 'Has **internal glomeruli (Bowman’s capsules)**; functional adult kidney in **Fishes & Amphibians**.',
+          examRelevance: 'Drains via **Wolffian (Mesonephric) duct**.',
+        },
+        {
+          id: 'kd-meta',
+          x: 635,
+          y: 140,
+          label: 'Metanephros',
+          structure: 'Metanephros (Posterior Adult Amniote Kidney)',
+          functionText: 'Compact, non-segmental; **millions of nephrons + Loop of Henle**; **no nephrostomes**; functional in **Reptiles, Birds & Mammals**.',
+          examRelevance: 'Conserves water for terrestrial life.',
+        },
+        {
+          id: 'kd-ureter',
+          x: 685,
+          y: 210,
+          label: 'Ureter & Wolffian Duct',
+          structure: 'Metanephric Ureter vs. Wolffian Duct',
+          functionText: 'New **Ureter** drains metanephros; frees **Wolffian duct** in male amniotes to become **Vas deferens**.',
+          examRelevance: 'Key urinogenital duct evolution pointer.',
+        },
+      ],
+    },
+  ],
+  simulations: [
+    {
+      id: 'sim-heart-mixing',
+      title: 'Vertebrate Heart Chamber & Blood-Mixing Simulator',
+      description: 'Compare 2-chambered, 3-chambered, incompletely 4-chambered, and 4-chambered hearts to see O₂ separation and circulation type.',
+      type: 'heart-mixing',
+    },
   ],
   mnemonics: [
     {

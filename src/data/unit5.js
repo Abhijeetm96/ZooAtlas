@@ -282,6 +282,93 @@ export const unit5 = {
         },
       ],
     },
+    {
+      id: 'diag-tooth-attach',
+      title: 'Vertebrate Tooth Attachment (Acrodont, Pleurodont & Thecodont)',
+      tabLabel: 'Tooth Attachment',
+      subtitle: 'Click pins 1–3 to compare jaw-bone attachment across vertebrate classes',
+      viewBox: '0 0 800 260',
+      svgElements: [
+        // 1. Acrodont
+        { tag: 'rect', x: '70', y: '140', width: '160', height: '55', rx: '8', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2.5' },
+        { tag: 'polygon', points: '125,140 150,70 175,140', fill: '#FEF3C7', stroke: '#B45309', strokeWidth: '2.5' },
+        { tag: 'text', x: '150', y: '225', textAnchor: 'middle', fill: '#0F766E', fontSize: '13', fontWeight: 'bold', children: '1. ACRODONT' },
+        // 2. Pleurodont
+        { tag: 'path', d: 'M 330 95 L 355 95 L 355 155 L 470 155 L 470 195 L 330 195 Z', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2.5' },
+        { tag: 'polygon', points: '355,155 375,65 398,155', fill: '#FEF3C7', stroke: '#B45309', strokeWidth: '2.5' },
+        { tag: 'text', x: '400', y: '225', textAnchor: 'middle', fill: '#0284C7', fontSize: '13', fontWeight: 'bold', children: '2. PLEURODONT' },
+        // 3. Thecodont
+        { tag: 'path', d: 'M 570 120 L 620 120 L 620 175 L 670 175 L 670 120 L 720 120 L 720 195 L 570 195 Z', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 624 172 L 628 65 L 662 65 L 666 172 Z', fill: '#FEF3C7', stroke: '#B45309', strokeWidth: '2.5' },
+        { tag: 'text', x: '645', y: '225', textAnchor: 'middle', fill: '#BE123C', fontSize: '13', fontWeight: 'bold', children: '3. THECODONT' },
+      ],
+      hotspots: [
+        {
+          id: 'ta-acro',
+          x: 150,
+          y: 112,
+          label: 'Acrodont',
+          structure: 'Acrodont Attachment (Apex-Fused)',
+          functionText: 'Rootless tooth fused directly to the **summit/crest of the jawbone**; breaks easily and is replaced (**polyphyodont**).',
+          examRelevance: 'Seen in **Fishes, Amphibians, and Garden Lizard (*Calotes*)**.',
+        },
+        {
+          id: 'ta-pleuro',
+          x: 376,
+          y: 112,
+          label: 'Pleurodont',
+          structure: 'Pleurodont Attachment (Side-Fused)',
+          functionText: 'Tooth fused by its base & outer side to the **inner shelf/ledge of the jawbone**.',
+          examRelevance: 'Characteristic of **Lizards & Snakes**.',
+        },
+        {
+          id: 'ta-theco',
+          x: 645,
+          y: 120,
+          label: 'Thecodont',
+          structure: 'Thecodont Attachment (Socketed)',
+          functionText: 'Tooth root firmly anchored inside a deep **bony alveolar socket** by periodontal ligament.',
+          examRelevance: 'Diagnostic of **Mammals** and **Crocodiles**.',
+        },
+      ],
+    },
+  ],
+  walkthroughs: [
+    {
+      id: 'wt-ruminant-cud',
+      title: 'Step-by-Step: Ruminant Cud-Chewing & Cellulose Digestion',
+      subtitle: 'Two-pass digestive pathway in cattle, sheep & deer',
+      steps: [
+        {
+          shortLabel: '1. Grazing & Rumen',
+          title: 'Rapid Swallowing into Rumen (Symbiotic Fermentation)',
+          badge: 'Pass 1 · Chamber 1',
+          visualNote: 'Grass is hastily chewed and swallowed into the **Rumen**, where **symbiotic bacteria & ciliates** secrete **cellulase** to ferment cellulose into volatile fatty acids.',
+          points: ['Microbes also synthesize **B-complex vitamins** & **essential amino acids**.'],
+        },
+        {
+          shortLabel: '2. Reticulum & Cud',
+          title: 'Reticulum Forms & Regurgitates the Cud',
+          badge: 'Rumination',
+          visualNote: 'Coarse food enters the honeycomb **Reticulum**, is rolled into boluses (**cud**), and **regurgitated** back to the mouth via anti-peristalsis.',
+          points: ['Animal rests and **chews the cud thoroughly**, mixing it with alkaline saliva.'],
+        },
+        {
+          shortLabel: '3. Omasum',
+          title: 'Water & Bicarbonate Absorption in Omasum',
+          badge: 'Pass 2 · Chamber 3',
+          visualNote: 'Re-swallowed fine slurry bypasses rumen via oesophageal groove into the **Omasum**, where muscular laminae squeeze out **water & minerals**.',
+          points: ['Note: **Omasum is absent in camels** (3-chambered stomach).'],
+        },
+        {
+          shortLabel: '4. Abomasum',
+          title: 'True Enzymatic Digestion in Abomasum',
+          badge: 'Chamber 4 · True Stomach',
+          visualNote: 'Food enters the glandular **Abomasum**, where **HCl** kills rumen microbes and **pepsin/rennin** digest both plant & microbial protein.',
+          points: ['Digested chyme then enters the **duodenum** for intestinal absorption.'],
+        },
+      ],
+    },
   ],
   mnemonics: [
     {

@@ -200,6 +200,118 @@ export const unit8 = {
       ],
     },
   ],
+  mindMaps: [
+    {
+      id: 'mm-brain-divisions',
+      title: 'Subdivisions & Ventricles of the Vertebrate Brain',
+      root: {
+        id: 'b-root',
+        label: 'Vertebrate Brain (Encephalon)',
+        note: '10 cranial nerves (Anamniotes) → 12 cranial nerves (Amniotes)',
+        children: [
+          {
+            id: 'b-pros',
+            label: '1. Prosencephalon (Forebrain)',
+            note: 'Smell, intelligence, homeostasis',
+            children: [
+              { id: 'b-tel', label: 'Telencephalon', note: 'Olfactory lobes + **Cerebrum** (Ventricles I & II)' },
+              { id: 'b-die', label: 'Diencephalon', note: 'Thalamus, Hypothalamus, **Pineal**, **Pituitary** (3rd Ventricle)' },
+            ],
+          },
+          {
+            id: 'b-mes',
+            label: '2. Mesencephalon (Midbrain)',
+            note: 'Vision & auditory reflexes',
+            children: [
+              { id: 'b-opt', label: 'Optic Lobes / Corpora Quadrigemina', note: '2 hollow (lower) → 4 solid (Mammals); **Iter**' },
+            ],
+          },
+          {
+            id: 'b-rho',
+            label: '3. Rhombencephalon (Hindbrain)',
+            note: 'Equilibrium & autonomic vitals',
+            children: [
+              { id: 'b-met', label: 'Metencephalon', note: '**Cerebellum** (**Arbor vitae**) + **Pons Varolii**' },
+              { id: 'b-mye', label: 'Myelencephalon', note: '**Medulla oblongata** (4th Ventricle)' },
+            ],
+          },
+        ],
+      },
+    },
+  ],
+  diagrams: [
+    {
+      id: 'diag-mammal-brain-sagittal',
+      title: 'Sagittal Section of Mammalian Brain (Key Landmarks)',
+      tabLabel: 'Mammalian Brain L.S.',
+      subtitle: 'Click pins 1–5 to inspect Corpus Callosum, Corpora Quadrigemina, Cerebellum (Arbor vitae), Pituitary & Medulla',
+      viewBox: '0 0 800 320',
+      svgElements: [
+        // Cerebrum (convoluted dome)
+        { tag: 'path', d: 'M 150 165 C 140 70, 290 35, 455 55 C 575 70, 625 130, 585 185 L 220 185 Z', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '3' },
+        // Corpus Callosum (C-shaped band)
+        { tag: 'path', d: 'M 275 135 Q 385 95 485 135', fill: 'none', stroke: '#F59E0B', strokeWidth: '14', strokeLinecap: 'round' },
+        // Diencephalon + Pituitary
+        { tag: 'ellipse', cx: '380', cy: '165', rx: '48', ry: '28', fill: '#DDD6FE', stroke: '#6D28D9', strokeWidth: '2' },
+        { tag: 'circle', cx: '355', cy: '220', r: '14', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2' },
+        // Corpora Quadrigemina
+        { tag: 'circle', cx: '455', cy: '165', r: '12', fill: '#EC4899', stroke: '#9D174D', strokeWidth: '2' },
+        { tag: 'circle', cx: '475', cy: '175', r: '11', fill: '#EC4899', stroke: '#9D174D', strokeWidth: '2' },
+        // Cerebellum (Arbor vitae)
+        { tag: 'ellipse', cx: '555', cy: '215', rx: '55', ry: '42', fill: '#BAE6FD', stroke: '#0369A1', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 525 215 L 580 215 M 550 215 L 540 190 M 550 215 L 570 195 M 550 215 L 560 242', stroke: '#FFFFFF', strokeWidth: '3', strokeLinecap: 'round' },
+        // Pons & Medulla
+        { tag: 'path', d: 'M 425 210 L 495 290 L 455 295 L 395 225 Z', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2.5' },
+      ],
+      hotspots: [
+        {
+          id: 'mb-callosum',
+          x: 380,
+          y: 115,
+          label: 'Corpus Callosum',
+          structure: 'Corpus Callosum (Eutherian Hallmark)',
+          functionText: 'Thick transverse commissure of myelinated fibres uniting the **left and right cerebral hemispheres**.',
+          examRelevance: 'Present **only in Placental (Eutherian) mammals**.',
+        },
+        {
+          id: 'mb-pituitary',
+          x: 355,
+          y: 220,
+          label: 'Pituitary Gland',
+          structure: 'Hypothalamus & Pituitary (Hypophysis)',
+          functionText: 'Master endocrine gland suspended from diencephalon floor via **infundibulum**.',
+          examRelevance: 'Controls growth, thyroid, and reproduction.',
+        },
+        {
+          id: 'mb-quadrigemina',
+          x: 465,
+          y: 170,
+          label: 'Corpora Quadrigemina',
+          structure: '4 Solid Corpora Quadrigemina (Midbrain)',
+          functionText: 'Superior colliculi mediate **visual reflexes**; inferior colliculi mediate **auditory reflexes**.',
+          examRelevance: 'Replaces 2 hollow optic lobes of lower vertebrates.',
+        },
+        {
+          id: 'mb-cerebellum',
+          x: 555,
+          y: 215,
+          label: 'Arbor Vitae',
+          structure: 'Cerebellum with Arbor Vitae ("Tree of Life")',
+          functionText: 'Branched white matter core surrounded by folded grey cortex (**folia**); coordinates **posture & fine motor balance**.',
+          examRelevance: 'Classic sagittal-section exam diagram.',
+        },
+        {
+          id: 'mb-medulla',
+          x: 455,
+          y: 260,
+          label: 'Pons & Medulla',
+          structure: 'Pons Varolii & Medulla Oblongata',
+          functionText: '**Pons** relays signals between cerebrum & cerebellum (mammals); **Medulla** controls **heartbeat, respiration & swallowing**.',
+          examRelevance: 'Encloses **4th ventricle**.',
+        },
+      ],
+    },
+  ],
   mnemonics: [
     {
       id: 'mn-u8-vesicles',

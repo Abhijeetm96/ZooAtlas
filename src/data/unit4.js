@@ -304,6 +304,84 @@ export const unit4 = {
         },
       ],
     },
+    {
+      id: 'diag-mammalian-skin',
+      title: 'V.S. of Mammalian Skin (Epidermis, Dermis & Derivatives)',
+      tabLabel: 'Mammalian Skin V.S.',
+      subtitle: 'Click pins 1–5 to inspect skin layers, hair follicle, sebaceous & sweat glands',
+      viewBox: '0 0 800 320',
+      svgElements: [
+        // Epidermis
+        { tag: 'rect', x: '80', y: '60', width: '640', height: '42', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2' },
+        // Dermis
+        { tag: 'rect', x: '80', y: '102', width: '640', height: '140', fill: '#FECDD3', stroke: '#BE123C', strokeWidth: '2' },
+        // Subcutaneous fat
+        { tag: 'rect', x: '80', y: '242', width: '640', height: '38', fill: '#FEF3C7', stroke: '#D97706', strokeWidth: '1.5' },
+        // Hair shaft & follicle
+        { tag: 'path', d: 'M 290 220 L 340 25', stroke: '#334155', strokeWidth: '8', strokeLinecap: 'round' },
+        { tag: 'ellipse', cx: '290', cy: '220', rx: '16', ry: '20', fill: '#94A3B8', stroke: '#334155', strokeWidth: '2' },
+        // Sebaceous gland
+        { tag: 'ellipse', cx: '335', cy: '145', rx: '22', ry: '14', fill: '#FCD34D', stroke: '#B45309', strokeWidth: '2' },
+        // Sweat gland (coiled)
+        { tag: 'circle', cx: '530', cy: '200', r: '22', fill: '#BAE6FD', stroke: '#0284C7', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 530 178 L 530 60', stroke: '#0284C7', strokeWidth: '4' },
+      ],
+      hotspots: [
+        {
+          id: 'sk-epidermis',
+          x: 180,
+          y: 80,
+          label: 'Epidermis',
+          structure: 'Epidermis (Stratum Corneum & Germinativum)',
+          functionText: '**Ectodermal** outer layer; dead keratinized **stratum corneum** prevents desiccation; basal **Malpighian layer** divides.',
+          examRelevance: 'Gives rise to **hair, nails, claws, hooves, feathers, epidermal scales**.',
+        },
+        {
+          id: 'sk-dermis',
+          x: 180,
+          y: 170,
+          label: 'Dermis (Corium)',
+          structure: 'Dermis (Mesodermal Connective Tissue)',
+          functionText: 'Contains collagen fibres, blood capillaries, nerve endings, and **chromatophores**.',
+          examRelevance: 'Gives rise to **fish dermal scales, osteoderms, antlers**.',
+        },
+        {
+          id: 'sk-hair',
+          x: 315,
+          y: 120,
+          label: 'Hair Follicle',
+          structure: 'Hair Shaft & Follicle (α-Keratin)',
+          functionText: 'Epidermal invagination into dermis; **arrector pili** smooth muscle erects hair for insulation.',
+          examRelevance: 'Unique diagnostic character of **Mammalia**.',
+        },
+        {
+          id: 'sk-sebaceous',
+          x: 335,
+          y: 145,
+          label: 'Sebaceous Gland',
+          structure: 'Sebaceous (Oil) Gland',
+          functionText: '**Holocrine** gland opening into hair follicle; secretes oily **sebum** to lubricate hair & skin.',
+          examRelevance: 'Absent on palms & soles.',
+        },
+        {
+          id: 'sk-sweat',
+          x: 530,
+          y: 200,
+          label: 'Sweat Gland',
+          structure: 'Sudoriferous (Sweat) Gland',
+          functionText: 'Coiled tubular **eccrine/apocrine** gland in dermis; regulates body temperature via **evaporative cooling**.',
+          examRelevance: '**Mammary glands** are modified apocrine sweat glands.',
+        },
+      ],
+    },
+  ],
+  simulations: [
+    {
+      id: 'sim-jaw-ear',
+      title: 'Jaw Suspensorium & Middle Ear Ossicles Transformer',
+      description: 'Step through Hyostylic → Autostylic → Craniostylic evolution to see how jaw cartilages migrate into the mammalian middle ear.',
+      type: 'jaw-ear',
+    },
   ],
   mnemonics: [
     {

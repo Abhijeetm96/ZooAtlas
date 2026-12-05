@@ -262,6 +262,67 @@ export const unit6 = {
         },
       ],
     },
+    {
+      id: 'diag-fish-accessory',
+      title: 'Accessory Respiratory Organs in Indian Air-Breathing Fishes',
+      tabLabel: 'Fish Accessory Organs',
+      subtitle: 'Click pins 1–3 to compare *Anabas* (Labyrinthine), *Clarias* (Arborescent) & *Heteropneustes* (Tubular Sacs)',
+      viewBox: '0 0 820 270',
+      svgElements: [
+        // 1. Anabas Labyrinthine
+        { tag: 'rect', x: '45', y: '45', width: '215', height: '165', rx: '14', fill: '#FEF3C7', stroke: '#B45309', strokeWidth: '2.5' },
+        { tag: 'circle', cx: '152', cy: '115', r: '42', fill: '#FDE68A', stroke: '#D97706', strokeWidth: '2.5' },
+        { tag: 'circle', cx: '152', cy: '115', r: '26', fill: '#FCD34D', stroke: '#B45309', strokeWidth: '2' },
+        { tag: 'circle', cx: '152', cy: '115', r: '10', fill: '#F59E0B' },
+        { tag: 'text', x: '152', y: '190', textAnchor: 'middle', fill: '#92400E', fontSize: '12', fontWeight: 'bold', children: 'Anabas (Labyrinthine)' },
+        // 2. Clarias Arborescent
+        { tag: 'rect', x: '302', y: '45', width: '215', height: '165', rx: '14', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 410 155 L 410 105 M 410 125 L 375 90 M 410 125 L 445 90 M 410 105 L 390 72 M 410 105 L 430 72', stroke: '#BE123C', strokeWidth: '5', strokeLinecap: 'round' },
+        { tag: 'text', x: '410', y: '190', textAnchor: 'middle', fill: '#115E59', fontSize: '12', fontWeight: 'bold', children: 'Clarias (Arborescent)' },
+        // 3. Heteropneustes Tubular Sacs
+        { tag: 'rect', x: '560', y: '45', width: '215', height: '165', rx: '14', fill: '#E0F2FE', stroke: '#0369A1', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 595 100 L 745 110 C 755 112, 755 124, 745 126 L 595 118 Z', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2' },
+        { tag: 'path', d: 'M 595 135 L 745 142 C 755 144, 755 156, 745 158 L 595 150 Z', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2' },
+        { tag: 'text', x: '667', y: '190', textAnchor: 'middle', fill: '#075985', fontSize: '12', fontWeight: 'bold', children: 'Heteropneustes (Tubular)' },
+      ],
+      hotspots: [
+        {
+          id: 'fa-anabas',
+          x: 152,
+          y: 115,
+          label: 'Anabas (Labyrinthine)',
+          structure: 'Labyrinthine Organ (*Anabas testudineus*)',
+          functionText: 'Concentric **rosette-like bony plates** derived from 1st epibranchial inside suprabranchial cavity; covered by vascular mucosa.',
+          examRelevance: 'Enables *Anabas* (Climbing Perch) to breathe air on land.',
+        },
+        {
+          id: 'fa-clarias',
+          x: 410,
+          y: 105,
+          label: 'Clarias (Arborescent)',
+          structure: 'Arborescent / Dendritic Organ (*Clarias batrachus*)',
+          functionText: 'Branched **coralliform / tree-like** vascular outgrowths from **2nd & 4th gill arches**.',
+          examRelevance: 'Allows Magur catfish to survive in oxygen-poor muddy ponds.',
+        },
+        {
+          id: 'fa-hetero',
+          x: 675,
+          y: 132,
+          label: 'Heteropneustes (Tubular)',
+          structure: 'Tubular Air Sacs (*Heteropneustes fossilis*)',
+          functionText: 'Pair of long **muscular, vascularized tubular sacs** extending from gill chamber into **caudal trunk muscles**.',
+          examRelevance: 'Classic adaptation in Singhi catfish.',
+        },
+      ],
+    },
+  ],
+  simulations: [
+    {
+      id: 'sim-gill-exchange',
+      title: 'Gill Counter-Current vs. Co-Current O₂ Exchange Simulator',
+      description: 'Compare blood O₂ saturation along a gill lamella under real Counter-Current flow vs. hypothetical Co-Current flow.',
+      type: 'gill-exchange',
+    },
   ],
   mnemonics: [
     {

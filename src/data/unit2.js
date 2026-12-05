@@ -82,6 +82,9 @@ export const unit2 = {
                 'Blood flows **anteriorly in ventral aorta** and **posteriorly in dorsal aortae** (typical chordate plan); **hepatic portal system** present.',
               ],
             },
+            {
+              text: '**Nervous System & Sense Organs:** Anterior **cerebral vesicle** (rudimentary brain); **Kölliker’s pit** (olfactory), **pigment spot** (anterior photoreceptive shield), **infundibular organ**, and **Ocelli of Hesse** (photoreceptors along spinal cord).',
+            },
           ],
         },
       ],
@@ -454,6 +457,88 @@ export const unit2 = {
           examRelevance: 'Gives the subphylum its alternate name **Tunicata**.',
         },
       ],
+    },
+    {
+      id: 'diag-ascidian-tadpole',
+      title: 'Ascidian Tadpole Larva of *Herdmania*',
+      tabLabel: 'Ascidian Tadpole Larva',
+      subtitle: 'Click pins 1–6 to inspect the 4 chordate hallmarks & larval sensory structures',
+      viewBox: '0 0 800 300',
+      svgElements: [
+        // Trunk (oval) + Tail
+        { tag: 'ellipse', cx: '230', cy: '150', rx: '115', ry: '72', fill: '#FEF3C7', stroke: '#B45309', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 335 125 L 740 146 C 755 150, 755 155, 740 158 L 335 178 Z', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2.5' },
+        // 3 Adhesive papillae
+        { tag: 'ellipse', cx: '112', cy: '132', rx: '12', ry: '6', fill: '#F59E0B', stroke: '#92400E', strokeWidth: '1.5' },
+        { tag: 'ellipse', cx: '108', cy: '150', rx: '12', ry: '6', fill: '#F59E0B', stroke: '#92400E', strokeWidth: '1.5' },
+        { tag: 'ellipse', cx: '112', cy: '168', rx: '12', ry: '6', fill: '#F59E0B', stroke: '#92400E', strokeWidth: '1.5' },
+        // Sensory vesicle (Ocellus + Statocyst)
+        { tag: 'ellipse', cx: '205', cy: '118', rx: '26', ry: '18', fill: '#DDD6FE', stroke: '#6D28D9', strokeWidth: '2' },
+        { tag: 'circle', cx: '214', cy: '115', r: '5', fill: '#1E1B4B' },
+        { tag: 'circle', cx: '196', cy: '124', r: '4', fill: '#F59E0B' },
+        // Dorsal Nerve Cord
+        { tag: 'path', d: 'M 230 118 L 710 148', stroke: '#7C3AED', strokeWidth: '5', strokeLinecap: 'round' },
+        // Notochord (tail only!)
+        { tag: 'path', d: 'M 342 153 L 725 153', stroke: '#F59E0B', strokeWidth: '9', strokeLinecap: 'round' },
+        // Pharynx + Endostyle
+        { tag: 'ellipse', cx: '235', cy: '165', rx: '46', ry: '26', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2' },
+        { tag: 'line', x1: '205', y1: '185', x2: '265', y2: '185', stroke: '#DC2626', strokeWidth: '3' },
+      ],
+      hotspots: [
+        {
+          id: 'at-papillae',
+          x: 112,
+          y: 150,
+          label: '3 Adhesive Papillae',
+          structure: '3 Anterior Adhesive Papillae (Chin Warts)',
+          functionText: 'Ectodermal glandular cones at the anterior tip that secrete **sticky cement** to anchor the larva onto a rock.',
+          examRelevance: 'Initiates **retrogressive metamorphosis** upon fixation.',
+        },
+        {
+          id: 'at-sensory',
+          x: 205,
+          y: 118,
+          label: 'Sensory Vesicle',
+          structure: 'Sensory Vesicle (Ocellus + Statocyst)',
+          functionText: 'Enlarged anterior brain vesicle containing a photoreceptive **ocellus** and gravity-sensing **statocyst (otocyst)**.',
+          examRelevance: 'Degenerates completely in the sessile adult.',
+        },
+        {
+          id: 'at-pharynx',
+          x: 235,
+          y: 165,
+          label: 'Pharynx & Stigmata',
+          structure: 'Pharynx, Gill Slits & Endostyle',
+          functionText: 'Contains **6 pairs of stigmata** and ventral **endostyle**; mouth is closed by test (non-feeding larva).',
+          examRelevance: 'Enlarges progressively into the adult branchial sac.',
+        },
+        {
+          id: 'at-nervecord',
+          x: 450,
+          y: 132,
+          label: 'Dorsal Nerve Cord',
+          structure: 'Dorsal Hollow Nerve Cord',
+          functionText: 'Extends from sensory vesicle into the tail; coordinates swimming.',
+          examRelevance: 'Shrinks into a solid **cerebral ganglion** in adult.',
+        },
+        {
+          id: 'at-notochord',
+          x: 520,
+          y: 153,
+          label: 'Notochord (Tail)',
+          structure: 'Notochord (Restricted to Tail)',
+          functionText: 'Rigid axial rod confined **only to the tail** (*Uro-chordata*), providing leverage for caudal muscle swimming.',
+          examRelevance: 'Completely **resorbed via autolysis** during metamorphosis.',
+        },
+      ],
+    },
+  ],
+  simulations: [
+    {
+      id: 'sim-herdmania-heart',
+      title: '*Herdmania* Heartbeat & Periodic Blood-Flow Reversal Simulator',
+      description: 'Watch how the valveless tubular heart reverses blood flow every 2–3 minutes between Advisceral and Abvisceral phases.',
+      type: 'herdmania-heart',
     },
   ],
   mnemonics: [

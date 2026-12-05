@@ -17,6 +17,7 @@ import { ComparativeTable } from './components/Interactive/ComparativeTable';
 import { MnemonicCard } from './components/Interactive/MnemonicCard';
 import { FlashcardDeck } from './components/Interactive/FlashcardDeck';
 import { StepWalkthrough } from './components/Interactive/StepWalkthrough';
+import { InteractiveSimulation } from './components/Interactive/InteractiveSimulation';
 import { SnakeIdentificationKey } from './components/Interactive/SnakeIdentificationKey';
 import { DentalFormulaExplorer } from './components/Interactive/DentalFormulaExplorer';
 import { AorticArchesExplorer } from './components/Interactive/AorticArchesExplorer';
@@ -220,6 +221,11 @@ export function App() {
           {/* Interactive Diagrams */}
           {activeUnit.diagrams?.length > 0 && (
             <InteractiveDiagram diagrams={activeUnit.diagrams} />
+          )}
+
+          {/* Interactive Simulations */}
+          {activeUnit.simulations?.length > 0 && (
+            <InteractiveSimulation simulations={activeUnit.simulations} />
           )}
 
           {/* Step-by-Step Walkthroughs */}

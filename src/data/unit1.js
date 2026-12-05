@@ -317,6 +317,89 @@ export const unit1 = {
   ],
   diagrams: [
     {
+      id: 'diag-chordate-plan',
+      title: 'Generalized Chordate Body Plan (4 Fundamental Characters)',
+      tabLabel: 'Chordate Blueprint',
+      subtitle: 'Click pins 1–6 to inspect the 4 diagnostic chordate landmarks + ventral heart & endostyle',
+      viewBox: '0 0 800 300',
+      svgElements: [
+        // Body outline
+        { tag: 'path', d: 'M 60 150 C 110 95, 260 85, 480 95 C 630 102, 710 125, 760 150 C 710 175, 630 198, 480 205 C 260 215, 110 205, 60 150 Z', fill: '#F8FAFC', stroke: '#475569', strokeWidth: '2.5' },
+        // Dorsal Tubular Nerve Cord
+        { tag: 'path', d: 'M 105 124 L 710 142', stroke: '#7C3AED', strokeWidth: '7', strokeLinecap: 'round' },
+        // Notochord
+        { tag: 'path', d: 'M 95 144 L 735 149', stroke: '#F59E0B', strokeWidth: '10', strokeLinecap: 'round' },
+        // Pharynx + Gill Slits
+        { tag: 'rect', x: '155', y: '160', width: '190', height: '38', rx: '8', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2' },
+        { tag: 'line', x1: '185', y1: '165', x2: '178', y2: '192', stroke: '#0F766E', strokeWidth: '3' },
+        { tag: 'line', x1: '215', y1: '165', x2: '208', y2: '192', stroke: '#0F766E', strokeWidth: '3' },
+        { tag: 'line', x1: '245', y1: '165', x2: '238', y2: '192', stroke: '#0F766E', strokeWidth: '3' },
+        { tag: 'line', x1: '275', y1: '165', x2: '268', y2: '192', stroke: '#0F766E', strokeWidth: '3' },
+        { tag: 'line', x1: '305', y1: '165', x2: '298', y2: '192', stroke: '#0F766E', strokeWidth: '3' },
+        // Intestine & Anus
+        { tag: 'path', d: 'M 345 178 L 560 178', stroke: '#15803D', strokeWidth: '10', strokeLinecap: 'round' },
+        { tag: 'circle', cx: '565', cy: '185', r: '5', fill: '#334155' },
+        // Ventral Heart
+        { tag: 'ellipse', cx: '260', cy: '208', rx: '20', ry: '10', fill: '#FB7185', stroke: '#BE123C', strokeWidth: '2' },
+      ],
+      hotspots: [
+        {
+          id: 'cp-nervecord',
+          x: 340,
+          y: 129,
+          label: 'Dorsal Nerve Cord',
+          structure: 'Dorsal Tubular (Hollow) Nerve Cord',
+          functionText: '**Ectodermal**, single, hollow tube enclosing **neurocoel**; lies dorsal to notochord.',
+          examRelevance: 'Forms **brain & spinal cord** in vertebrates.',
+        },
+        {
+          id: 'cp-notochord',
+          x: 420,
+          y: 146,
+          label: 'Notochord',
+          structure: 'Notochord (Chorda Dorsalis)',
+          functionText: '**Mesodermal**, solid, elastic, vacuolated rod between nerve cord and gut.',
+          examRelevance: 'Replaced by **vertebral column** in most vertebrates.',
+        },
+        {
+          id: 'cp-gillslits',
+          x: 245,
+          y: 178,
+          label: 'Pharyngeal Gill Slits',
+          structure: 'Paired Pharyngeal Gill Slits',
+          functionText: 'Lateral perforations of pharynx for **filter feeding** (protochordates) or **aquatic respiration** (fishes).',
+          examRelevance: 'Present at least in **embryonic stage** of all chordates.',
+        },
+        {
+          id: 'cp-tail',
+          x: 660,
+          y: 150,
+          label: 'Post-Anal Tail',
+          structure: 'Muscular Post-Anal Tail',
+          functionText: 'Posterior extension behind the **anus** containing notochord, nerve cord, and myotomes (no viscera).',
+          examRelevance: 'Aids in **aquatic propulsion** & balance.',
+        },
+        {
+          id: 'cp-heart',
+          x: 260,
+          y: 208,
+          label: 'Ventral Heart',
+          structure: 'Ventral Myogenic Heart',
+          functionText: 'Pumps blood **anteriorly** through ventral aorta into gills/systemic arches.',
+          examRelevance: 'Opposite to dorsal heart of non-chordates.',
+        },
+        {
+          id: 'cp-anus',
+          x: 565,
+          y: 185,
+          label: 'Anus',
+          structure: 'Anus (Deuterostome Origin)',
+          functionText: 'Develops from or near the embryonic **blastopore** (**Deuterostomia**).',
+          examRelevance: 'Separates trunk from post-anal tail.',
+        },
+      ],
+    },
+    {
       id: 'diag-balanoglossus',
       title: '*Balanoglossus* — External Morphology',
       tabLabel: 'Balanoglossus External',
@@ -473,6 +556,33 @@ export const unit1 = {
           functionText: 'Circular band of strong cilia near the posterior end; primary organ of **swimming locomotion**.',
           examRelevance: 'Distinguishes Tornaria from Bipinnaria (which lacks telotroch).',
         },
+      ],
+    },
+  ],
+  simulations: [
+    {
+      id: 'sim-chordate-fate',
+      title: 'Evolutionary Fate of the 4 Fundamental Chordate Characters',
+      description: 'Select an organism to simulate how the Notochord, Nerve Cord, Gill Slits, and Tail transform from Protochordates to Mammals.',
+      type: 'chordate-fate',
+    },
+  ],
+  comparativeTables: [
+    {
+      id: 'u1-comp-chord-nonchord',
+      title: 'Chordates vs. Non-Chordates (Exam Comparison)',
+      subtitle: 'Essential 5M/10M comparative table for Unit I',
+      columns: [
+        { key: 'chord', label: 'Chordates' },
+        { key: 'nonchord', label: 'Non-Chordates' },
+      ],
+      rows: [
+        { feature: 'Notochord', values: { chord: '**Present** at some stage of life', nonchord: '**Absent**' } },
+        { feature: 'Central Nervous System', values: { chord: '**Dorsal, hollow (tubular)**, single, non-ganglionated', nonchord: '**Ventral, solid**, double, ganglionated' } },
+        { feature: 'Pharyngeal Gill Slits', values: { chord: '**Present** (embryonic or adult)', nonchord: '**Absent**' } },
+        { feature: 'Heart Position', values: { chord: '**Ventral** (blood flows anteriorly in ventral vessel)', nonchord: '**Dorsal** (if present) or absent' } },
+        { feature: 'Post-Anal Tail', values: { chord: '**Present** (may be reduced in adults)', nonchord: '**Absent**' } },
+        { feature: 'Hepatic Portal System', values: { chord: '**Present**', nonchord: '**Absent**' } },
       ],
     },
   ],
