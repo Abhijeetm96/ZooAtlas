@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, Circle, Clock } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
+import { getV5TopicModule } from '../../data/v5Modules';
 
 export function SyllabusPage({
   units,
@@ -69,23 +70,31 @@ export function SyllabusPage({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {(unit.topics || []).map((topic) => {
                   const isRev = Boolean(revisedTopics[topic.id]);
+                  const v5 = getV5TopicModule(topic.id);
                   return (
                     <div
                       key={topic.id}
                       className="rounded-xl bg-[var(--za-bg)] p-4 space-y-2.5"
                     >
-                      <button
-                        type="button"
-                        onClick={() => onSelectTopic(unit.id, topic.id)}
-                        className="w-full text-left flex items-start gap-2 font-heading text-sm font-bold text-[#123E33] dark:text-[#D8EDB9] hover:underline cursor-pointer"
-                      >
-                        {isRev ? (
-                          <CheckCircle2 className="w-4 h-4 mt-0.5 text-[#16A34A] shrink-0" />
-                        ) : (
-                          <Circle className="w-4 h-4 mt-0.5 text-[var(--za-muted)] shrink-0" />
+                      <div className="flex items-start justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onSelectTopic(unit.id, topic.id)}
+                          className="flex-1 text-left flex items-start gap-2 font-heading text-sm font-bold text-[#123E33] dark:text-[#D8EDB9] hover:underline cursor-pointer"
+                        >
+                          {isRev ? (
+                            <CheckCircle2 className="w-4 h-4 mt-0.5 text-[#16A34A] shrink-0" />
+                          ) : (
+                            <Circle className="w-4 h-4 mt-0.5 text-[var(--za-muted)] shrink-0" />
+                          )}
+                          <span><FormattedText text={topic.title} /></span>
+                        </button>
+                        {v5 && (
+                          <span className="px-2 py-0.5 rounded-md bg-[var(--za-sage)] text-[10px] font-bold text-[#123E33] dark:text-[#D8EDB9] shrink-0">
+                            {(topic.pointers || []).length} subchapters
+                          </span>
                         )}
-                        <span><FormattedText text={topic.title} /></span>
-                      </button>
+                      </div>
 
                       <div className="pl-6 space-y-1">
                         {(topic.pointers || []).map((sec) => (

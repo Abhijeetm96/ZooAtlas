@@ -180,7 +180,9 @@ export const TOPIC_MAPPINGS = {
 export const SECTION_OVERRIDES = {
   // Unit 1 subtopics
   'u1-origin-chars': { diagrams: ['diag-chordate-plan'], sims: ['sim-chordate-fate'], mnemonics: ['mn-u1-chars'] },
+  'u1-origin-phylogenomics': { tables: ['u1-comp-chord-nonchord'], diagrams: ['diag-chordate-plan'], mnemonics: [] },
   'u1-origin-theories': { tables: ['u1-comp-chord-nonchord'], mnemonics: [] },
+  'u1-origin-fossils': { diagrams: ['diag-chordate-plan'], mnemonics: [] },
   'u1-balano-morph': { diagrams: ['diag-balanoglossus'], mnemonics: [] },
   'u1-balano-anat': { diagrams: ['diag-balano-ls', 'diag-balano-ts'], mnemonics: [] },
   'u1-balano-dev': { diagrams: ['diag-tornaria'], mnemonics: [] },

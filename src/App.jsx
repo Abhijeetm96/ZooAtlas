@@ -353,6 +353,7 @@ export function App() {
       <div className="flex-1 flex min-w-0 max-w-[1440px] w-full mx-auto">
         {inChapterContext && !focusMode && (
           <ChapterSidebar
+            units={UNITS}
             unit={activeUnit}
             activeTopicId={activeTopicId}
             activeSectionId={activeSectionId}

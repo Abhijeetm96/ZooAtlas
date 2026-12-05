@@ -76,13 +76,41 @@ export const unit1 = {
               text: '**3. Hemichordate Theory (Bateson):** Proposed that **stomochord** of *Balanoglossus* is homologous to chordate **notochord** (now considered a buccal diverticulum, not true notochord, though gill slits & dorsal nerve cord show true affinity).',
             },
             {
-              text: '**4. Older & Modern Theories (Exam Synthesis):**',
+              text: '**4. Older & Historical Theories (Exam Synthesis):**',
               subpoints: [
                 '**Annelid Theory & Dorso-Ventral Axis Inversion (Dohrn; Nübler-Jung & Arendt, 1994):** Early morphology failed on cleavage/coelom, but modern *BMP4/Chordin* (*sog/dpp*) developmental genetics supports dorso-ventral inversion in bilaterian ancestors.',
                 '**Romer’s Dual Animal Theory (1972):** Vertebrates evolved as a fusion of a sessile **visceral** component (filter-feeding gut) and a motile **somatic** component (muscular locomotor tail).',
-                '**Modern Phylogenomics (Delsuc et al., 2006; Satoh et al., 2014):** **Ambulacraria** unites Echinodermata + Hemichordata (outside Chordata), whereas **Olfactores** unites **Tunicata + Vertebrata** as sister taxa, leaving Cephalochordata basal.',
-                '**Developmental & Fossil Evidence:** *Pax1/9* pharyngeal transcriptional network links hemichordate and chordate gill slits (Gillis et al., 2012); Middle Cambrian *Pikaia gracilens* (reinterpreted by Mussini et al., 2024) documents stem-group chordate myomeres and axial structures.',
               ],
+            },
+          ],
+        },
+        {
+          id: 'u1-origin-phylogenomics',
+          title: 'Phylogenomics (Olfactores vs. Ambulacraria) & Pax1/9',
+          tag: 'Short Note - 4M',
+          points: [
+            {
+              text: '**Ambulacraria vs. Olfactores (Delsuc et al., 2006; Satoh et al., 2014):** Genome-scale phylogenomics overturned the classical view that Cephalochordata is sister to Vertebrata.',
+              subpoints: [
+                '**Ambulacraria:** Unites **Echinodermata + Hemichordata** as sister deuterostomes outside Phylum Chordata.',
+                '**Olfactores:** Unites **Tunicata (Urochordata) + Vertebrata (Craniata)** as sister clades, leaving Cephalochordata as the earliest-branching chordate lineage.',
+              ],
+            },
+            {
+              text: '**Pharyngeal Developmental Homology (Gillis et al., 2012):** Conserved ***Pax1/9*** transcriptional network governs pharyngeal gill-slit formation across both hemichordates and chordates, confirming a stem-deuterostome origin of pharyngeal slits.',
+            },
+          ],
+        },
+        {
+          id: 'u1-origin-fossils',
+          title: 'Cambrian Fossil Evidence (Pikaia gracilens) & Stem Chordates',
+          tag: 'Short Note - 4M',
+          points: [
+            {
+              text: '**Pikaia gracilens (~508 Ma, Burgess Shale):** Reinterpreted by Mussini et al. (2024) as a **stem-group chordate** preserving sigmoidal **myomeres**, a **dorsal organ / notochordal axis**, and anterior pharyngeal structures.',
+            },
+            {
+              text: '**Stem vs. Crown Chordates:** Early Cambrian fossils (*Pikaia*, *Haikouichthys*, *Myllokunmingia*) demonstrate that axial musculature, notochord, and cranial traits assembled stepwise before crown-group Vertebrata.',
             },
           ],
         },

@@ -26,6 +26,7 @@ import { DentalFormulaExplorer } from '../Interactive/DentalFormulaExplorer';
 import { AorticArchesExplorer } from '../Interactive/AorticArchesExplorer';
 import { BrainComparisonViewer } from '../Interactive/BrainComparisonViewer';
 import { PointerAccordion } from '../Interactive/PointerAccordion';
+import { getV5TopicModule } from '../../data/v5Modules';
 
 const UNIT_TABS = [
   { id: 'overview', label: 'Overview', icon: Compass },
@@ -122,6 +123,7 @@ export function UnitOverviewPage({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {(unit.topics || []).map((topic) => {
                 const isRev = Boolean(revisedTopics[topic.id]);
+                const v5 = getV5TopicModule(topic.id);
                 return (
                   <div
                     key={topic.id}
@@ -135,11 +137,18 @@ export function UnitOverviewPage({
                       >
                         <FormattedText text={topic.title} />
                       </button>
-                      {isRev && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D8EDB9] text-[#123E33] shrink-0">
-                          Revised
-                        </span>
-                      )}
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {v5?.workedExamAnswers?.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--za-sage)] text-[#123E33] dark:text-[#D8EDB9]">
+                            {v5.workedExamAnswers.length} Worked Qs
+                          </span>
+                        )}
+                        {isRev && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D8EDB9] text-[#123E33]">
+                            Revised
+                          </span>
+                        )}
+                      </div>
                     </div>
                     {topic.summary && (
                       <p className="text-xs text-[#657C72] dark:text-[#9DB3A8] leading-relaxed">
