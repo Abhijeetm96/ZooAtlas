@@ -13,8 +13,10 @@ import {
   XCircle,
   Maximize2,
   Minimize2,
+  Bookmark,
 } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
+import { DIAGRAM_ATTRIBUTIONS } from '../../data/conceptMap';
 
 function SvgPrimitive({ el }) {
   const { tag, ...props } = el;
@@ -40,19 +42,23 @@ function SvgPrimitive({ el }) {
   }
 }
 
-export function InteractiveDiagram({ diagrams = [] }) {
+export function InteractiveDiagram({
+  diagrams = [],
+  savedDiagrams = {},
+  onToggleSave,
+  onView,
+}) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [selectedHotspotId, setSelectedHotspotId] = useState(null);
   const [zoom, setZoom] = useState(1);
   const [showPins, setShowPins] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
 
-  // Label Quiz Mode state
   const [quizMode, setQuizMode] = useState(false);
   const [quizQueue, setQuizQueue] = useState([]);
   const [quizStep, setQuizStep] = useState(0);
   const [quizScore, setQuizScore] = useState(0);
-  const [quizFeedback, setQuizFeedback] = useState(null); // { correct: bool, clickedLabel: string }
+  const [quizFeedback, setQuizFeedback] = useState(null);
 
   if (!diagrams.length) return null;
 
@@ -60,6 +66,17 @@ export function InteractiveDiagram({ diagrams = [] }) {
   const hotspots = diagram.hotspots || [];
   const selectedHotspot =
     hotspots.find((h) => h.id === selectedHotspotId) || hotspots[0] || null;
+  const attribution =
+    diagram.attribution || DIAGRAM_ATTRIBUTIONS[diagram.id] || 'Zoology Atlas Vector Plate';
+  const isSaved = Boolean(savedDiagrams[diagram.id]);
+
+  useEffect(() => {
+    setQuizMode(false);
+    setQuizFeedback(null);
+    setSelectedHotspotId(null);
+    setZoom(1);
+    onView?.(diagram);
+  }, [activeIdx, diagram.id]);
 
   const startQuiz = () => {
     const shuffled = [...hotspots].sort(() => Math.random() - 0.5);
@@ -68,14 +85,8 @@ export function InteractiveDiagram({ diagrams = [] }) {
     setQuizScore(0);
     setQuizFeedback(null);
     setQuizMode(true);
+    setShowPins(true);
   };
-
-  useEffect(() => {
-    setQuizMode(false);
-    setQuizFeedback(null);
-    setSelectedHotspotId(null);
-    setZoom(1);
-  }, [activeIdx, diagrams]);
 
   const currentTarget = quizQueue[quizStep] || null;
   const quizFinished = quizMode && quizQueue.length > 0 && quizStep >= quizQueue.length;
@@ -86,20 +97,9 @@ export function InteractiveDiagram({ diagrams = [] }) {
       return;
     }
     if (quizFinished || !currentTarget || quizFeedback) return;
-
     const isCorrect = hs.id === currentTarget.id;
-    if (isCorrect) {
-      setQuizScore((s) => s + 1);
-    }
-    setQuizFeedback({
-      correct: isCorrect,
-      clickedLabel: hs.label,
-    });
-  };
-
-  const handleNextQuiz = () => {
-    setQuizFeedback(null);
-    setQuizStep((s) => s + 1);
+    if (isCorrect) setQuizScore((s) => s + 1);
+    setQuizFeedback({ correct: isCorrect, clickedLabel: hs.label });
   };
 
   return (
@@ -108,113 +108,111 @@ export function InteractiveDiagram({ diagrams = [] }) {
         fullscreen
           ? 'fixed inset-4 z-50 flex flex-col shadow-2xl overflow-auto'
           : 'print-break-inside-avoid'
-      } rounded-2xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] shadow-2xs overflow-hidden`}
+      } rounded-2xl border border-[var(--za-border)] bg-[var(--za-card)] overflow-hidden`}
     >
-      {/* Header */}
-      <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center">
-            <Eye className="w-4 h-4" />
+      {/* Unified Scientific Toolbar */}
+      <div className="px-4 py-3.5 border-b border-[var(--za-border)] bg-[var(--za-bg)]/70 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="min-w-0 flex-1">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[#40976D]">
+            Interactive Anatomy
           </div>
-          <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              <FormattedText text={diagram.title} />
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              {quizMode
-                ? 'Quiz Mode: Click the numbered pin matching the structure asked on the right!'
-                : diagram.subtitle ||
-                  'Click any numbered anatomical pin to inspect structure, function & exam relevance'}
-            </p>
-          </div>
+          <h3 className="font-heading text-sm sm:text-base font-bold text-[var(--za-text)] leading-snug">
+            <FormattedText text={diagram.title} />
+          </h3>
         </div>
 
-        <div className="no-print flex flex-wrap items-center gap-2">
-          {/* Show / Hide Labels */}
+        <div className="no-print flex flex-wrap items-center gap-1.5">
           {!quizMode && hotspots.length > 0 && (
             <button
               type="button"
               onClick={() => setShowPins((s) => !s)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D] cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D] cursor-pointer"
             >
               {showPins ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-              {showPins ? 'Hide Pins' : 'Show Pins'}
+              <span>{showPins ? 'Hide' : 'Labels'}</span>
             </button>
           )}
 
-          {/* Explore vs Quiz Mode toggle */}
           {hotspots.length > 1 && (
             <button
               type="button"
-              onClick={() => {
-                setShowPins(true);
-                quizMode ? setQuizMode(false) : startQuiz();
-              }}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+              onClick={() => (quizMode ? setQuizMode(false) : startQuiz())}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 quizMode
                   ? 'bg-[#D97706] text-white border-[#D97706]'
-                  : 'bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] border-[#E0E7E1] dark:border-[#20382F] hover:border-[#40976D]'
+                  : 'bg-[var(--za-card)] text-[var(--za-text)] border-[var(--za-border)] hover:border-[#40976D]'
               }`}
             >
               <Target className="w-3.5 h-3.5" />
-              {quizMode ? 'Exit Quiz' : 'Practice Labels'}
+              <span>{quizMode ? 'Exit' : 'Identify'}</span>
+            </button>
+          )}
+
+          <div className="flex items-center rounded-lg border border-[var(--za-border)] bg-[var(--za-card)] overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.max(0.85, +(z - 0.15).toFixed(2)))}
+              aria-label="Zoom out"
+              className="p-1.5 text-[var(--za-text)] hover:bg-[var(--za-bg)] cursor-pointer"
+            >
+              <ZoomOut className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom(1)}
+              aria-label="Reset zoom"
+              className="px-1.5 text-[11px] font-semibold text-[var(--za-muted)] hover:text-[var(--za-text)] cursor-pointer"
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(1.6, +(z + 0.15).toFixed(2)))}
+              aria-label="Zoom in"
+              className="p-1.5 text-[var(--za-text)] hover:bg-[var(--za-bg)] cursor-pointer"
+            >
+              <ZoomIn className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {onToggleSave && (
+            <button
+              type="button"
+              onClick={() => onToggleSave(diagram.id)}
+              aria-label={isSaved ? 'Remove diagram bookmark' : 'Save diagram'}
+              className={`p-1.5 rounded-lg border cursor-pointer ${
+                isSaved
+                  ? 'bg-[#D8EDB9] border-[#40976D] text-[#123E33]'
+                  : 'border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D]'
+              }`}
+            >
+              <Bookmark className="w-3.5 h-3.5" />
             </button>
           )}
 
           <button
             type="button"
             onClick={() => setFullscreen((f) => !f)}
-            aria-label={fullscreen ? 'Exit fullscreen' : 'Fullscreen diagram'}
-            className="p-1.5 rounded-lg border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D] cursor-pointer"
+            aria-label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+            className="p-1.5 rounded-lg border border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D] cursor-pointer"
           >
             {fullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
           </button>
-
-          {/* Zoom Controls */}
-          <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.max(0.85, +(z - 0.15).toFixed(2)))}
-              aria-label="Zoom out diagram"
-              className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
-            >
-              <ZoomOut className="w-3.5 h-3.5" />
-            </button>
-            <span className="px-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-              {Math.round(zoom * 100)}%
-            </span>
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.min(1.6, +(z + 0.15).toFixed(2)))}
-              aria-label="Zoom in diagram"
-              className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
-            >
-              <ZoomIn className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setZoom(1)}
-              aria-label="Reset diagram zoom"
-              className="p-1.5 border-l border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
-          </div>
         </div>
       </div>
 
       {/* Multi-diagram tabs */}
       {diagrams.length > 1 && (
-        <div className="no-print px-5 py-2.5 border-b border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 bg-white dark:bg-slate-900">
+        <div className="no-print px-4 py-2 border-b border-[var(--za-border)] flex flex-wrap gap-1.5 bg-[var(--za-card)]">
           {diagrams.map((d, idx) => (
             <button
               key={d.id || idx}
               type="button"
               onClick={() => setActiveIdx(idx)}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
                 idx === activeIdx
-                  ? 'bg-teal-700 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  ? 'bg-[#123E33] text-white'
+                  : 'bg-[var(--za-bg)] text-[var(--za-muted)] hover:text-[var(--za-text)]'
               }`}
             >
               <FormattedText text={d.tabLabel || d.title} />
@@ -223,36 +221,34 @@ export function InteractiveDiagram({ diagrams = [] }) {
         </div>
       )}
 
-      {/* Diagram + Info / Quiz Panel */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-slate-100 dark:divide-slate-800">
-        {/* SVG Canvas */}
-        <div className="lg:col-span-2 p-4 sm:p-6 bg-slate-50/50 dark:bg-slate-950/50 flex items-center justify-center overflow-auto">
-          <svg
-            viewBox={diagram.viewBox || '0 0 800 500'}
-            style={{ transform: `scale(${zoom})`, transformOrigin: 'center' }}
-            className="w-full h-auto max-h-[440px] select-none transition-transform duration-150 bg-white rounded-xl"
-            role="img"
-            aria-label={diagram.title}
-          >
-            {diagram.imageUrl ? (
-              <image
-                href={diagram.imageUrl}
-                x="0"
-                y="0"
-                width="800"
-                height="500"
-                preserveAspectRatio="xMidYMid meet"
-              />
-            ) : (
-              (diagram.svgElements || []).map((el, i) => (
-                <SvgPrimitive key={i} el={el} />
-              ))
-            )}
+      {/* Canvas */}
+      <div className="p-4 bg-white flex items-center justify-center overflow-auto border-b border-[var(--za-border)]">
+        <svg
+          viewBox={diagram.viewBox || '0 0 800 500'}
+          style={{ transform: `scale(${zoom})`, transformOrigin: 'center' }}
+          className="w-full h-auto max-h-[420px] select-none transition-transform duration-150"
+          role="img"
+          aria-label={diagram.title}
+        >
+          {diagram.imageUrl ? (
+            <image
+              href={diagram.imageUrl}
+              x="0"
+              y="0"
+              width="800"
+              height="500"
+              preserveAspectRatio="xMidYMid meet"
+            />
+          ) : (
+            (diagram.svgElements || []).map((el, i) => (
+              <SvgPrimitive key={i} el={el} />
+            ))
+          )}
 
-            {showPins && hotspots.map((hs, idx) => {
+          {showPins &&
+            hotspots.map((hs, idx) => {
               const isSelected = !quizMode && selectedHotspot?.id === hs.id;
-              const isQuizTargetReveal =
-                quizMode && quizFeedback && currentTarget?.id === hs.id;
+              const isQuizReveal = quizMode && quizFeedback && currentTarget?.id === hs.id;
 
               return (
                 <g
@@ -264,182 +260,119 @@ export function InteractiveDiagram({ diagrams = [] }) {
                   }}
                   className="cursor-pointer group"
                 >
-                  {(isSelected || isQuizTargetReveal) && (
-                    <circle r="17" className="fill-teal-500/20 animate-ping" />
+                  {(isSelected || isQuizReveal) && (
+                    <circle r="17" fill="#40976D" opacity="0.25" />
                   )}
                   <circle
                     r="12"
-                    className={`transition-all ${
-                      isQuizTargetReveal
-                        ? 'fill-emerald-600 stroke-white'
-                        : isSelected
-                        ? 'fill-amber-500 stroke-white'
-                        : 'fill-teal-700 stroke-white group-hover:fill-amber-500'
-                    }`}
+                    fill={isQuizReveal ? '#16A34A' : isSelected ? '#D97706' : '#123E33'}
+                    stroke="#FFFFFF"
                     strokeWidth="2.5"
                   />
                   <text
                     textAnchor="middle"
                     dominantBaseline="central"
-                    className="fill-white text-[11px] font-bold pointer-events-none"
+                    fill="#FFFFFF"
+                    fontSize="11"
+                    fontWeight="bold"
+                    className="pointer-events-none"
                   >
                     {idx + 1}
                   </text>
                 </g>
               );
             })}
-          </svg>
-        </div>
+        </svg>
+      </div>
 
-        {/* Right Panel: Explore Info OR Quiz Challenge */}
-        <div className="p-4 sm:p-5 flex flex-col justify-between bg-white dark:bg-slate-900">
-          {quizMode ? (
-            <div className="space-y-4">
-              {quizFinished ? (
-                <div className="rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 text-center space-y-3">
-                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                    Label Quiz Complete!
-                  </div>
-                  <div className="text-3xl font-bold text-slate-900 dark:text-white">
-                    {quizScore} / {quizQueue.length}
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
-                    {quizScore === quizQueue.length
-                      ? '100% anatomical accuracy! Ready for the diagram question.'
-                      : 'Great practice! Retry to lock in every label.'}
-                  </p>
+      {/* Structure Inspector / Quiz Footer */}
+      <div className="p-4 bg-[var(--za-card)] space-y-3">
+        {quizMode ? (
+          quizFinished ? (
+            <div className="rounded-xl bg-[var(--za-sage)] p-4 text-center space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+                Identification Complete
+              </div>
+              <div className="font-heading text-2xl font-extrabold text-[var(--za-text)]">
+                {quizScore} / {quizQueue.length}
+              </div>
+              <button
+                type="button"
+                onClick={startQuiz}
+                className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#123E33] text-white cursor-pointer"
+              >
+                Retry Identification
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div className="flex justify-between text-xs font-semibold text-[var(--za-muted)]">
+                <span>Locate structure {quizStep + 1} of {quizQueue.length}</span>
+                <span>Score: {quizScore}</span>
+              </div>
+              <div className="rounded-xl bg-[var(--za-sage)] p-3 text-sm font-bold text-[#123E33] dark:text-[#D8EDB9]">
+                <FormattedText text={currentTarget?.structure} />
+              </div>
+              {quizFeedback && (
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className={`font-semibold flex items-center gap-1 ${quizFeedback.correct ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>
+                    {quizFeedback.correct ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
+                    {quizFeedback.correct ? 'Correct!' : `Clicked ${quizFeedback.clickedLabel} (green = correct)`}
+                  </span>
                   <button
                     type="button"
-                    onClick={startQuiz}
-                    className="w-full py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 cursor-pointer"
+                    onClick={() => {
+                      setQuizFeedback(null);
+                      setQuizStep((s) => s + 1);
+                    }}
+                    className="px-3 py-1 rounded-lg bg-[#123E33] text-white font-semibold cursor-pointer"
                   >
-                    Retry Label Quiz
+                    Next →
                   </button>
                 </div>
-              ) : (
-                <>
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    <span>
-                      Question {quizStep + 1} of {quizQueue.length}
-                    </span>
-                    <span className="text-teal-700 dark:text-teal-400">
-                      Score: {quizScore}
-                    </span>
-                  </div>
-
-                  <div className="rounded-xl border border-teal-200 dark:border-teal-800 bg-teal-50/50 dark:bg-teal-950/30 p-4">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-1">
-                      Locate on Diagram:
-                    </div>
-                    <div className="text-base font-bold text-slate-900 dark:text-white">
-                      <FormattedText text={currentTarget?.structure} />
-                    </div>
-                  </div>
-
-                  {quizFeedback && (
-                    <div
-                      className={`rounded-xl border p-3.5 text-xs space-y-2 ${
-                        quizFeedback.correct
-                          ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200'
-                          : 'border-rose-300 bg-rose-50/70 dark:border-rose-800 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200'
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5 font-bold">
-                        {quizFeedback.correct ? (
-                          <>
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                            Correct!
-                          </>
-                        ) : (
-                          <>
-                            <XCircle className="w-4 h-4 text-rose-600" />
-                            You clicked: {quizFeedback.clickedLabel} (Green pin shows correct spot)
-                          </>
-                        )}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={handleNextQuiz}
-                        className="w-full py-1.5 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer"
-                      >
-                        Next Structure →
-                      </button>
-                    </div>
-                  )}
-                </>
               )}
             </div>
-          ) : selectedHotspot ? (
-            <div className="space-y-3">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-                    Pin #{hotspots.findIndex((h) => h.id === selectedHotspot.id) + 1} · Anatomical Structure
-                  </span>
-                  <h4 className="text-base font-bold text-slate-900 dark:text-white mt-0.5">
-                    <FormattedText text={selectedHotspot.structure} />
-                  </h4>
+          )
+        ) : (
+          selectedHotspot && (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-heading text-sm font-bold text-[var(--za-text)]">
+                  <FormattedText text={selectedHotspot.structure} />
                 </div>
                 {selectedHotspotId && (
                   <button
                     type="button"
                     onClick={() => setSelectedHotspotId(null)}
-                    className="no-print p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                    aria-label="Reset pin selection"
+                    className="no-print text-[var(--za-muted)] hover:text-[var(--za-text)] cursor-pointer"
+                    aria-label="Reset pin"
                   >
-                    <X className="w-4 h-4" />
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 )}
               </div>
-
-              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 border border-slate-100 dark:border-slate-800 space-y-2 text-xs leading-relaxed">
-                <div>
-                  <span className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1 mb-0.5">
-                    <Info className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-                    Structure &amp; Function
-                  </span>
-                  <p className="text-slate-600 dark:text-slate-300">
-                    <FormattedText text={selectedHotspot.functionText} />
-                  </p>
+              <p className="text-xs text-[var(--za-muted)] leading-relaxed">
+                <FormattedText text={selectedHotspot.functionText} />
+              </p>
+              {selectedHotspot.examRelevance && (
+                <div className="text-xs text-[#D97706] font-medium flex items-start gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                  <span><FormattedText text={selectedHotspot.examRelevance} /></span>
                 </div>
+              )}
 
-                {selectedHotspot.examRelevance && (
-                  <div className="pt-2 border-t border-slate-200/70 dark:border-slate-700">
-                    <span className="font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1 mb-0.5">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      Exam Relevance
-                    </span>
-                    <p className="text-slate-700 dark:text-slate-200">
-                      <FormattedText text={selectedHotspot.examRelevance} />
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-          ) : (
-            <div className="text-xs text-slate-500">
-              Click any pin on the diagram to view anatomical details.
-            </div>
-          )}
-
-          {/* Quick Pin Pills (hidden in Quiz Mode so labels aren't spoiled!) */}
-          {!quizMode && (
-            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-2">
-                Labeled Parts ({hotspots.length})
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {showPins && hotspots.map((hs, idx) => {
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--za-border)]">
+                {hotspots.map((hs, idx) => {
                   const active = selectedHotspot?.id === hs.id;
                   return (
                     <button
                       key={hs.id}
                       type="button"
                       onClick={() => setSelectedHotspotId(hs.id)}
-                      className={`px-2 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer ${
+                      className={`px-2 py-1 rounded-md text-[11px] font-medium border cursor-pointer ${
                         active
-                          ? 'bg-amber-500 text-white border-amber-500'
-                          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-500'
+                          ? 'bg-[#D97706] text-white border-[#D97706]'
+                          : 'bg-[var(--za-bg)] text-[var(--za-text)] border-[var(--za-border)] hover:border-[#40976D]'
                       }`}
                     >
                       {idx + 1}. <FormattedText text={hs.label} />
@@ -448,7 +381,11 @@ export function InteractiveDiagram({ diagrams = [] }) {
                 })}
               </div>
             </div>
-          )}
+          )
+        )}
+
+        <div className="text-[11px] text-[var(--za-muted)] pt-1 border-t border-[var(--za-border)]/60 flex items-center justify-between">
+          <span>Source: {attribution}</span>
         </div>
       </div>
     </div>

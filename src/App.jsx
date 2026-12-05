@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { UNITS } from './data';
 import { UNIT_EXTRAS } from './data/quizAndSpecs';
+import { resolveConceptResources } from './data/conceptMap';
 import { TopNav } from './components/Layout/TopNav';
 import { ChapterSidebar } from './components/Layout/ChapterSidebar';
 import { CommandSearch } from './components/Layout/CommandSearch';
@@ -18,29 +19,10 @@ const STORAGE_DARK_KEY = 'zoo_b050502t_dark_mode_v1';
 const STORAGE_BOOKMARKS_KEY = 'zoo_atlas_bookmarks_v1';
 const STORAGE_RECENT_KEY = 'zoo_atlas_recent_v1';
 const STORAGE_FC_RATINGS_KEY = 'zoo_atlas_fc_ratings_v1';
-
-const TOPIC_VISUAL_IDS = {
-  'u1-origin': { diagrams: ['diag-chordate-plan'], sims: ['sim-chordate-fate'], tables: ['u1-comp-chord-nonchord'] },
-  'u1-classification': { mindMaps: ['mm-chordata'] },
-  'u1-hemichordata': { diagrams: ['diag-balanoglossus', 'diag-tornaria', 'diag-balano-ls', 'diag-balano-ts'] },
-  'u2-cephalochordata': { diagrams: ['diag-amphioxus', 'diag-amphioxus-ts', 'diag-amphioxus-circ'], tables: ['u2-comp-proto'] },
-  'u2-urochordata': { diagrams: ['diag-herdmania', 'diag-ascidian-tadpole'], sims: ['sim-herdmania-heart'], walkthroughs: ['wt-retrogressive'] },
-  'u3-classification': { mindMaps: ['mm-pisces', 'mm-amphibia', 'mm-reptilia', 'mm-aves', 'mm-mammalia'] },
-  'u3-snakes': { diagrams: ['diag-snake-fangs', 'diag-snake-scales', 'diag-snake-skull'], walkthroughs: ['wt-snake-bite'], tables: ['u3-comp-snakes'], snakeKey: true },
-  'u3-neoteny': { diagrams: ['diag-axolotl'], sims: ['sim-axolotl'] },
-  'u3-migration': { diagrams: ['diag-bird-migration'] },
-  'u3-dentition': { dentalExplorer: true },
-  'u4-integument': { diagrams: ['diag-mammalian-skin', 'diag-fish-scales', 'diag-feather'], tables: ['u4-comp-integument'] },
-  'u4-skeletal': { diagrams: ['diag-visceral-arches'], sims: ['sim-jaw-ear'], tables: ['u4-comp-jaw-susp'] },
-  'u5-alimentary': { diagrams: ['diag-bird-ruminant', 'diag-spiral-valve'], sims: ['sim-ruminant-gut'], walkthroughs: ['wt-ruminant-cud'], tables: ['u5-comp-digestive'], mindMaps: ['mm-digestive-trends'] },
-  'u5-glands-dentition': { diagrams: ['diag-tooth-attach', 'diag-tooth-ls'] },
-  'u6-comp-resp': { diagrams: ['diag-avian-airsacs', 'diag-gill-types'], sims: ['sim-gill-exchange'], walkthroughs: ['wt-avian-respiration'], tables: ['u6-comp-resp-table'] },
-  'u6-accessory-fish': { diagrams: ['diag-fish-accessory'], mindMaps: ['mm-respiration'] },
-  'u7-circulatory': { diagrams: ['diag-heart-evol'], sims: ['sim-heart-mixing'], walkthroughs: ['wt-heart-evolution'], aorticExplorer: true },
-  'u7-urinogenital': { diagrams: ['diag-mammalian-uteri', 'diag-kidney-succession'], tables: ['u7-comp-kidney'] },
-  'u8-brain-plan': { diagrams: ['diag-brain-ventricles'], mindMaps: ['mm-brain-divisions'] },
-  'u8-brain-comparative': { diagrams: ['diag-mammal-brain-sagittal'], sims: ['sim-brain-enceph'], walkthroughs: ['wt-brain-trends'], tables: ['u8-comp-brain'], brainViewer: true },
-};
+const STORAGE_POSITION_KEY = 'zoo_atlas_position_v1';
+const STORAGE_VIEWED_KEY = 'zoo_atlas_viewed_v1';
+const STORAGE_SAVED_DIAG_KEY = 'zoo_atlas_saved_diagrams_v1';
+const STORAGE_RECENT_DIAG_KEY = 'zoo_atlas_recent_diagrams_v1';
 
 function parseHashRoute() {
   const raw = window.location.hash.replace(/^#\/?/, '');
@@ -78,6 +60,15 @@ function parseHashRoute() {
   };
 }
 
+function loadJson(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export function App() {
   const initial = parseHashRoute();
   const [activeTab, setActiveTab] = useState(initial.tab);
@@ -85,54 +76,21 @@ export function App() {
   const [activeUnitId, setActiveUnitId] = useState(initial.unitId);
   const [activeTopicId, setActiveTopicId] = useState(initial.topicId);
   const [activeSectionId, setActiveSectionId] = useState(initial.sectionId);
+  const [learningMode, setLearningMode] = useState('understand');
   const [fullChapterMode, setFullChapterMode] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
   const [chapterDrawerOpen, setChapterDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const [darkMode, setDarkMode] = useState(() => {
-    try {
-      return localStorage.getItem(STORAGE_DARK_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
-
-  const [revisedTopics, setRevisedTopics] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_REVISED_KEY);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
-
-  const [bookmarks, setBookmarks] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_BOOKMARKS_KEY);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
-
-  const [recentTopics, setRecentTopics] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_RECENT_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [flashcardRatings, setFlashcardRatings] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_FC_RATINGS_KEY);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
+  const [darkMode, setDarkMode] = useState(() => loadJson(STORAGE_DARK_KEY, false) === true);
+  const [revisedTopics, setRevisedTopics] = useState(() => loadJson(STORAGE_REVISED_KEY, {}));
+  const [bookmarks, setBookmarks] = useState(() => loadJson(STORAGE_BOOKMARKS_KEY, {}));
+  const [recentTopics, setRecentTopics] = useState(() => loadJson(STORAGE_RECENT_KEY, []));
+  const [flashcardRatings, setFlashcardRatings] = useState(() => loadJson(STORAGE_FC_RATINGS_KEY, {}));
+  const [lastPosition, setLastPosition] = useState(() => loadJson(STORAGE_POSITION_KEY, null));
+  const [conceptsViewed, setConceptsViewed] = useState(() => loadJson(STORAGE_VIEWED_KEY, {}));
+  const [savedDiagrams, setSavedDiagrams] = useState(() => loadJson(STORAGE_SAVED_DIAG_KEY, {}));
+  const [recentDiagrams, setRecentDiagrams] = useState(() => loadJson(STORAGE_RECENT_DIAG_KEY, []));
 
   useEffect(() => {
     const root = document.documentElement;
@@ -146,36 +104,38 @@ export function App() {
   }, [darkMode]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_REVISED_KEY, JSON.stringify(revisedTopics));
-    } catch {
-      // ignore
-    }
+    try { localStorage.setItem(STORAGE_REVISED_KEY, JSON.stringify(revisedTopics)); } catch {}
   }, [revisedTopics]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_BOOKMARKS_KEY, JSON.stringify(bookmarks));
-    } catch {
-      // ignore
-    }
+    try { localStorage.setItem(STORAGE_BOOKMARKS_KEY, JSON.stringify(bookmarks)); } catch {}
   }, [bookmarks]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(recentTopics));
-    } catch {
-      // ignore
-    }
+    try { localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(recentTopics)); } catch {}
   }, [recentTopics]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_FC_RATINGS_KEY, JSON.stringify(flashcardRatings));
-    } catch {
-      // ignore
-    }
+    try { localStorage.setItem(STORAGE_FC_RATINGS_KEY, JSON.stringify(flashcardRatings)); } catch {}
   }, [flashcardRatings]);
+
+  useEffect(() => {
+    try { localStorage.setItem(STORAGE_VIEWED_KEY, JSON.stringify(conceptsViewed)); } catch {}
+  }, [conceptsViewed]);
+
+  useEffect(() => {
+    try { localStorage.setItem(STORAGE_SAVED_DIAG_KEY, JSON.stringify(savedDiagrams)); } catch {}
+  }, [savedDiagrams]);
+
+  useEffect(() => {
+    try { localStorage.setItem(STORAGE_RECENT_DIAG_KEY, JSON.stringify(recentDiagrams)); } catch {}
+  }, [recentDiagrams]);
+
+  useEffect(() => {
+    if (lastPosition) {
+      try { localStorage.setItem(STORAGE_POSITION_KEY, JSON.stringify(lastPosition)); } catch {}
+    }
+  }, [lastPosition]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -210,6 +170,9 @@ export function App() {
     [revisedTopics]
   );
 
+  const conceptsViewedCount = Object.keys(conceptsViewed).length;
+  const masteredCardsCount = Object.values(flashcardRatings).filter((r) => r === 'easy').length;
+
   const flatSections = useMemo(() => {
     const list = [];
     for (const t of activeUnit.topics || []) {
@@ -238,10 +201,15 @@ export function App() {
     (t) => t.id === activeTopicId
   );
 
-  const recordRecent = (unitId, topicId) => {
+  const recordConceptVisit = (unitId, topicId, sectionId = null, mode = 'understand') => {
     const u = UNITS.find((x) => x.id === unitId);
     const t = u?.topics?.find((x) => x.id === topicId);
     if (!u || !t) return;
+
+    const viewedKey = sectionId || topicId;
+    setConceptsViewed((prev) => ({ ...prev, [viewedKey]: true }));
+    setLastPosition({ unitId, topicId, sectionId, mode, updatedAt: Date.now() });
+
     setRecentTopics((prev) => {
       const filtered = prev.filter((x) => x.topicId !== topicId);
       return [{ unitId, topicId, unitNumber: u.number, title: t.title }, ...filtered].slice(0, 6);
@@ -280,19 +248,33 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const navigateUnit = (unitId, topicId = null, sectionId = null) => {
+  const navigateUnit = (unitId, topicId = null, sectionId = null, mode = 'understand') => {
     setActiveTab('learn');
     setSubview('unit');
     setActiveUnitId(unitId);
     setActiveTopicId(topicId);
     setActiveSectionId(sectionId);
+    setLearningMode(mode);
     setFullChapterMode(false);
-    if (topicId) recordRecent(unitId, topicId);
+    if (topicId) recordConceptVisit(unitId, topicId, sectionId, mode);
     const parts = [unitId];
     if (topicId) parts.push(topicId);
     if (sectionId) parts.push(sectionId);
     window.location.hash = `#/${parts.join('/')}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleResumeLastPosition = () => {
+    if (lastPosition?.unitId && lastPosition?.topicId) {
+      navigateUnit(
+        lastPosition.unitId,
+        lastPosition.topicId,
+        lastPosition.sectionId || null,
+        lastPosition.mode || 'understand'
+      );
+    } else {
+      navigateUnit(UNITS[0].id, UNITS[0].topics[0].id);
+    }
   };
 
   const handleSearchSelect = (res) => {
@@ -319,6 +301,14 @@ export function App() {
     }
   };
 
+  const handleViewDiagram = (diagram) => {
+    if (!diagram?.id) return;
+    setRecentDiagrams((prev) => {
+      const filtered = prev.filter((d) => d.id !== diagram.id);
+      return [{ id: diagram.id, label: diagram.tabLabel || diagram.title }, ...filtered].slice(0, 5);
+    });
+  };
+
   const toggleRevised = (topicId) => {
     setRevisedTopics((prev) => ({ ...prev, [topicId]: !prev[topicId] }));
   };
@@ -327,20 +317,8 @@ export function App() {
     setBookmarks((prev) => ({ ...prev, [topicId]: !prev[topicId] }));
   };
 
-  const getVisualsForTopic = (unit, topicId) => {
-    const cfg = TOPIC_VISUAL_IDS[topicId];
-    if (!cfg) return {};
-    return {
-      diagrams: (unit.diagrams || []).filter((d) => cfg.diagrams?.includes(d.id)),
-      sims: (unit.simulations || []).filter((s) => cfg.sims?.includes(s.id)),
-      walkthroughs: (unit.walkthroughs || []).filter((w) => cfg.walkthroughs?.includes(w.id)),
-      mindMaps: (unit.mindMaps || []).filter((m) => cfg.mindMaps?.includes(m.id)),
-      tables: (unit.comparativeTables || []).filter((t) => cfg.tables?.includes(t.id)),
-      snakeKey: cfg.snakeKey,
-      dentalExplorer: cfg.dentalExplorer,
-      aorticExplorer: cfg.aorticExplorer,
-      brainViewer: cfg.brainViewer,
-    };
+  const toggleSaveDiagram = (diagramId) => {
+    setSavedDiagrams((prev) => ({ ...prev, [diagramId]: !prev[diagramId] }));
   };
 
   const inChapterContext = activeTab === 'learn' && subview === 'unit';
@@ -385,8 +363,12 @@ export function App() {
               units={UNITS}
               revisedTopics={revisedTopics}
               recentTopics={recentTopics}
+              lastPosition={lastPosition}
+              conceptsViewedCount={conceptsViewedCount}
+              masteredCardsCount={masteredCardsCount}
               onSelectUnit={(uId) => navigateUnit(uId)}
               onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
+              onResumeLastPosition={handleResumeLastPosition}
               onSelectTab={selectPrimaryTab}
               onOpenSyllabus={openSyllabus}
             />
@@ -434,12 +416,25 @@ export function App() {
               topic={activeSectionEntry.topic}
               activeSection={activeSectionEntry.section}
               conceptNumber={activeSectionIndex + 1}
-              visuals={getVisualsForTopic(activeUnit, activeSectionEntry.topic.id)}
+              initialMode={learningMode}
+              onModeChange={(m) => {
+                setLearningMode(m);
+                setLastPosition((prev) => (prev ? { ...prev, mode: m } : prev));
+              }}
+              visuals={resolveConceptResources(
+                activeUnit,
+                unitExtras,
+                activeSectionEntry.topic.id,
+                activeSectionEntry.section.id
+              )}
               unitExtras={unitExtras}
               isRevised={Boolean(revisedTopics[activeSectionEntry.topic.id])}
               isBookmarked={Boolean(bookmarks[activeSectionEntry.topic.id])}
               onToggleRevised={() => toggleRevised(activeSectionEntry.topic.id)}
               onToggleBookmark={() => toggleBookmark(activeSectionEntry.topic.id)}
+              savedDiagrams={savedDiagrams}
+              onSaveDiagram={toggleSaveDiagram}
+              onOpenDiagram={handleViewDiagram}
               onFullChapterPrint={() => setFullChapterMode(true)}
               hasPrev={activeSectionIndex > 0}
               hasNext={activeSectionIndex < flatSections.length - 1}
@@ -461,12 +456,20 @@ export function App() {
               unit={activeUnit}
               topic={activeTopic}
               conceptNumber={activeTopicIndex + 1}
-              visuals={getVisualsForTopic(activeUnit, activeTopic.id)}
+              initialMode={learningMode}
+              onModeChange={(m) => {
+                setLearningMode(m);
+                setLastPosition((prev) => (prev ? { ...prev, mode: m } : prev));
+              }}
+              visuals={resolveConceptResources(activeUnit, unitExtras, activeTopic.id, null)}
               unitExtras={unitExtras}
               isRevised={Boolean(revisedTopics[activeTopic.id])}
               isBookmarked={Boolean(bookmarks[activeTopic.id])}
               onToggleRevised={() => toggleRevised(activeTopic.id)}
               onToggleBookmark={() => toggleBookmark(activeTopic.id)}
+              savedDiagrams={savedDiagrams}
+              onSaveDiagram={toggleSaveDiagram}
+              onOpenDiagram={handleViewDiagram}
               onFullChapterPrint={() => setFullChapterMode(true)}
               hasPrev={activeTopicIndex > 0}
               hasNext={activeTopicIndex < (activeUnit.topics?.length || 0) - 1}
@@ -495,7 +498,16 @@ export function App() {
           )}
 
           {activeTab === 'explore' && (
-            <ExploreWorkspace key={subview} units={UNITS} initialSubTab={subview} />
+            <ExploreWorkspace
+              key={subview}
+              units={UNITS}
+              initialSubTab={subview}
+              savedDiagrams={savedDiagrams}
+              recentDiagrams={recentDiagrams}
+              onToggleSaveDiagram={toggleSaveDiagram}
+              onViewDiagram={handleViewDiagram}
+              onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
+            />
           )}
 
           {activeTab === 'practice' && (

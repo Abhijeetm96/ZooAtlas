@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   BookOpen,
   Clock,
@@ -7,8 +7,12 @@ import {
   Circle,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Sparkles,
   FileText,
+  Maximize2,
+  Minimize2,
+  GripVertical,
 } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
 import { InteractiveDiagram } from '../Interactive/InteractiveDiagram';
@@ -24,11 +28,31 @@ import { DentalFormulaExplorer } from '../Interactive/DentalFormulaExplorer';
 import { AorticArchesExplorer } from '../Interactive/AorticArchesExplorer';
 import { BrainComparisonViewer } from '../Interactive/BrainComparisonViewer';
 
-const MODES = [
-  { id: 'understand', label: 'Understand' },
-  { id: 'visualize', label: 'Visualize' },
-  { id: 'remember', label: 'Remember' },
-  { id: 'test', label: 'Test yourself' },
+const STAGES = [
+  {
+    id: 'understand',
+    step: 1,
+    label: 'Understand',
+    objective: 'Read the core biological principles, definitions & anatomical explanations.',
+  },
+  {
+    id: 'visualize',
+    step: 2,
+    label: 'Visualize',
+    objective: 'Explore interactive specimens, simulations, mind maps & comparative tables.',
+  },
+  {
+    id: 'remember',
+    step: 3,
+    label: 'Remember',
+    objective: 'Reinforce key terms using concept-specific mnemonics & active-recall flashcards.',
+  },
+  {
+    id: 'test',
+    step: 4,
+    label: 'Test Yourself',
+    objective: 'Verify conceptual mastery with targeted examination questions.',
+  },
 ];
 
 function computeReadingMinutes(sections) {
@@ -55,17 +79,62 @@ function isDefinitionPoint(text) {
   );
 }
 
+function ExpandableDefinition({ text, subpoints = [] }) {
+  const [expanded, setExpanded] = useState(true);
+  return (
+    <div className="rounded-xl bg-[var(--za-sage)] border border-[var(--za-border)] overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setExpanded((e) => !e)}
+        className="w-full px-5 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer"
+      >
+        <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+          <BookOpen className="w-3.5 h-3.5" />
+          Scientific Definition
+        </span>
+        <ChevronDown
+          className={`w-4 h-4 text-[var(--za-muted)] transition-transform ${
+            expanded ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
+      {expanded && (
+        <div className="px-5 pb-4 space-y-2 border-t border-[var(--za-border)]/60 pt-3">
+          <div className="reading-prose">
+            <FormattedText text={text} />
+          </div>
+          {subpoints.length > 0 && (
+            <ul className="pl-4 space-y-1.5 text-[15px] text-[var(--za-muted)]">
+              {subpoints.map((sub, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="text-[#40976D] font-bold">›</span>
+                  <span><FormattedText text={sub} /></span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function TopicPage({
   unit,
   topic,
   activeSection = null,
   conceptNumber = 1,
+  initialMode = 'understand',
+  onModeChange,
   visuals = {},
   unitExtras = {},
   isRevised,
   isBookmarked,
   onToggleRevised,
   onToggleBookmark,
+  onSaveDiagram,
+  savedDiagrams = {},
+  onOpenDiagram,
   onPrev,
   onNext,
   prevLabel,
@@ -74,11 +143,43 @@ export function TopicPage({
   hasNext,
   onFullChapterPrint,
 }) {
-  const [mode, setMode] = useState('understand');
+  const [mode, setMode] = useState(initialMode || 'understand');
+  const [visitedStages, setVisitedStages] = useState({ [initialMode || 'understand']: true });
+  const [splitPercent, setSplitPercent] = useState(56);
+  const [wideVisual, setWideVisual] = useState(false);
+  const splitContainerRef = useRef(null);
+  const draggingRef = useRef(false);
 
   useEffect(() => {
-    setMode('understand');
+    const nextMode = initialMode || 'understand';
+    setMode(nextMode);
+    setVisitedStages({ [nextMode]: true });
+    setWideVisual(false);
   }, [topic.id, activeSection?.id]);
+
+  const changeMode = (nextMode) => {
+    setMode(nextMode);
+    setVisitedStages((prev) => ({ ...prev, [nextMode]: true }));
+    onModeChange?.(nextMode);
+  };
+
+  useEffect(() => {
+    const onMouseMove = (e) => {
+      if (!draggingRef.current || !splitContainerRef.current) return;
+      const rect = splitContainerRef.current.getBoundingClientRect();
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      setSplitPercent(Math.min(70, Math.max(38, Math.round(pct))));
+    };
+    const onMouseUp = () => {
+      draggingRef.current = false;
+    };
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
+  }, []);
 
   const sectionsToRender = useMemo(
     () => (activeSection ? [activeSection] : topic.pointers || []),
@@ -96,14 +197,30 @@ export function TopicPage({
     walkthroughs = [],
     mindMaps = [],
     tables = [],
+    mnemonics = [],
+    unitMnemonics = [],
+    flashcards = [],
+    isUnitFallbackFlashcards = false,
+    quiz = [],
+    isUnitFallbackQuiz = false,
     snakeKey,
     dentalExplorer,
     aorticExplorer,
     brainViewer,
   } = visuals;
 
-  const hasSplitVisual = diagrams.length > 0 || sims.length > 0;
-  const primaryMnemonic = unit.mnemonics?.[0] || null;
+  const hasSplitVisual =
+    diagrams.length > 0 ||
+    sims.length > 0 ||
+    walkthroughs.length > 0 ||
+    mindMaps.length > 0 ||
+    snakeKey ||
+    dentalExplorer ||
+    aorticExplorer ||
+    brainViewer;
+
+  const currentStageIndex = STAGES.findIndex((s) => s.id === mode);
+  const currentStage = STAGES[currentStageIndex] || STAGES[0];
 
   return (
     <article className="space-y-6 pb-10">
@@ -185,52 +302,120 @@ export function TopicPage({
           )}
         </div>
 
-        {/* 4 Learning Mode Pills */}
-        <div className="no-print flex flex-wrap gap-2 pt-1">
-          {MODES.map((m) => {
-            const active = mode === m.id;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setMode(m.id)}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-[#123E33] text-white'
-                    : 'bg-[var(--za-sage)] text-[var(--za-text)] hover:bg-[var(--za-lime)]/60'
-                }`}
-              >
-                {m.label}
-              </button>
-            );
-          })}
+        {/* Guided 4-Stage Journey Bar */}
+        <div className="no-print rounded-2xl border border-[var(--za-border)] bg-[var(--za-card)] p-4 space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {STAGES.map((st, idx) => {
+              const active = mode === st.id;
+              const visited = Boolean(visitedStages[st.id]);
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => changeMode(st.id)}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#123E33] text-white'
+                      : visited
+                      ? 'bg-[var(--za-sage)] text-[#123E33] dark:text-[#D8EDB9]'
+                      : 'bg-[var(--za-bg)] text-[var(--za-muted)] hover:text-[var(--za-text)]'
+                  }`}
+                >
+                  <span
+                    className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${
+                      active
+                        ? 'bg-[#D8EDB9] text-[#123E33]'
+                        : visited
+                        ? 'bg-[#40976D] text-white'
+                        : 'bg-[var(--za-border)] text-[var(--za-text)]'
+                    }`}
+                  >
+                    {idx + 1}
+                  </span>
+                  {st.label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--za-muted)] pt-1 border-t border-[var(--za-border)]/70">
+            <span>
+              <strong className="text-[var(--za-text)]">Stage {currentStage.step} Objective:</strong>{' '}
+              {currentStage.objective}
+            </span>
+            <div className="flex items-center gap-2">
+              {currentStageIndex > 0 && (
+                <button
+                  type="button"
+                  onClick={() => changeMode(STAGES[currentStageIndex - 1].id)}
+                  className="font-semibold hover:text-[var(--za-text)] cursor-pointer"
+                >
+                  ← {STAGES[currentStageIndex - 1].label}
+                </button>
+              )}
+              {currentStageIndex < STAGES.length - 1 && (
+                <button
+                  type="button"
+                  onClick={() => changeMode(STAGES[currentStageIndex + 1].id)}
+                  className="font-bold text-[#40976D] hover:underline cursor-pointer"
+                >
+                  Next: {STAGES[currentStageIndex + 1].label} →
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </header>
 
-      {/* MODE 1: UNDERSTAND (Split View: Editorial Text Left + Sticky Interactive Visual Right) */}
+      {/* STAGE 1: UNDERSTAND (Resizable Desktop Split View + Full-Width Diagram Toggle) */}
       {mode === 'understand' && (
         <div className="space-y-6">
+          {hasSplitVisual && (
+            <div className="no-print hidden lg:flex justify-end">
+              <button
+                type="button"
+                onClick={() => setWideVisual((w) => !w)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D] cursor-pointer"
+              >
+                {wideVisual ? (
+                  <>
+                    <Minimize2 className="w-3.5 h-3.5" /> Restore split reading view
+                  </>
+                ) : (
+                  <>
+                    <Maximize2 className="w-3.5 h-3.5" /> Full-width diagram mode
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+
           <div
-            className={`grid grid-cols-1 ${
-              hasSplitVisual ? 'lg:grid-cols-12 gap-6 items-start' : ''
+            ref={splitContainerRef}
+            className={`${
+              hasSplitVisual && !wideVisual ? 'lg:flex lg:items-start lg:gap-2' : 'space-y-6'
             }`}
           >
-            {/* Left: Clean Editorial Textbook Prose */}
+            {/* Left: Editorial Prose Column */}
             <div
+              style={
+                hasSplitVisual && !wideVisual
+                  ? { flexBasis: `${splitPercent}%` }
+                  : undefined
+              }
               className={`${
-                hasSplitVisual ? 'lg:col-span-7' : 'max-w-3xl'
-              } rounded-2xl border border-[var(--za-border)] bg-[var(--za-card)] p-6 sm:p-8 space-y-8`}
+                hasSplitVisual && !wideVisual ? 'lg:min-w-[340px]' : 'max-w-3xl'
+              } space-y-8 py-2`}
             >
               {sectionsToRender.map((sec, sIdx) => (
                 <section
                   key={sec.id || sIdx}
                   id={sec.id}
                   className={`space-y-5 ${
-                    sIdx > 0 ? 'pt-7 border-t border-[var(--za-border)]' : ''
+                    sIdx > 0 ? 'pt-8 border-t border-[var(--za-border)]' : ''
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#123E33] dark:text-[#D8EDB9]">
+                    <h2 className="font-heading text-2xl font-bold text-[#123E33] dark:text-[#D8EDB9]">
                       <FormattedText text={sec.title} />
                     </h2>
                     {sec.tag && (
@@ -248,28 +433,11 @@ export function TopicPage({
 
                       if (isDefinitionPoint(text)) {
                         return (
-                          <div
+                          <ExpandableDefinition
                             key={pIdx}
-                            className="rounded-xl bg-[var(--za-sage)] border border-[var(--za-border)] p-5 space-y-2"
-                          >
-                            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
-                              <BookOpen className="w-3.5 h-3.5" />
-                              Technical Definition
-                            </div>
-                            <div className="reading-prose">
-                              <FormattedText text={text} />
-                            </div>
-                            {subpoints.length > 0 && (
-                              <ul className="pl-4 space-y-1.5 text-[15px] text-[var(--za-muted)]">
-                                {subpoints.map((sub, subIdx) => (
-                                  <li key={subIdx} className="flex items-start gap-2">
-                                    <span className="text-[#40976D] font-bold">›</span>
-                                    <span><FormattedText text={sub} /></span>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </div>
+                            text={text}
+                            subpoints={subpoints}
+                          />
                         );
                       }
 
@@ -296,49 +464,80 @@ export function TopicPage({
               ))}
             </div>
 
-            {/* Right: Sticky Interactive Anatomy / Lab */}
+            {/* Resizable Divider Handle (Desktop Only) */}
+            {hasSplitVisual && !wideVisual && (
+              <div
+                onMouseDown={() => {
+                  draggingRef.current = true;
+                }}
+                title="Drag to resize reading & diagram panels"
+                className="no-print hidden lg:flex items-center justify-center w-4 self-stretch cursor-col-resize group shrink-0"
+              >
+                <div className="w-1 h-16 rounded-full bg-[var(--za-border)] group-hover:bg-[#40976D] flex items-center justify-center">
+                  <GripVertical className="w-3 h-3 text-[var(--za-muted)]" />
+                </div>
+              </div>
+            )}
+
+            {/* Right: Sticky Concept-Specific Visual Canvas */}
             {hasSplitVisual && (
-              <aside className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+              <aside
+                style={
+                  !wideVisual
+                    ? { flexBasis: `${100 - splitPercent}%` }
+                    : undefined
+                }
+                className={`${
+                  !wideVisual ? 'lg:sticky lg:top-20 lg:min-w-[320px]' : ''
+                } mt-6 lg:mt-0 space-y-5`}
+              >
                 {diagrams.length > 0 && (
-                  <InteractiveDiagram diagrams={diagrams} />
+                  <InteractiveDiagram
+                    diagrams={diagrams}
+                    savedDiagrams={savedDiagrams}
+                    onToggleSave={onSaveDiagram}
+                    onView={onOpenDiagram}
+                  />
                 )}
                 {diagrams.length === 0 && sims.length > 0 && (
                   <InteractiveSimulation simulations={sims} />
                 )}
+                {diagrams.length === 0 && sims.length === 0 && walkthroughs.length > 0 && (
+                  <StepWalkthrough walkthrough={walkthroughs[0]} />
+                )}
+                {diagrams.length === 0 && sims.length === 0 && walkthroughs.length === 0 && mindMaps.length > 0 && (
+                  <MindMapViewer mindMaps={mindMaps} />
+                )}
+                {diagrams.length === 0 && dentalExplorer && <DentalFormulaExplorer />}
+                {diagrams.length === 0 && aorticExplorer && <AorticArchesExplorer />}
+                {diagrams.length === 0 && snakeKey && <SnakeIdentificationKey />}
+                {diagrams.length === 0 && brainViewer && <BrainComparisonViewer />}
               </aside>
             )}
           </div>
 
-          {/* Inline Memory Boost Bar */}
-          {primaryMnemonic && (
-            <div className="rounded-2xl border border-[#D97706]/30 bg-amber-50/60 dark:bg-amber-950/20 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <Sparkles className="w-4 h-4 text-[#D97706] mt-1 shrink-0" />
-                <div className="text-sm">
-                  <span className="font-bold uppercase tracking-wider text-xs text-[#D97706] mr-2">
-                    MEMORY BOOST
-                  </span>
-                  <span className="font-semibold text-[var(--za-text)]">
-                    <FormattedText text={primaryMnemonic.trick} />
-                  </span>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setMode('remember')}
-                className="text-xs font-bold text-[#D97706] hover:underline cursor-pointer"
-              >
-                Decode &amp; flashcards →
-              </button>
+          {/* Concept-Specific Mnemonic ONLY (never falls back to unrelated unit mnemonic) */}
+          {mnemonics.length > 0 && (
+            <div className="space-y-3 pt-2">
+              {mnemonics.map((mn) => (
+                <MnemonicCard key={mn.id} mnemonic={mn} />
+              ))}
             </div>
           )}
         </div>
       )}
 
-      {/* MODE 2: VISUALIZE */}
+      {/* STAGE 2: VISUALIZE */}
       {mode === 'visualize' && (
         <div className="space-y-6">
-          {diagrams.length > 0 && <InteractiveDiagram diagrams={diagrams} />}
+          {diagrams.length > 0 && (
+            <InteractiveDiagram
+              diagrams={diagrams}
+              savedDiagrams={savedDiagrams}
+              onToggleSave={onSaveDiagram}
+              onView={onOpenDiagram}
+            />
+          )}
           {sims.length > 0 && <InteractiveSimulation simulations={sims} />}
           {walkthroughs.map((wt) => (
             <StepWalkthrough key={wt.id} walkthrough={wt} />
@@ -351,35 +550,72 @@ export function TopicPage({
           {tables.map((tbl) => (
             <ComparativeTable key={tbl.id} tableData={tbl} />
           ))}
+          {!hasSplitVisual && tables.length === 0 && (
+            <div className="rounded-2xl border border-[var(--za-border)] bg-[var(--za-card)] p-6 text-sm text-[var(--za-muted)]">
+              No standalone diagram is mapped to this specific subtopic. Switch to <strong>Understand</strong> or explore the full Unit in the <strong>Explore</strong> workspace.
+            </div>
+          )}
         </div>
       )}
 
-      {/* MODE 3: REMEMBER */}
+      {/* STAGE 3: REMEMBER */}
       {mode === 'remember' && (
         <div className="space-y-6">
-          {unit.mnemonics?.length > 0 && (
+          {mnemonics.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {unit.mnemonics.map((mn) => (
+              {mnemonics.map((mn) => (
                 <MnemonicCard key={mn.id} mnemonic={mn} />
               ))}
             </div>
-          )}
-          {unit.flashcards?.length > 0 && (
-            <FlashcardDeck
-              flashcards={unit.flashcards}
-              unitTitle={`Unit ${unit.number}`}
-            />
+          ) : unitMnemonics.length > 0 ? (
+            <div className="space-y-3">
+              <div className="text-xs font-semibold text-[var(--za-muted)]">
+                No concept-specific mnemonic for this subtopic — showing <strong>Unit {unit.number}-level</strong> memory shortcuts:
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {unitMnemonics.map((mn) => (
+                  <MnemonicCard key={mn.id} mnemonic={mn} />
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {flashcards.length > 0 && (
+            <div className="space-y-2">
+              {isUnitFallbackFlashcards && (
+                <div className="text-xs font-semibold text-[var(--za-muted)]">
+                  Showing <strong>Unit {unit.number}-level</strong> flashcards (covers full unit):
+                </div>
+              )}
+              <FlashcardDeck
+                flashcards={flashcards}
+                unitTitle={
+                  isUnitFallbackFlashcards
+                    ? `Unit ${unit.number}`
+                    : `Concept: ${topic.title.replace(/^\d+\.\s*/, '')}`
+                }
+              />
+            </div>
           )}
         </div>
       )}
 
-      {/* MODE 4: TEST YOURSELF */}
+      {/* STAGE 4: TEST YOURSELF */}
       {mode === 'test' && (
-        <div className="space-y-6">
-          {unitExtras.quiz?.length > 0 && (
+        <div className="space-y-4">
+          {isUnitFallbackQuiz && (
+            <div className="text-xs font-semibold text-[var(--za-muted)]">
+              Showing <strong>Unit {unit.number}-level</strong> assessment questions:
+            </div>
+          )}
+          {quiz.length > 0 && (
             <ExamQuizPanel
-              questions={unitExtras.quiz}
-              unitTitle={`Unit ${unit.number}`}
+              questions={quiz}
+              unitTitle={
+                isUnitFallbackQuiz
+                  ? `Unit ${unit.number}`
+                  : `Concept: ${topic.title.replace(/^\d+\.\s*/, '')}`
+              }
               videoQuery={unitExtras.videoQuery}
             />
           )}

@@ -109,8 +109,12 @@ export function Dashboard({
   units,
   revisedTopics,
   recentTopics = [],
+  lastPosition = null,
+  conceptsViewedCount = 0,
+  masteredCardsCount = 0,
   onSelectUnit,
   onSelectTopic,
+  onResumeLastPosition,
   onSelectTab,
   onOpenSyllabus,
 }) {
@@ -155,12 +159,13 @@ export function Dashboard({
                 <button
                   type="button"
                   onClick={() => {
-                    if (recent) onSelectTopic(recent.unitId, recent.topicId);
+                    if (lastPosition && onResumeLastPosition) onResumeLastPosition();
+                    else if (recent) onSelectTopic(recent.unitId, recent.topicId);
                     else onSelectTopic(units[0].id, units[0].topics[0].id);
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D8EDB9] text-[#123E33] font-bold text-sm hover:bg-[#c8e49f] transition-colors cursor-pointer"
                 >
-                  {recent ? 'Continue studying' : 'Start learning'}
+                  {lastPosition || recent ? 'Continue studying' : 'Start learning'}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -219,7 +224,7 @@ export function Dashboard({
                 {completedTopics} / {totalTopics}
               </div>
               <div className="text-xs text-[var(--za-muted)]">
-                Tracked across 8 units
+                {conceptsViewedCount} concepts viewed · {masteredCardsCount} cards mastered
               </div>
             </div>
           </div>
