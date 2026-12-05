@@ -332,6 +332,154 @@ export const unit5 = {
         },
       ],
     },
+    {
+      id: 'diag-tooth-ls',
+      title: 'L.S. of a Typical Mammalian Tooth (Crown, Neck & Root)',
+      tabLabel: 'Mammalian Tooth L.S.',
+      subtitle: 'Click pins 1–5 to inspect Enamel, Dentine, Pulp Cavity, Cementum & Gingiva',
+      viewBox: '0 0 800 300',
+      svgElements: [
+        // Alveolar bone & gum
+        { tag: 'rect', x: '220', y: '145', width: '360', height: '125', rx: '12', fill: '#E2E8F0', stroke: '#64748B', strokeWidth: '2' },
+        { tag: 'rect', x: '220', y: '128', width: '360', height: '24', rx: '8', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2' },
+        // Enamel cap
+        { tag: 'path', d: 'M 335 128 C 335 45, 465 45, 465 128 Z', fill: '#FFFFFF', stroke: '#0F766E', strokeWidth: '3' },
+        // Dentine
+        { tag: 'path', d: 'M 350 128 C 350 65, 450 65, 450 128 L 435 245 L 415 245 L 400 185 L 385 245 L 365 245 Z', fill: '#FEF3C7', stroke: '#D97706', strokeWidth: '2' },
+        // Pulp cavity
+        { tag: 'path', d: 'M 378 128 C 378 95, 422 95, 422 128 L 415 235 L 400 175 L 385 235 Z', fill: '#FECDD3', stroke: '#E11D48', strokeWidth: '2' },
+      ],
+      hotspots: [
+        {
+          id: 'tl-enamel',
+          x: 400,
+          y: 66,
+          label: 'Enamel',
+          structure: 'Enamel (Ectodermal — Ameloblasts)',
+          functionText: '**Hardest biological substance** (~96% hydroxyapatite); covers the **crown**; non-living and avascular.',
+          examRelevance: 'Derived from **ectoderm** (unlike dentine).',
+        },
+        {
+          id: 'tl-dentine',
+          x: 365,
+          y: 112,
+          label: 'Dentine',
+          structure: 'Dentine (Mesodermal — Odontoblasts)',
+          functionText: 'Ivory-like calcified matrix forming bulk of tooth; traversed by **odontoblast processes**.',
+          examRelevance: 'Secreted throughout life from **pulp cavity**.',
+        },
+        {
+          id: 'tl-pulp',
+          x: 400,
+          y: 135,
+          label: 'Pulp Cavity',
+          structure: 'Pulp Cavity & Root Canal',
+          functionText: 'Central soft connective tissue containing **blood vessels, nerves, and odontoblasts** entering via **apical foramen**.',
+          examRelevance: 'Closed in **brachyodont** teeth; open in **tusks/rodent incisors**.',
+        },
+        {
+          id: 'tl-gum',
+          x: 280,
+          y: 140,
+          label: 'Gingiva (Gum)',
+          structure: 'Gingiva & Neck of Tooth',
+          functionText: 'Vascular oral mucosa surrounding the **neck** (junction of crown and root).',
+          examRelevance: 'Protects alveolar socket.',
+        },
+        {
+          id: 'tl-cementum',
+          x: 365,
+          y: 215,
+          label: 'Cementum & Socket',
+          structure: 'Cementum & Alveolar Socket',
+          functionText: 'Bone-like **cementum** coats the root and anchors **periodontal ligament** fibres into jawbone.',
+          examRelevance: 'Defines **thecodont** attachment.',
+        },
+      ],
+    },
+    {
+      id: 'diag-spiral-valve',
+      title: 'Scroll / Spiral Valve of *Scoliodon* (Chondrichthyes)',
+      tabLabel: 'Spiral Valve (*Scoliodon*)',
+      subtitle: 'Click pins 1–3 to see how the internal spiral fold maximizes absorption in a short intestine',
+      viewBox: '0 0 800 250',
+      svgElements: [
+        // Outer intestinal wall
+        { tag: 'rect', x: '140', y: '65', width: '520', height: '120', rx: '28', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '3' },
+        // Spiral turns inside
+        { tag: 'path', d: 'M 190 68 C 215 125, 215 125, 240 182 M 260 68 C 285 125, 285 125, 310 182 M 330 68 C 355 125, 355 125, 380 182 M 400 68 C 425 125, 425 125, 450 182 M 470 68 C 495 125, 495 125, 520 182 M 540 68 C 565 125, 565 125, 590 182', fill: 'none', stroke: '#D97706', strokeWidth: '8', strokeLinecap: 'round' },
+      ],
+      hotspots: [
+        {
+          id: 'sv-wall',
+          x: 185,
+          y: 125,
+          label: 'Short Intestine',
+          structure: 'Short, Wide Valvular Intestine',
+          functionText: 'Sharks have a **short, straight intestine** to leave room for the huge **oil-rich liver** (buoyancy).',
+          examRelevance: 'Compensated by internal spiral fold.',
+        },
+        {
+          id: 'sv-fold',
+          x: 390,
+          y: 125,
+          label: 'Spiral Valve',
+          structure: 'Spiral (Scroll) Valve (2.5–3+ Turns)',
+          functionText: 'Corkscrew-like mucosal fold forcing chyme to travel a **long helical path**, slowing transit and **increasing absorptive surface area**.',
+          examRelevance: 'Characteristic of **Chondrichthyes, Dipnoi, and Cyclostomes**.',
+        },
+        {
+          id: 'sv-rectal',
+          x: 615,
+          y: 125,
+          label: 'To Rectum & Rectal Gland',
+          structure: 'Rectum & Salt-Excreting Rectal Gland',
+          functionText: 'Leads to rectum bearing the **rectal gland** which excretes excess **NaCl** in marine sharks.',
+          examRelevance: 'Key **osmoregulatory** organ in *Scoliodon*.',
+        },
+      ],
+    },
+  ],
+  mindMaps: [
+    {
+      id: 'mm-digestive-trends',
+      title: 'Comparative Alimentary Canal & Glandular Trends',
+      root: {
+        id: 'd-root',
+        label: 'Vertebrate Digestive System',
+        note: 'Specialization from simple fish gut to mammalian heterodonty & rumination',
+        children: [
+          {
+            id: 'd-oral',
+            label: 'Buccal Cavity & Teeth',
+            note: 'Primary tongue (Fish) → Protrusible (Frog) → Secondary palate (Mammal)',
+            children: [
+              { id: 'd-t1', label: 'Acrodont / Pleurodont', note: 'Fishes, Amphibians, Lizards/Snakes' },
+              { id: 'd-t2', label: 'Beak (Toothless)', note: 'Modern Birds & Turtles' },
+              { id: 'd-t3', label: 'Thecodont Heterodont', note: 'Mammals (Crocodiles = Thecodont Homodont)' },
+            ],
+          },
+          {
+            id: 'd-stom',
+            label: 'Stomach Specializations',
+            note: 'Mechanical & fermentative adaptations',
+            children: [
+              { id: 'd-av', label: 'Avian Foregut', note: '**Crop** (storage) + **Proventriculus** + **Gizzard** (grinding)' },
+              { id: 'd-rum', label: 'Ruminant 4-Chambered', note: '**Rumen, Reticulum, Omasum, Abomasum**' },
+            ],
+          },
+          {
+            id: 'd-int',
+            label: 'Intestine & Termination',
+            note: 'Surface-area & osmoregulatory adaptations',
+            children: [
+              { id: 'd-sp', label: 'Spiral Valve', note: 'Chondrichthyes (*Scoliodon*)' },
+              { id: 'd-cl', label: 'Cloaca vs. Anus', note: 'Cloaca in Chondrichthyes–Prototheria; **Separate Anus in Eutheria**' },
+            ],
+          },
+        ],
+      },
+    },
   ],
   walkthroughs: [
     {

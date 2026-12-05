@@ -315,6 +315,101 @@ export const unit6 = {
         },
       ],
     },
+    {
+      id: 'diag-gill-types',
+      title: 'Elasmobranch (Lamelliform) vs. Teleost (Filiform) Gill Arch',
+      tabLabel: 'Shark vs. Bony Fish Gill',
+      subtitle: 'Click pins 1–4 to compare the Interbranchial Septum & Gill Filaments',
+      viewBox: '0 0 800 260',
+      svgElements: [
+        // 1. Elasmobranch Gill (Long Septum)
+        { tag: 'circle', cx: '130', cy: '130', r: '18', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2.5' },
+        { tag: 'rect', x: '148', y: '122', width: '175', height: '16', rx: '5', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2' },
+        { tag: 'path', d: 'M 155 120 L 290 120 M 155 108 L 285 108 M 155 140 L 290 140 M 155 152 L 285 152', stroke: '#E11D48', strokeWidth: '5', strokeLinecap: 'round' },
+        { tag: 'text', x: '220', y: '215', textAnchor: 'middle', fill: '#B45309', fontSize: '12', fontWeight: 'bold', children: 'ELASMOBRANCH (Scoliodon)' },
+        // 2. Teleost Gill (Reduced Septum)
+        { tag: 'circle', cx: '485', cy: '130', r: '18', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2.5' },
+        { tag: 'rect', x: '503', y: '122', width: '32', height: '16', rx: '4', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2' },
+        { tag: 'path', d: 'M 535 120 L 685 100 M 535 124 L 685 116 M 535 136 L 685 144 M 535 140 L 685 160', stroke: '#0F766E', strokeWidth: '5', strokeLinecap: 'round' },
+        { tag: 'text', x: '585', y: '215', textAnchor: 'middle', fill: '#0F766E', fontSize: '12', fontWeight: 'bold', children: 'TELEOST (Labeo)' },
+      ],
+      hotspots: [
+        {
+          id: 'gl-arch',
+          x: 130,
+          y: 130,
+          label: 'Gill Arch',
+          structure: 'Visceral Gill Arch + Gill Rakers',
+          functionText: 'Skeletal support carrying **afferent & efferent branchial arteries** and protective **gill rakers**.',
+          examRelevance: '5–7 pairs in sharks; 4 pairs in teleosts.',
+        },
+        {
+          id: 'gl-septum-long',
+          x: 245,
+          y: 130,
+          label: 'Long Septum (Shark)',
+          structure: 'Long Interbranchial Septum (Lamelliform Gill)',
+          functionText: 'Septum extends **beyond gill filaments** to form an external flap covering each **naked gill slit** (no operculum).',
+          examRelevance: 'Diagnostic of **Chondrichthyes** (*Scoliodon*).',
+        },
+        {
+          id: 'gl-septum-short',
+          x: 518,
+          y: 130,
+          label: 'Reduced Septum (Teleost)',
+          structure: 'Reduced Interbranchial Septum (Filiform Gill)',
+          functionText: 'Septum is **very short**; free tips of gill filaments hang freely inside a common branchial chamber covered by a bony **operculum**.',
+          examRelevance: 'Diagnostic of **Osteichthyes** (*Labeo*).',
+        },
+        {
+          id: 'gl-filaments',
+          x: 625,
+          y: 145,
+          label: 'Free Filaments',
+          structure: 'Free Gill Filaments (Holobranch)',
+          functionText: 'Two **hemibranchs** form one **holobranch**; secondary lamellae perform **counter-current gas exchange**.',
+          examRelevance: 'Maximizes O₂ extraction (>80%).',
+        },
+      ],
+    },
+  ],
+  mindMaps: [
+    {
+      id: 'mm-respiration',
+      title: 'Vertebrate Respiratory Modes & Fish Accessory Organs',
+      root: {
+        id: 'r-root',
+        label: 'Vertebrate Respiratory System',
+        note: 'Aquatic → Amphibious → Terrestrial → Aerial Endothermy',
+        children: [
+          {
+            id: 'r-modes',
+            label: 'Primary Respiratory Modes',
+            children: [
+              { id: 'r-cut', label: 'Cutaneous (Skin)', note: 'Amphibians (*Rana* hibernation), *Anguilla*, *Plethodon*' },
+              { id: 'r-bran', label: 'Branchial (Gills)', note: 'External (tadpole, *Necturus*) & Internal (Fishes)' },
+              { id: 'r-pulm', label: 'Pulmonary (Lungs)', note: 'Positive buccal pump (Frog) → Negative aspiration (Amniotes)' },
+            ],
+          },
+          {
+            id: 'r-aves',
+            label: 'Avian Double Respiration',
+            note: '**Parabronchial lungs + 9 Air Sacs**; unidirectional airflow; **Syrinx**',
+          },
+          {
+            id: 'r-acc',
+            label: 'Fish Accessory Organs',
+            note: 'Aerial breathing adaptations',
+            children: [
+              { id: 'r-ana', label: '*Anabas*', note: '**Labyrinthine organ**' },
+              { id: 'r-cla', label: '*Clarias*', note: '**Arborescent organ**' },
+              { id: 'r-het', label: '*Heteropneustes*', note: '**Tubular air sacs**' },
+              { id: 'r-dip', label: 'Dipnoi (*Protopterus*)', note: 'Alveolated **Air Bladder**' },
+            ],
+          },
+        ],
+      },
+    },
   ],
   simulations: [
     {

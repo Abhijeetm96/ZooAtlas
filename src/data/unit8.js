@@ -311,6 +311,103 @@ export const unit8 = {
         },
       ],
     },
+    {
+      id: 'diag-brain-ventricles',
+      title: 'Ventricular System of the Vertebrate Brain (Cavities & CSF Flow)',
+      tabLabel: 'Brain Ventricles',
+      subtitle: 'Click pins 1–4 to inspect Lateral Ventricles (I & II), 3rd Ventricle, Iter, and 4th Ventricle',
+      viewBox: '0 0 800 250',
+      svgElements: [
+        // Lateral ventricles (I & II)
+        { tag: 'ellipse', cx: '200', cy: '95', rx: '65', ry: '34', fill: '#BAE6FD', stroke: '#0284C7', strokeWidth: '2.5' },
+        { tag: 'ellipse', cx: '200', cy: '155', rx: '65', ry: '34', fill: '#BAE6FD', stroke: '#0284C7', strokeWidth: '2.5' },
+        // Foramen of Monro -> 3rd Ventricle
+        { tag: 'line', x1: '265', y1: '105', x2: '355', y2: '125', stroke: '#0284C7', strokeWidth: '6' },
+        { tag: 'line', x1: '265', y1: '145', x2: '355', y2: '125', stroke: '#0284C7', strokeWidth: '6' },
+        { tag: 'ellipse', cx: '390', cy: '125', rx: '40', ry: '28', fill: '#DDD6FE', stroke: '#6D28D9', strokeWidth: '2.5' },
+        // Iter (Aqueduct of Sylvius)
+        { tag: 'rect', x: '430', y: '117', width: '130', height: '16', rx: '5', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2.5' },
+        // 4th Ventricle
+        { tag: 'polygon', points: '560,125 635,85 685,125 635,165', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2.5' },
+        // Central canal of spinal cord
+        { tag: 'line', x1: '685', y1: '125', x2: '760', y2: '125', stroke: '#64748B', strokeWidth: '6' },
+      ],
+      hotspots: [
+        {
+          id: 'bv-lateral',
+          x: 200,
+          y: 125,
+          label: 'Ventricles I & II',
+          structure: 'Lateral Ventricles (Paracoels / I & II)',
+          functionText: 'Paired cavities inside the **cerebral hemispheres**; communicate with 3rd ventricle via **Foramina of Monro**.',
+          examRelevance: 'Contain **anterior choroid plexus** secreting CSF.',
+        },
+        {
+          id: 'bv-third',
+          x: 390,
+          y: 125,
+          label: '3rd Ventricle',
+          structure: 'Third Ventricle (Diocoel)',
+          functionText: 'Narrow vertical cavity of the **diencephalon**; extends ventrally into the infundibulum.',
+          examRelevance: 'Lies between right & left thalami.',
+        },
+        {
+          id: 'bv-iter',
+          x: 495,
+          y: 125,
+          label: 'Iter (Aqueduct)',
+          structure: 'Iter / Cerebral Aqueduct of Sylvius',
+          functionText: 'Narrow canal through **midbrain** connecting 3rd and 4th ventricles (expands into **optocoel** in lower vertebrates).',
+          examRelevance: 'Important 2M/5M exam term.',
+        },
+        {
+          id: 'bv-fourth',
+          x: 635,
+          y: 125,
+          label: '4th Ventricle',
+          structure: 'Fourth Ventricle (Metacoel)',
+          functionText: 'Diamond-shaped cavity of **medulla oblongata**; contains **posterior choroid plexus** and continues into **spinal central canal**.',
+          examRelevance: 'CSF exits to subarachnoid space.',
+        },
+      ],
+    },
+  ],
+  walkthroughs: [
+    {
+      id: 'wt-brain-trends',
+      title: 'Step-by-Step: Evolutionary Trends in the Vertebrate Brain',
+      subtitle: 'From olfactory-dominated fish brain to neocortical telencephalization in mammals',
+      steps: [
+        {
+          shortLabel: 'Pisces (Olfactory)',
+          title: 'Olfactory Dominance & Swimming Balance',
+          badge: 'Anamniote · 10 Cranial Nerves',
+          visualNote: '**Olfactory lobes** and **cerebellum** dominate; cerebrum is small with non-nervous pallium.',
+          points: ['Brain functions primarily via **olfactory & optic reflexes** in aquatic 3D space.'],
+        },
+        {
+          shortLabel: 'Amphibia–Reptilia',
+          title: 'Emergence of Archipallium → Neopallium',
+          badge: 'Transition to Land',
+          visualNote: 'In **Reptiles**, **true cerebral cortex (Neopallium)** appears for the first time; **12 cranial nerves** appear in amniotes.',
+          points: ['Frog has a **rudimentary transverse cerebellum**; reptiles gain a pear-shaped cerebellum.'],
+        },
+        {
+          shortLabel: 'Aves (Striatal)',
+          title: 'Hypertrophy of Corpora Striata & Flight Cerebellum',
+          badge: 'Instinct & Aerial Vision',
+          visualNote: 'Avian cerebrum is large & smooth (**corpora striata**), **optic lobes** are huge & lateral, and **cerebellum** is massively folded for flight.',
+          points: ['**Olfactory lobes** are extremely reduced in most birds.'],
+        },
+        {
+          shortLabel: 'Mammalia (Neocortical)',
+          title: 'Telencephalization & Corpus Callosum',
+          badge: 'Intelligence & Reasoning',
+          visualNote: '**Neopallium** expands enormously into convoluted **gyri & sulci**, linked by **Corpus Callosum**; midbrain forms **4 Corpora Quadrigemina**.',
+          points: ['**Pons Varolii** and **Arbor vitae** refine complex motor learning.'],
+        },
+      ],
+    },
   ],
   mnemonics: [
     {

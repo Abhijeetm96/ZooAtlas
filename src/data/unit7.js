@@ -297,6 +297,92 @@ export const unit7 = {
         },
       ],
     },
+    {
+      id: 'diag-heart-evol',
+      title: 'Evolution of Vertebrate Heart (2 → 3 → 3.5 → 4 Chambers)',
+      tabLabel: 'Heart Evolution',
+      subtitle: 'Click pins 1–4 to compare Pisces, Amphibia, Reptilia, and Aves/Mammalia hearts',
+      viewBox: '0 0 820 270',
+      svgElements: [
+        // 1. Pisces (2-Ch)
+        { tag: 'ellipse', cx: '105', cy: '95', rx: '35', ry: '26', fill: '#93C5FD', stroke: '#1D4ED8', strokeWidth: '2.5' },
+        { tag: 'ellipse', cx: '105', cy: '165', rx: '40', ry: '34', fill: '#60A5FA', stroke: '#1E40AF', strokeWidth: '2.5' },
+        { tag: 'text', x: '105', y: '230', textAnchor: 'middle', fill: '#1E40AF', fontSize: '12', fontWeight: 'bold', children: 'PISCES (2-Ch)' },
+        // 2. Amphibia (3-Ch)
+        { tag: 'ellipse', cx: '275', cy: '92', rx: '28', ry: '24', fill: '#93C5FD', stroke: '#1D4ED8', strokeWidth: '2.5' },
+        { tag: 'ellipse', cx: '335', cy: '92', rx: '28', ry: '24', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2.5' },
+        { tag: 'ellipse', cx: '305', cy: '165', rx: '48', ry: '36', fill: '#D8B4FE', stroke: '#7E22CE', strokeWidth: '2.5' },
+        { tag: 'text', x: '305', y: '230', textAnchor: 'middle', fill: '#7E22CE', fontSize: '12', fontWeight: 'bold', children: 'AMPHIBIA (3-Ch)' },
+        // 3. Reptilia (3.5-Ch)
+        { tag: 'ellipse', cx: '475', cy: '92', rx: '28', ry: '24', fill: '#93C5FD', stroke: '#1D4ED8', strokeWidth: '2.5' },
+        { tag: 'ellipse', cx: '535', cy: '92', rx: '28', ry: '24', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2.5' },
+        { tag: 'ellipse', cx: '505', cy: '165', rx: '48', ry: '36', fill: '#E9D5FF', stroke: '#7E22CE', strokeWidth: '2.5' },
+        { tag: 'line', x1: '505', y1: '198', x2: '505', y2: '155', stroke: '#475569', strokeWidth: '4' },
+        { tag: 'text', x: '505', y: '230', textAnchor: 'middle', fill: '#475569', fontSize: '12', fontWeight: 'bold', children: 'REPTILIA (3.5-Ch)' },
+        // 4. Aves & Mammalia (4-Ch)
+        { tag: 'ellipse', cx: '675', cy: '92', rx: '28', ry: '24', fill: '#93C5FD', stroke: '#1D4ED8', strokeWidth: '2.5' },
+        { tag: 'ellipse', cx: '735', cy: '92', rx: '28', ry: '24', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 655 128 L 703 128 L 703 200 C 670 200, 655 170, 655 128 Z', fill: '#60A5FA', stroke: '#1E40AF', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 707 128 L 755 128 C 755 170, 740 200, 707 200 Z', fill: '#FB7185', stroke: '#BE123C', strokeWidth: '2.5' },
+        { tag: 'text', x: '705', y: '230', textAnchor: 'middle', fill: '#BE123C', fontSize: '12', fontWeight: 'bold', children: 'AVES & MAMMALS (4-Ch)' },
+      ],
+      hotspots: [
+        {
+          id: 'ht-pisces',
+          x: 105,
+          y: 135,
+          label: 'Pisces (2-Ch)',
+          structure: '2-Chambered Venous Heart (Single Circulation)',
+          functionText: '1 Auricle + 1 Ventricle (+ sinus venosus & conus arteriosus); pumps **100% deoxygenated blood** to gills.',
+          examRelevance: 'Dipnoi show partial auricular septum.',
+        },
+        {
+          id: 'ht-amphibia',
+          x: 305,
+          y: 165,
+          label: 'Amphibia (3-Ch)',
+          structure: '3-Chambered Heart (2 Auricles + 1 Ventricle)',
+          functionText: 'Oxygenated & deoxygenated blood enter single ventricle; **spongy trabeculae + spiral valve** reduce mixing.',
+          examRelevance: 'Incomplete double circulation.',
+        },
+        {
+          id: 'ht-reptilia',
+          x: 505,
+          y: 165,
+          label: 'Reptilia (3.5-Ch)',
+          structure: 'Incompletely 4-Chambered Heart',
+          functionText: '**Incomplete interventricular septum** partially separates blood; **Crocodilia** have complete septum + **Foramen of Panizza**.',
+          examRelevance: 'Conus splits into 3 aortic trunks.',
+        },
+        {
+          id: 'ht-mammal',
+          x: 705,
+          y: 165,
+          label: 'Aves/Mammals (4-Ch)',
+          structure: 'Complete 4-Chambered Heart (Complete Double Circulation)',
+          functionText: '**Complete interauricular & interventricular septa**; zero blood mixing; high systemic pressure supports **endothermy**.',
+          examRelevance: 'Sinus venosus absorbed as **SA Node (pacemaker)**.',
+        },
+      ],
+    },
+  ],
+  comparativeTables: [
+    {
+      id: 'u7-comp-kidney',
+      title: 'Succession of Vertebrate Kidneys (Comparative Summary)',
+      subtitle: 'High-frequency 15M comparison table for Unit VII',
+      columns: [
+        { key: 'pos', label: 'Position & Nephrostomes' },
+        { key: 'duct', label: 'Drainage Duct' },
+        { key: 'occ', label: 'Functional Occurrence' },
+      ],
+      rows: [
+        { feature: '1. Archinephros', values: { pos: 'Entire trunk; **nephrostomes present**', duct: 'Archinephric duct', occ: 'Hypothetical ancestor; larval Caecilians & *Myxine* embryo' } },
+        { feature: '2. Pronephros', values: { pos: 'Anterior (head); **ciliated nephrostomes** + external glomerulus', duct: 'Pronephric duct', occ: '**Adult Cyclostomes**; embryos/larvae of Fishes & Amphibians' } },
+        { feature: '3. Mesonephros', values: { pos: 'Middle trunk; **internal glomeruli (Bowman’s capsule)**', duct: '**Wolffian (Mesonephric) duct**', occ: '**Adult Fishes & Amphibians**; embryos of Amniotes' } },
+        { feature: '4. Metanephros', values: { pos: 'Posterior; **no nephrostomes**; **Loop of Henle** present', duct: '**Ureter (Metanephric duct)**', occ: '**Adult Reptiles, Birds & Mammals**' } },
+      ],
+    },
   ],
   simulations: [
     {

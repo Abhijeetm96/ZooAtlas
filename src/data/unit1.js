@@ -187,25 +187,41 @@ export const unit1 = {
           title: 'Balanoglossus: Internal Anatomy & Physiology',
           points: [
             {
-              text: '**Body Wall:** Single-layered **ciliated epidermis** with abundant **mucous glands** (no cuticle), underlying **nerve plexus**, basement membrane, and smooth musculature (circular + longitudinal).',
+              text: '**Body Wall:** Single-layered **ciliated epidermis** with abundant **mucous glands** (no cuticle), underlying **intra-epidermal nerve plexus**, basement membrane, and smooth musculature (outer circular + inner longitudinal).',
+              subpoints: [
+                '**Goblet cells** secrete copious mucus that binds sand grains to line the U-shaped burrow and trap food particles.',
+              ],
             },
             {
-              text: '**Coelom (Enterocoelic):** Tripartite — unpaired **Protocoel** (proboscis coelom), paired **Mesocoels** (collar coeloms), and paired **Metacoels** (trunk coeloms).',
+              text: '**Coelom (Enterocoelic):** Tripartite — unpaired **Protocoel** (proboscis coelom, largely obliterated by muscle/connective tissue, opens via **proboscis pore**), paired **Mesocoels** (collar coeloms, open via **collar pores** into 1st gill pouch), and paired **Metacoels** (trunk coeloms, separated by dorsal & ventral mesenteries).',
             },
             {
-              text: '**Digestive System:** Complete, straight tube — Mouth → Buccal cavity (gives off **Stomochord** into proboscis) → Pharynx (dorsal **branchial** + ventral **digestive** part) → Oesophagus → Intestine (with hepatic caeca) → Anus.',
+              text: '**Digestive System & Feeding:** Complete, straight tube — ventral **Mouth** (between proboscis stalk & collar) → **Buccal cavity** (gives off dorsal **Stomochord / Buccal diverticulum** into proboscis) → **Pharynx** (dorsal **branchial** + ventral **digestive** part separated by **parabranchial ridges**) → **Oesophagus** → **Intestine** (with dorsal **hepatic caeca**) → terminal **Anus**.',
+              subpoints: [
+                '**Ciliary-mucous feeding:** Lateral cilia on gill bars draw water into mouth; food particles entangled in **mucus** pass along **ventral digestive pharynx** while water exits dorsally through gill slits.',
+              ],
             },
             {
-              text: '**Respiratory System:** **Branchial apparatus** in pharynx with **U-shaped gill slits** supported by **chitinous gill bars** (primary & tongue bars); water enters mouth, passes through gill slits into **branchial sacs**, and exits via **gill pores**.',
+              text: '**Respiratory System:** **Branchial apparatus** in dorsal pharynx with **U-shaped gill slits** (increasing in number with age) supported by **chitinous skeletal gill bars** (**primary M-shaped bars** alternating with **tongue bars**).',
+              subpoints: [
+                'Water enters mouth → pharynx → **gill slits** → **branchial sacs** → exits via **dorsal gill pores**; rich capillary network in gill bars performs gas exchange.',
+              ],
             },
             {
-              text: '**Circulatory System:** Open/lacunar type; colourless blood without corpuscles; **central sinus** + pulsating **heart vesicle** above stomochord; **dorsal** (anterior flow) and **ventral** (posterior flow) longitudinal vessels.',
+              text: '**Circulatory System:** Open/lacunar type; colourless blood without corpuscles; **central sinus** + contractile **heart vesicle (pericardium)** above stomochord; **mid-dorsal vessel** (blood flows **anteriorly**) and **mid-ventral vessel** (blood flows **posteriorly**); **glomerular vessels** & **branchial vessels**.',
             },
             {
-              text: '**Excretory System:** **Proboscis gland (Glomerulus)** — vascularized folds of peritoneum lying in front of central sinus; excretes nitrogenous wastes into protocoel → out via **proboscis pore**.',
+              text: '**Excretory System:** **Proboscis gland (Glomerulus)** — vascularized folds of coelomic epithelium lying in front of central sinus; filters nitrogenous wastes (ammonia) into **protocoel** → excreted via **proboscis pore**.',
             },
             {
-              text: '**Nervous System:** Primitive intra-epidermal **nerve plexus** thickened into **mid-dorsal** and **mid-ventral nerve cords**; **collar cord** is hollow (**neurocoel**) in some species (chordate affinity!).',
+              text: '**Nervous System & Sense Organs:** Primitive intra-epidermal **nerve plexus** thickened into **mid-dorsal** and **mid-ventral nerve cords** connected by a **circum-enteric nerve ring** in collar; **collar cord** is hollow (**neurocoel**) in some species (chordate affinity!). Sense organs: **pre-oral ciliary organ** (chemoreceptor on proboscis base) + neurosensory cells.',
+            },
+            {
+              text: '**Reproduction & Affinities:** Sexes separate (dioecious); **paired gonads** in genital wings; external fertilization in seawater.',
+              subpoints: [
+                '**Affinities with Chordates:** Pharyngeal gill slits, hollow collar nerve cord, post-anal tail in *Harrimania* larva (though stomochord is NOT a true notochord).',
+                '**Affinities with Echinoderms:** **Tornaria–Bipinnaria** larval similarity, enterocoelic coelom, radial indeterminate cleavage, **creatine/arginine phosphate** biochemistry.',
+              ],
             },
           ],
         },
@@ -555,6 +571,144 @@ export const unit1 = {
           structure: 'Telotroch (Posterior Ciliated Ring)',
           functionText: 'Circular band of strong cilia near the posterior end; primary organ of **swimming locomotion**.',
           examRelevance: 'Distinguishes Tornaria from Bipinnaria (which lacks telotroch).',
+        },
+      ],
+    },
+    {
+      id: 'diag-balano-ls',
+      title: 'L.S. of Proboscis & Collar of *Balanoglossus*',
+      tabLabel: 'Proboscis & Collar L.S.',
+      subtitle: 'Click pins 1–5 to inspect Stomochord, Heart Vesicle, Glomerulus, Collar Nerve Cord & Buccal Cavity',
+      viewBox: '0 0 800 300',
+      svgElements: [
+        // Proboscis outline
+        { tag: 'path', d: 'M 70 150 C 70 80, 260 75, 310 120 L 310 180 C 260 225, 70 220, 70 150 Z', fill: '#FEF3C7', stroke: '#B45309', strokeWidth: '2.5' },
+        // Collar outline
+        { tag: 'rect', x: '310', y: '95', width: '160', height: '110', rx: '12', fill: '#FFEDD5', stroke: '#C2410C', strokeWidth: '2.5' },
+        // Stomochord
+        { tag: 'path', d: 'M 330 152 L 195 145 C 180 144, 180 162, 195 162 L 330 165 Z', fill: '#FDE68A', stroke: '#D97706', strokeWidth: '2' },
+        // Heart vesicle + Central sinus
+        { tag: 'ellipse', cx: '225', cy: '126', rx: '24', ry: '14', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2' },
+        // Glomerulus (Proboscis gland)
+        { tag: 'ellipse', cx: '165', cy: '148', rx: '18', ry: '22', fill: '#A7F3D0', stroke: '#059669', strokeWidth: '2' },
+        // Collar nerve cord (hollow)
+        { tag: 'rect', x: '325', y: '108', width: '130', height: '14', rx: '5', fill: '#DDD6FE', stroke: '#6D28D9', strokeWidth: '2' },
+        // Buccal cavity & ventral mouth
+        { tag: 'path', d: 'M 310 188 L 470 188 L 470 158 L 325 158 Z', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2' },
+      ],
+      hotspots: [
+        {
+          id: 'ls-glomerulus',
+          x: 165,
+          y: 148,
+          label: 'Proboscis Gland',
+          structure: 'Proboscis Gland (Glomerulus)',
+          functionText: 'Excretory organ formed of vascularized peritoneal folds in front of central sinus; filters wastes into **protocoel**.',
+          examRelevance: 'Excretes via **proboscis pore**.',
+        },
+        {
+          id: 'ls-heart',
+          x: 225,
+          y: 126,
+          label: 'Heart Vesicle',
+          structure: 'Heart Vesicle & Central Sinus',
+          functionText: 'Contractile muscular sac dorsal to stomochord; drives blood through open lacunar sinuses.',
+          examRelevance: 'Not a true ventral chordate heart (lies **dorsally**).',
+        },
+        {
+          id: 'ls-stomochord',
+          x: 260,
+          y: 154,
+          label: 'Stomochord',
+          structure: 'Stomochord (Buccal Diverticulum)',
+          functionText: 'Hollow **endodermal** forward projection of buccal roof into proboscis; supports proboscis stalk.',
+          examRelevance: 'Historically mistaken for notochord; lacks notochordal sheath.',
+        },
+        {
+          id: 'ls-collarcord',
+          x: 390,
+          y: 115,
+          label: 'Collar Nerve Cord',
+          structure: 'Hollow Collar Nerve Cord (Neurocoel)',
+          functionText: 'Dorsal nerve cord inside collar enclosing a lumen (**neurocoel**) in several species.',
+          examRelevance: 'Strongest **chordate affinity** in Hemichordata.',
+        },
+        {
+          id: 'ls-buccal',
+          x: 395,
+          y: 172,
+          label: 'Buccal Cavity',
+          structure: 'Ventral Mouth & Buccal Cavity',
+          functionText: 'Wide ventral mouth at collar base leads into ciliated buccal cavity and pharynx.',
+          examRelevance: 'Continuous intake of sand/detritus.',
+        },
+      ],
+    },
+    {
+      id: 'diag-balano-ts',
+      title: 'T.S. of *Balanoglossus* through Branchial Region',
+      tabLabel: 'Branchial T.S.',
+      subtitle: 'Click pins 1–5 to inspect Dorsal/Ventral Nerve Cords, Branchial vs. Digestive Pharynx, and Genital Wings',
+      viewBox: '0 0 800 310',
+      svgElements: [
+        // Outer body wall with genital wings
+        { tag: 'path', d: 'M 250 110 C 170 85, 130 140, 175 195 C 230 245, 310 265, 400 265 C 490 265, 570 245, 625 195 C 670 140, 630 85, 550 110 C 490 130, 440 100, 400 100 C 360 100, 310 130, 250 110 Z', fill: '#E2E8F0', stroke: '#475569', strokeWidth: '2.5' },
+        // Dorsal nerve cord
+        { tag: 'circle', cx: '400', cy: '102', r: '8', fill: '#7C3AED' },
+        // Ventral nerve cord
+        { tag: 'circle', cx: '400', cy: '262', r: '8', fill: '#7C3AED' },
+        // Pharynx (figure-8: dorsal branchial + ventral digestive)
+        { tag: 'ellipse', cx: '400', cy: '150', rx: '46', ry: '34', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2.5' },
+        { tag: 'ellipse', cx: '400', cy: '212', rx: '42', ry: '28', fill: '#FEF3C7', stroke: '#D97706', strokeWidth: '2.5' },
+        // Gonads in genital wings
+        { tag: 'ellipse', cx: '210', cy: '165', rx: '26', ry: '34', fill: '#FBCFE8', stroke: '#BE185D', strokeWidth: '2' },
+        { tag: 'ellipse', cx: '590', cy: '165', rx: '26', ry: '34', fill: '#FBCFE8', stroke: '#BE185D', strokeWidth: '2' },
+      ],
+      hotspots: [
+        {
+          id: 'ts-dnc',
+          x: 400,
+          y: 102,
+          label: 'Dorsal Nerve Cord',
+          structure: 'Mid-Dorsal Nerve Cord & Dorsal Vessel',
+          functionText: 'Thickening of epidermal nerve plexus above dorsal mesentery; **dorsal blood vessel** carries blood **anteriorly**.',
+          examRelevance: 'Shows dual dorsal + ventral nerve cords.',
+        },
+        {
+          id: 'ts-branchial',
+          x: 400,
+          y: 150,
+          label: 'Branchial Pharynx',
+          structure: 'Dorsal Branchial Pharynx & Gill Bars',
+          functionText: 'Perforated by **U-shaped gill slits** opening into branchial sacs and out via dorsal **gill pores**.',
+          examRelevance: 'Separated from digestive part by **parabranchial ridges**.',
+        },
+        {
+          id: 'ts-digestive',
+          x: 400,
+          y: 212,
+          label: 'Digestive Pharynx',
+          structure: 'Ventral Digestive Pharynx',
+          functionText: 'Non-perforated ventral channel lined by mucous cells; conducts food posteriorly to oesophagus.',
+          examRelevance: 'Separates respiratory water from food stream.',
+        },
+        {
+          id: 'ts-gonads',
+          x: 210,
+          y: 165,
+          label: 'Gonads (Genital Wings)',
+          structure: 'Gonads in Lateral Genital Wings',
+          functionText: 'Sac-like **ovaries or testes** embedded in metacoel of genital wings; open via minute dorsal **gonopores**.',
+          examRelevance: 'Sexes are separate (dioecious).',
+        },
+        {
+          id: 'ts-vnc',
+          x: 400,
+          y: 262,
+          label: 'Ventral Nerve Cord',
+          structure: 'Mid-Ventral Nerve Cord & Ventral Vessel',
+          functionText: 'Runs along mid-ventral line; **ventral blood vessel** carries blood **posteriorly**.',
+          examRelevance: 'Non-chordate-like ventral nerve cord.',
         },
       ],
     },

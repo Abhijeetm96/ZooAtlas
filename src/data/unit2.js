@@ -104,10 +104,20 @@ export const unit2 = {
               text: '**Habit & Habitat:** *Herdmania* (Sea Squirt) is a **sessile, solitary marine** filter feeder attached to rocky substrata by a **foot**.',
             },
             {
-              text: '**Test / Tunic:** Leathery, translucent outer covering composed of **tunicin** (animal cellulose — rare in animals!), vascularized by **blood vessels** and armed with **calcareous spicules** (microscleres & megascleres).',
+              text: '**Test / Tunic:** Leathery, translucent outer covering composed of **tunicin** (animal cellulose — rare in animals!), vascularized by **blood vessels** and armed with **calcareous spicules**:',
+              subpoints: [
+                '**Microscleres:** Minute, spindle-shaped spicules (50–80 µm) found **only in the test**.',
+                '**Megascleres:** Large, spindle- or **pipette-shaped** spicules (1.5–3.5 mm) found in **both test and mantle/internal organs** (sheathed in connective tissue).',
+              ],
             },
             {
-              text: '**Siphons (Apertures):** **Branchial siphon** (anterior, 4-lobed, incurrent mouth) and **Atrial siphon** (dorsal, 4-lobed, excurrent cloacal opening).',
+              text: '**Mantle (Body Wall):** Muscular sac beneath test; bears **branchial & atrial siphons** (4-lobed), **circular & longitudinal muscle bands**, and encloses the **atrial cavity**.',
+            },
+            {
+              text: '**Digestive System & Pyloric Gland:** **Ciliary filter feeder** — Branchial siphon → **Branchial sac** (with **endostyle**, **dorsal lamina**, and **stigmata**) → **Oesophagus** → **Stomach** (with **bilobed liver**) → **Intestine** (lined by **pyloric gland** — excretory/digestive) → **Rectum** → **Anus** (opens into atrial cavity).',
+            },
+            {
+              text: '**Reproductive System:** **Hermaphrodite (monoecious)**; **protogynous** (ovary matures before testis to ensure **cross-fertilization**); pair of **ovotestes** (right in pericardial loop, left in intestinal loop); external fertilization.',
             },
           ],
         },
@@ -529,6 +539,165 @@ export const unit2 = {
           structure: 'Notochord (Restricted to Tail)',
           functionText: 'Rigid axial rod confined **only to the tail** (*Uro-chordata*), providing leverage for caudal muscle swimming.',
           examRelevance: 'Completely **resorbed via autolysis** during metamorphosis.',
+        },
+      ],
+    },
+    {
+      id: 'diag-amphioxus-ts',
+      title: 'T.S. of *Branchiostoma* (*Amphioxus*) through Pharyngeal Region',
+      tabLabel: 'Amphioxus Pharynx T.S.',
+      subtitle: 'Click pins 1–6 to inspect Dorsal Fin, Nerve Cord, Notochord, Myotomes, Pharynx, Endostyle & Metapleural Folds',
+      viewBox: '0 0 800 320',
+      svgElements: [
+        // Triangular body outline
+        { tag: 'path', d: 'M 400 28 L 535 245 L 265 245 Z', fill: '#F1F5F9', stroke: '#475569', strokeWidth: '2.5', strokeLinejoin: 'round' },
+        // Dorsal fin ray box
+        { tag: 'rect', x: '390', y: '35', width: '20', height: '32', fill: '#E2E8F0', stroke: '#64748B', strokeWidth: '1.5' },
+        // Dorsal Nerve Cord
+        { tag: 'ellipse', cx: '400', cy: '84', rx: '12', ry: '9', fill: '#7C3AED' },
+        // Notochord
+        { tag: 'ellipse', cx: '400', cy: '115', rx: '18', ry: '14', fill: '#F59E0B', stroke: '#B45309', strokeWidth: '2' },
+        // Myotomes (lateral)
+        { tag: 'path', d: 'M 335 125 L 370 100 L 365 170 L 315 175 Z', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '1.5' },
+        { tag: 'path', d: 'M 465 125 L 430 100 L 435 170 L 485 175 Z', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '1.5' },
+        // Atrium + Pharynx
+        { tag: 'ellipse', cx: '400', cy: '190', rx: '72', ry: '42', fill: '#E0F2FE', stroke: '#0284C7', strokeWidth: '2' },
+        { tag: 'ellipse', cx: '400', cy: '188', rx: '40', ry: '34', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2.5' },
+        // Endostyle
+        { tag: 'rect', x: '390', y: '218', width: '20', height: '8', rx: '3', fill: '#DC2626' },
+        // Gonads
+        { tag: 'circle', cx: '308', cy: '215', r: '16', fill: '#FBCFE8', stroke: '#BE185D', strokeWidth: '2' },
+        { tag: 'circle', cx: '492', cy: '215', r: '16', fill: '#FBCFE8', stroke: '#BE185D', strokeWidth: '2' },
+        // Metapleural folds
+        { tag: 'ellipse', cx: '272', cy: '248', rx: '14', ry: '8', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2' },
+        { tag: 'ellipse', cx: '528', cy: '248', rx: '14', ry: '8', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2' },
+      ],
+      hotspots: [
+        {
+          id: 'ts-am-nerve',
+          x: 400,
+          y: 84,
+          label: 'Dorsal Nerve Cord',
+          structure: 'Dorsal Tubular Nerve Cord',
+          functionText: 'Hollow triangular cord with **neurocoel** and **ocelli of Hesse** (photoreceptors); lies directly above notochord.',
+          examRelevance: 'Lacks meninges and true ganglia.',
+        },
+        {
+          id: 'ts-am-noto',
+          x: 400,
+          y: 115,
+          label: 'Notochord',
+          structure: 'Notochord with Fibrous Sheath',
+          functionText: 'Composed of stacked **vacuolated chordal plates** (muscularized in *Amphioxus* for stiffness!).',
+          examRelevance: 'Extends from rostrum to tail.',
+        },
+        {
+          id: 'ts-am-myo',
+          x: 345,
+          y: 145,
+          label: 'Myotomes',
+          structure: 'V-Shaped Myotomes (Muscle Blocks)',
+          functionText: 'Segmented **metameric muscle blocks** separated by **myocommata**; drive lateral undulatory swimming.',
+          examRelevance: 'Asymmetrical (alternating left & right) in *Branchiostoma*.',
+        },
+        {
+          id: 'ts-am-atrium',
+          x: 345,
+          y: 192,
+          label: 'Atrium & Pharynx',
+          structure: 'Atrial Cavity & Perforated Pharynx',
+          functionText: '**Ectoderm-lined atrium** surrounds pharynx, collecting water from gill slits and protecting them from sand.',
+          examRelevance: 'Above pharynx lie **solenocytes**; below lies **endostyle**.',
+        },
+        {
+          id: 'ts-am-endo',
+          x: 400,
+          y: 222,
+          label: 'Endostyle',
+          structure: 'Endostyle (Thyroid Homologue)',
+          functionText: 'Mid-ventral ciliated glandular groove secreting **mucus** & binding **iodine**.',
+          examRelevance: 'Opposite the dorsal **epibranchial groove**.',
+        },
+        {
+          id: 'ts-am-gonad',
+          x: 308,
+          y: 215,
+          label: 'Gonads & Metapleural Fold',
+          structure: 'Segmental Gonads & Metapleural Folds',
+          functionText: '~26 pairs of **gonads** bulge into atrium (no gonoducts — gametes burst into atrium → exit via atriopore); **metapleural folds** stabilize swimming.',
+          examRelevance: 'Classic 5M/10M T.S. diagram!',
+        },
+      ],
+    },
+    {
+      id: 'diag-amphioxus-circ',
+      title: 'Circulatory System of *Branchiostoma* (Closed, No Heart)',
+      tabLabel: 'Amphioxus Circulation',
+      subtitle: 'Click pins 1–5 to trace the chordate blood-flow plan (Anterior in Ventral Aorta → Posterior in Dorsal Aorta)',
+      viewBox: '0 0 800 260',
+      svgElements: [
+        // Dorsal Aorta (red/posterior flow)
+        { tag: 'path', d: 'M 140 75 L 690 75', stroke: '#DC2626', strokeWidth: '7', strokeLinecap: 'round' },
+        // Branchial arches (Afferent -> Efferent)
+        { tag: 'line', x1: '200', y1: '75', x2: '200', y2: '175', stroke: '#0F766E', strokeWidth: '4' },
+        { tag: 'line', x1: '240', y1: '75', x2: '240', y2: '175', stroke: '#0F766E', strokeWidth: '4' },
+        { tag: 'line', x1: '280', y1: '75', x2: '280', y2: '175', stroke: '#0F766E', strokeWidth: '4' },
+        { tag: 'line', x1: '320', y1: '75', x2: '320', y2: '175', stroke: '#0F766E', strokeWidth: '4' },
+        // Ventral Aorta (blue/anterior flow)
+        { tag: 'path', d: 'M 140 175 L 380 175', stroke: '#2563EB', strokeWidth: '7', strokeLinecap: 'round' },
+        // Sinus Venosus
+        { tag: 'ellipse', cx: '410', cy: '175', rx: '28', ry: '16', fill: '#93C5FD', stroke: '#1D4ED8', strokeWidth: '2.5' },
+        // Hepatic Portal Vein + Hepatic Caecum
+        { tag: 'path', d: 'M 438 175 L 550 175', stroke: '#7C3AED', strokeWidth: '5' },
+        { tag: 'ellipse', cx: '575', cy: '175', rx: '30', ry: '18', fill: '#86EFAC', stroke: '#15803D', strokeWidth: '2' },
+        // Subintestinal Vein
+        { tag: 'path', d: 'M 605 175 L 700 175', stroke: '#2563EB', strokeWidth: '5' },
+      ],
+      hotspots: [
+        {
+          id: 'ac-dorsal',
+          x: 420,
+          y: 75,
+          label: 'Dorsal Aorta',
+          structure: 'Paired & Median Dorsal Aortae',
+          functionText: 'Receives oxygenated blood from **efferent branchial arteries** and distributes it **posteriorly** to trunk & gut.',
+          examRelevance: 'Matches typical vertebrate dorsal aorta.',
+        },
+        {
+          id: 'ac-branchial',
+          x: 260,
+          y: 125,
+          label: 'Branchial Vessels',
+          structure: 'Afferent & Efferent Branchial Arteries (with Bulbilli)',
+          functionText: 'Carry blood dorsally through primary gill bars; contractile **bulbilli** at bases boost pressure.',
+          examRelevance: 'Oxygenation occurs in gill bars & body wall.',
+        },
+        {
+          id: 'ac-ventral',
+          x: 240,
+          y: 175,
+          label: 'Ventral Aorta',
+          structure: 'Contractile Ventral Aorta',
+          functionText: 'Lies below endostyle; pumps blood **anteriorly** into afferent branchial vessels.',
+          examRelevance: 'Replaces a true ventral heart.',
+        },
+        {
+          id: 'ac-sinus',
+          x: 410,
+          y: 175,
+          label: 'Sinus Venosus',
+          structure: 'Pulsatile Sinus Venosus',
+          functionText: 'Thin-walled contractile sac receiving **hepatic vein** and **ductus Cuvieri** (from cardinal veins).',
+          examRelevance: 'Acts as pacemaker in absence of true heart.',
+        },
+        {
+          id: 'ac-hepatic',
+          x: 575,
+          y: 175,
+          label: 'Hepatic Portal System',
+          structure: 'Subintestinal Vein & Hepatic Portal System',
+          functionText: 'Collects nutrient-rich blood from intestine via **subintestinal vein** → **hepatic portal vein** → **hepatic caecum**.',
+          examRelevance: '**Forerunner of the vertebrate hepatic portal system**!',
         },
       ],
     },
