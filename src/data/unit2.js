@@ -327,33 +327,32 @@ export const unit2 = {
       title: '*Branchiostoma* (*Amphioxus*) — Internal Anatomy',
       tabLabel: 'Amphioxus Anatomy',
       subtitle: 'Click pins 1–7 to explore key chordate & protochordate structures',
-      viewBox: '0 0 820 300',
+      viewBox: '0 0 820 310',
       svgElements: [
-        // Body outline
-        { tag: 'path', d: 'M 40 155 C 90 105, 220 90, 460 95 C 620 100, 720 125, 780 155 C 720 185, 620 210, 460 215 C 220 220, 90 205, 40 155 Z', fill: '#F1F5F9', stroke: '#475569', strokeWidth: '2.5' },
-        // Dorsal nerve cord
-        { tag: 'path', d: 'M 75 135 L 740 146', stroke: '#7C3AED', strokeWidth: '5', strokeLinecap: 'round' },
-        // Notochord (extends to rostrum!)
-        { tag: 'path', d: 'M 46 150 L 765 153', stroke: '#F59E0B', strokeWidth: '9', strokeLinecap: 'round' },
-        // Oral hood & cirri
-        { tag: 'path', d: 'M 65 162 L 125 162 L 125 198 L 80 188 Z', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2' },
-        // Pharynx with gill bars
-        { tag: 'rect', x: '145', y: '160', width: '250', height: '42', rx: '8', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2' },
-        { tag: 'line', x1: '170', y1: '164', x2: '162', y2: '198', stroke: '#0F766E', strokeWidth: '2' },
-        { tag: 'line', x1: '195', y1: '164', x2: '187', y2: '198', stroke: '#0F766E', strokeWidth: '2' },
-        { tag: 'line', x1: '220', y1: '164', x2: '212', y2: '198', stroke: '#0F766E', strokeWidth: '2' },
-        { tag: 'line', x1: '245', y1: '164', x2: '237', y2: '198', stroke: '#0F766E', strokeWidth: '2' },
-        { tag: 'line', x1: '270', y1: '164', x2: '262', y2: '198', stroke: '#0F766E', strokeWidth: '2' },
-        { tag: 'line', x1: '295', y1: '164', x2: '287', y2: '198', stroke: '#0F766E', strokeWidth: '2' },
-        { tag: 'line', x1: '320', y1: '164', x2: '312', y2: '198', stroke: '#0F766E', strokeWidth: '2' },
+        // Dorsal, caudal & ventral fin fold with fin-ray boxes
+        { tag: 'path', d: 'M 110 112 Q 400 72 720 112 L 795 152 L 720 194 Q 580 212 490 198 L 125 186 Z', fill: '#E2E8F0', opacity: '0.55', stroke: '#64748B', strokeWidth: '1.5' },
+        // Main streamlined lancelet body
+        { tag: 'path', d: 'M 32 152 C 75 112, 220 98, 460 102 C 620 106, 725 128, 785 152 C 725 176, 620 198, 460 202 C 220 206, 75 192, 32 152 Z', fill: '#F8FAFC', stroke: '#334155', strokeWidth: '2.5' },
+        // V-shaped Myotomes (<) along dorsal trunk
+        { tag: 'path', d: 'M 180 110 L 195 126 L 180 140 M 215 108 L 230 125 L 215 140 M 250 106 L 265 124 L 250 140 M 285 105 L 300 124 L 285 140 M 320 105 L 335 124 L 320 140 M 355 105 L 370 124 L 355 140 M 390 106 L 405 125 L 390 140 M 425 106 L 440 125 L 425 140 M 460 108 L 475 126 L 460 142 M 495 110 L 510 128 L 495 144 M 530 114 L 545 130 L 530 146 M 565 118 L 580 133 L 565 148 M 600 122 L 615 136 L 600 150', fill: 'none', stroke: '#94A3B8', strokeWidth: '1.5' },
+        // Dorsal tubular nerve cord
+        { tag: 'path', d: 'M 82 134 Q 380 126 735 144', fill: 'none', stroke: '#7C3AED', strokeWidth: '5.5', strokeLinecap: 'round' },
+        // Notochord extending into rostrum
+        { tag: 'path', d: 'M 40 148 Q 390 142 768 151', fill: 'none', stroke: '#F59E0B', strokeWidth: '9.5', strokeLinecap: 'round' },
+        // Oral hood & buccal cirri
+        { tag: 'path', d: 'M 62 158 L 130 158 L 130 198 L 76 188 Z', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2' },
+        { tag: 'path', d: 'M 72 186 L 64 202 M 82 189 L 76 205 M 92 191 L 88 207 M 102 193 L 100 209 M 112 195 L 112 210', stroke: '#B45309', strokeWidth: '2', strokeLinecap: 'round' },
+        // Pharynx with oblique gill slits
+        { tag: 'path', d: 'M 142 158 L 398 158 L 398 198 L 142 194 Z', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2' },
+        { tag: 'path', d: 'M 162 162 L 154 192 M 182 162 L 174 192 M 202 162 L 194 192 M 222 162 L 214 192 M 242 162 L 234 192 M 262 162 L 254 192 M 282 162 L 274 192 M 302 162 L 294 192 M 322 162 L 314 192 M 342 162 L 334 192 M 362 162 L 354 192', stroke: '#0F766E', strokeWidth: '2.2' },
         // Endostyle
-        { tag: 'line', x1: '150', y1: '200', x2: '390', y2: '200', stroke: '#DC2626', strokeWidth: '3.5' },
+        { tag: 'line', x1: '148', y1: '196', x2: '394', y2: '198', stroke: '#DC2626', strokeWidth: '3.5', strokeLinecap: 'round' },
         // Hepatic caecum + Intestine
-        { tag: 'path', d: 'M 395 178 L 660 178', stroke: '#15803D', strokeWidth: '10', strokeLinecap: 'round' },
-        { tag: 'path', d: 'M 405 176 L 340 164', stroke: '#16A34A', strokeWidth: '8', strokeLinecap: 'round' },
+        { tag: 'path', d: 'M 398 176 L 672 176', stroke: '#15803D', strokeWidth: '10', strokeLinecap: 'round' },
+        { tag: 'path', d: 'M 405 174 L 336 164 C 328 164, 328 176, 338 176 L 405 182 Z', fill: '#4ADE80', stroke: '#15803D', strokeWidth: '2' },
         // Atriopore & Anus
-        { tag: 'circle', cx: '520', cy: '212', r: '4', fill: '#0284C7' },
-        { tag: 'circle', cx: '665', cy: '185', r: '4', fill: '#334155' },
+        { tag: 'circle', cx: '520', cy: '201', r: '4.5', fill: '#0284C7' },
+        { tag: 'circle', cx: '676', cy: '181', r: '4.5', fill: '#334155' },
       ],
       hotspots: [
         {

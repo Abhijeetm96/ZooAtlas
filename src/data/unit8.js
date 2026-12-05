@@ -258,21 +258,24 @@ export const unit8 = {
       subtitle: 'Click pins 1–5 to inspect Corpus Callosum, Corpora Quadrigemina, Cerebellum (Arbor vitae), Pituitary & Medulla',
       viewBox: '0 0 800 320',
       svgElements: [
-        // Cerebrum (convoluted dome)
-        { tag: 'path', d: 'M 150 165 C 140 70, 290 35, 455 55 C 575 70, 625 130, 585 185 L 220 185 Z', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '3' },
+        // Cerebrum (convoluted gyri/sulci dome)
+        { tag: 'path', d: 'M 145 170 C 135 72, 275 30, 455 48 C 585 62, 635 128, 595 188 L 210 188 Z', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '3' },
+        // Sulci folds on cerebrum
+        { tag: 'path', d: 'M 215 92 Q 250 112 280 86 M 325 65 Q 355 96 390 70 M 440 68 Q 475 98 510 78 M 205 135 Q 245 148 275 125 M 515 118 Q 545 140 570 115', fill: 'none', stroke: '#0F766E', strokeWidth: '2', opacity: '0.55', strokeLinecap: 'round' },
         // Corpus Callosum (C-shaped band)
-        { tag: 'path', d: 'M 275 135 Q 385 95 485 135', fill: 'none', stroke: '#F59E0B', strokeWidth: '14', strokeLinecap: 'round' },
+        { tag: 'path', d: 'M 268 142 C 285 104, 445 100, 495 140 C 460 128, 305 128, 268 142 Z', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2.5' },
         // Diencephalon + Pituitary
-        { tag: 'ellipse', cx: '380', cy: '165', rx: '48', ry: '28', fill: '#DDD6FE', stroke: '#6D28D9', strokeWidth: '2' },
+        { tag: 'ellipse', cx: '380', cy: '165', rx: '48', ry: '26', fill: '#DDD6FE', stroke: '#6D28D9', strokeWidth: '2' },
+        { tag: 'path', d: 'M 365 188 L 356 212', stroke: '#6D28D9', strokeWidth: '4' },
         { tag: 'circle', cx: '355', cy: '220', r: '14', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2' },
         // Corpora Quadrigemina
         { tag: 'circle', cx: '455', cy: '165', r: '12', fill: '#EC4899', stroke: '#9D174D', strokeWidth: '2' },
         { tag: 'circle', cx: '475', cy: '175', r: '11', fill: '#EC4899', stroke: '#9D174D', strokeWidth: '2' },
-        // Cerebellum (Arbor vitae)
-        { tag: 'ellipse', cx: '555', cy: '215', rx: '55', ry: '42', fill: '#BAE6FD', stroke: '#0369A1', strokeWidth: '2.5' },
-        { tag: 'path', d: 'M 525 215 L 580 215 M 550 215 L 540 190 M 550 215 L 570 195 M 550 215 L 560 242', stroke: '#FFFFFF', strokeWidth: '3', strokeLinecap: 'round' },
+        // Cerebellum (Folia + Arbor vitae)
+        { tag: 'ellipse', cx: '555', cy: '215', rx: '56', ry: '42', fill: '#BAE6FD', stroke: '#0369A1', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 522 215 L 584 215 M 550 215 L 538 186 M 550 215 L 572 190 M 550 215 L 564 244 M 538 186 L 525 180 M 572 190 L 588 184', stroke: '#FFFFFF', strokeWidth: '3', strokeLinecap: 'round' },
         // Pons & Medulla
-        { tag: 'path', d: 'M 425 210 L 495 290 L 455 295 L 395 225 Z', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 420 206 C 402 216, 405 240, 428 248 L 462 296 L 495 290 L 456 210 Z', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2.5' },
       ],
       hotspots: [
         {
