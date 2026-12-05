@@ -29,6 +29,7 @@ const STORAGE_DARK_KEY = 'zoo_b050502t_dark_mode_v1';
 export function App() {
   const [activeUnitId, setActiveUnitId] = useState(UNITS[0].id);
   const [activeTopicId, setActiveTopicId] = useState(null);
+  const [activeSectionId, setActiveSectionId] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const [darkMode, setDarkMode] = useState(() => {
@@ -108,13 +109,22 @@ export function App() {
   const handleSelectUnit = (unitId) => {
     setActiveUnitId(unitId);
     setActiveTopicId(null);
+    setActiveSectionId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectTopic = (unitId, topicId) => {
     setActiveUnitId(unitId);
     setActiveTopicId(topicId);
+    setActiveSectionId(null);
     scrollToElement(topicId);
+  };
+
+  const handleSelectSection = (unitId, topicId, sectionId) => {
+    setActiveUnitId(unitId);
+    setActiveTopicId(topicId);
+    setActiveSectionId(sectionId);
+    scrollToElement(sectionId);
   };
 
   const handleSelectSearchResult = (res) => {
@@ -142,9 +152,11 @@ export function App() {
         units={UNITS}
         activeUnitId={activeUnit.id}
         activeTopicId={activeTopicId}
+        activeSectionId={activeSectionId}
         revisedTopics={revisedTopics}
         onSelectUnit={handleSelectUnit}
         onSelectTopic={handleSelectTopic}
+        onSelectSection={handleSelectSection}
         isOpen={sidebarOpen}
         onCloseMobile={() => {
           if (window.innerWidth < 1024) {
@@ -209,6 +221,7 @@ export function App() {
                 isRevised={Boolean(revisedTopics[topic.id])}
                 onToggleRevised={toggleRevised}
                 defaultOpen={idx === 0}
+                activeSectionId={activeSectionId}
               />
             ))}
           </div>

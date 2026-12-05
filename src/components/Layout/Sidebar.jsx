@@ -14,9 +14,11 @@ export function Sidebar({
   units,
   activeUnitId,
   activeTopicId,
+  activeSectionId,
   revisedTopics,
   onSelectUnit,
   onSelectTopic,
+  onSelectSection,
   isOpen,
   onCloseMobile,
 }) {
@@ -147,33 +149,63 @@ export function Sidebar({
                 </div>
 
                 {isExpanded && unit.topics?.length > 0 && (
-                  <div className="px-2 pb-2 pt-0.5 space-y-0.5 border-t border-slate-100 dark:border-slate-800/80">
+                  <div className="px-2 pb-2 pt-1 space-y-1.5 border-t border-slate-100 dark:border-slate-800/80">
                     {unit.topics.map((topic) => {
                       const isRevised = Boolean(revisedTopics[topic.id]);
                       const isTopicActive = activeTopicId === topic.id && isActive;
                       return (
-                        <button
-                          key={topic.id}
-                          type="button"
-                          onClick={() => {
-                            onSelectTopic(unit.id, topic.id);
-                            onCloseMobile?.();
-                          }}
-                          className={`w-full text-left flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
-                            isTopicActive
-                              ? 'bg-teal-100/80 dark:bg-teal-900/50 text-teal-900 dark:text-teal-100 font-medium'
-                              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70'
-                          }`}
-                        >
-                          {isRevised ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                          ) : (
-                            <Circle className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600 shrink-0" />
+                        <div key={topic.id} className="space-y-0.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelectTopic(unit.id, topic.id);
+                              onCloseMobile?.();
+                            }}
+                            className={`w-full text-left flex items-start gap-2 px-2 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+                              isTopicActive && !activeSectionId
+                                ? 'bg-teal-100/80 dark:bg-teal-900/50 text-teal-900 dark:text-teal-100 font-semibold'
+                                : 'text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                            }`}
+                          >
+                            {isRevised ? (
+                              <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            ) : (
+                              <Circle className="w-3.5 h-3.5 mt-0.5 text-slate-300 dark:text-slate-600 shrink-0" />
+                            )}
+                            <span className="leading-snug">
+                              <FormattedText text={topic.title} />
+                            </span>
+                          </button>
+
+                          {topic.pointers?.length > 0 && (
+                            <div className="ml-4 pl-2.5 border-l border-slate-200 dark:border-slate-700/80 space-y-0.5">
+                              {topic.pointers.map((sec) => {
+                                const isSecActive =
+                                  isActive && activeSectionId === sec.id;
+                                return (
+                                  <button
+                                    key={sec.id}
+                                    type="button"
+                                    onClick={() => {
+                                      onSelectSection?.(unit.id, topic.id, sec.id);
+                                      onCloseMobile?.();
+                                    }}
+                                    className={`w-full text-left flex items-start gap-1.5 px-2 py-1 rounded-md text-[11px] leading-snug transition-colors cursor-pointer ${
+                                      isSecActive
+                                        ? 'bg-teal-600 text-white font-semibold'
+                                        : 'text-slate-500 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
+                                    }`}
+                                  >
+                                    <span className="opacity-60 shrink-0">›</span>
+                                    <span>
+                                      <FormattedText text={sec.title} />
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
                           )}
-                          <span className="truncate">
-                            <FormattedText text={topic.title} />
-                          </span>
-                        </button>
+                        </div>
                       );
                     })}
                   </div>

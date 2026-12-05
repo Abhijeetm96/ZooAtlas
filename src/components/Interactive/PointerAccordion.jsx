@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ChevronDown,
   ChevronRight,
@@ -38,6 +38,7 @@ export function PointerAccordion({
   isRevised,
   onToggleRevised,
   defaultOpen = true,
+  activeSectionId = null,
 }) {
   const [openSections, setOpenSections] = useState(() => {
     const initial = {};
@@ -46,6 +47,12 @@ export function PointerAccordion({
     });
     return initial;
   });
+
+  useEffect(() => {
+    if (activeSectionId && (topic.pointers || []).some((s) => s.id === activeSectionId)) {
+      setOpenSections((prev) => ({ ...prev, [activeSectionId]: true }));
+    }
+  }, [activeSectionId, topic.pointers]);
 
   const toggleSection = (key) => {
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -138,7 +145,7 @@ export function PointerAccordion({
           const isOpen = Boolean(openSections[key]);
 
           return (
-            <div key={key} className="print-break-inside-avoid">
+            <div key={key} id={section.id} className="print-break-inside-avoid scroll-mt-20">
               <button
                 type="button"
                 onClick={() => toggleSection(key)}

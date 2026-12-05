@@ -120,53 +120,86 @@ export const unit3 = {
           ],
         },
         {
-          id: 'u3-exam-specials',
-          title: 'High-Yield Exam Topics: Fish Caudal Fins & Migration, Amphibian Parental Care, Reptilian Skulls, Archaeopteryx & Bird Flight',
-          tag: 'DCZO-502 Paper Specials',
+          id: 'u3-caudal-fins',
+          title: 'Types of Caudal Fins in Fishes',
+          tag: 'Short Note - 4M',
           points: [
             {
-              text: '**Types of Caudal Fins in Fishes (`[4M]`):**',
-              subpoints: [
-                '**1. Diphycercal (Protocercal):** Symmetrical, vertebral column extends straight to tip (e.g., **Dipnoi / Lungfishes**, Cyclostomes).',
-                '**2. Heterocercal:** Asymmetrical; vertebral column bends **upward** into larger upper epicaudal lobe (e.g., **Chondrichthyes** — *Scoliodon*, *Acipenser*).',
-                '**3. Homocercal:** Externally symmetrical, but internal **urostyle** bends upward (e.g., most **Teleosts** — *Labeo*, *Catla*).',
-              ],
+              text: '**1. Diphycercal (Protocercal):** Symmetrical tail; vertebral column extends straight to the posterior tip dividing fin equally (e.g., **Dipnoi / Lungfishes**, Cyclostomes).',
             },
             {
-              text: '**Catadromous vs. Anadromous Migration in Fishes (`[4M]`):**',
-              subpoints: [
-                '**Catadromous Migration:** Fishes live in **freshwater** and migrate to **sea (marine)** for spawning (e.g., **European/American Eel *Anguilla*** migrates to **Sargasso Sea**, spawns once, and dies; transparent **Leptocephalus larva** returns).',
-                '**Anadromous Migration:** Fishes live in **sea** and migrate to **freshwater** rivers to spawn (e.g., **Salmon *Salmo***, **Hilsa *Tenualosa ilisha***).',
-              ],
+              text: '**2. Heterocercal:** Asymmetrical tail; vertebral column bends **upward** into the larger dorsal **epicaudal lobe**, while ventral hypocaudal lobe is smaller (e.g., **Chondrichthyes** — *Scoliodon*, *Acipenser*).',
             },
             {
-              text: '**Parental Care in Amphibia (`[2M / 4M]`):** Protection of eggs/young by parents against predators & desiccation:',
-              subpoints: [
-                '**Coiling around eggs:** *Ichthyophis* (female coils around eggs in burrows).',
-                '**Carrying on body:** *Alytes* (**Midwife Toad** — male carries egg strings around hindlegs); *Pipa americana* (**Surinam Toad** — eggs embedded in dorsal skin pockets); *Hyla* (nest building); *Rhinoderma darwinii* (male carries tadpoles in **vocal sac**).',
-              ],
+              text: '**3. Homocercal:** Externally symmetrical, but internally the terminal **urostyle** bends upward into the upper lobe (e.g., most **Teleosts** — *Labeo*, *Catla*).',
+            },
+          ],
+        },
+        {
+          id: 'u3-fish-migration',
+          title: 'Catadromous vs. Anadromous Migration in Fishes',
+          tag: 'Short Note - 4M',
+          points: [
+            {
+              text: '**Catadromous Migration:** Fishes live in **freshwater** and migrate to **sea (marine)** for spawning (e.g., **European/American Eel *Anguilla*** migrates to **Sargasso Sea**, spawns once, and dies; transparent **Leptocephalus larva** drifts back to rivers).',
             },
             {
-              text: '**Anapsid vs. Diapsid Skull in Reptiles (`[2M]`):**',
-              subpoints: [
-                '**Anapsid Skull:** **No temporal fossae/vacuities** behind the orbit; solid skull roof (e.g., **Chelonia** — Turtles & Tortoises).',
-                '**Diapsid Skull:** **Two temporal fossae** (supratemporal & infratemporal) on each side behind the orbit (e.g., *Sphenodon*, **Lizards, Snakes, Crocodiles, Birds**).',
-              ],
+              text: '**Anadromous Migration:** Fishes live in **sea** and migrate to **freshwater rivers** to spawn (e.g., **Salmon *Salmo***, **Hilsa *Tenualosa ilisha***).',
+            },
+          ],
+        },
+        {
+          id: 'u3-parental-care',
+          title: 'Parental Care in Amphibia',
+          tag: 'Short Note - 2M/4M',
+          points: [
+            {
+              text: '**Protection by Coiling / Nesting:** *Ichthyophis* (female coils around eggs in damp burrows); *Hyla* (builds mud/leaf nests).',
             },
             {
-              text: '***Archaeopteryx lithographica* (`[4M]` — Connecting Link between Reptiles & Birds):** Jurassic fossil from Bavaria showing mosaic evolution:',
-              subpoints: [
-                '**Reptilian Features:** **Teeth** in both jaws, **long bony tail** (20 free caudal vertebrae), **3 clawed digits** on forelimbs, solid non-pneumatic bones, no keel on sternum.',
-                '**Avian Features:** **Feathers** on wings & tail, forelimbs modified into **wings**, **furcula (wishbone)**, **beak**, **opposable hallux** for perching.',
-              ],
+              text: '**Carrying on / inside Body:** *Alytes* (**Midwife Toad** — male carries egg strings around hindlegs); *Pipa americana* (**Surinam Toad** — eggs embedded in dorsal skin pockets); *Rhinoderma darwinii* (male broods tadpoles in **vocal sac**).',
+            },
+          ],
+        },
+        {
+          id: 'u3-reptile-skulls',
+          title: 'Anapsid vs. Diapsid Skull in Reptiles',
+          tag: '2M Distinction',
+          points: [
+            {
+              text: '**Anapsid Skull:** **No temporal fossae/vacuities** behind the orbit; solid skull roof (e.g., **Order Chelonia** — Turtles & Tortoises).',
             },
             {
-              text: '**Flight Adaptations in Birds (`[8M]`):**',
-              subpoints: [
-                '**Morphological:** Streamlined **spindle-shaped body**, **feathers** (lightweight airfoil + insulation), forelimbs → **wings**, short tail with **rectrices**, mobile neck & beak.',
-                '**Anatomical / Skeletal:** **Pneumatic bones** (hollow with air spaces), **keeled sternum (carina)** for **pectoralis major & minor** flight muscles, **synsacrum**, **pygostyle**, **furcula**, fusion of carpometacarpus & tarsometatarsus.',
-                '**Physiological:** **9 Air Sacs** (double respiration), **4-chambered heart** & high BMR (40–42°C), **absence of urinary bladder** & **single left ovary** (weight reduction).',
-              ],
+              text: '**Diapsid Skull:** **Two temporal fossae** (supratemporal & infratemporal) on each side behind the orbit (e.g., *Sphenodon*, **Lizards, Snakes, Crocodiles, Birds**).',
+            },
+          ],
+        },
+        {
+          id: 'u3-archaeopteryx',
+          title: '*Archaeopteryx lithographica* (Connecting Link)',
+          tag: 'Short Note - 4M',
+          points: [
+            {
+              text: '**Reptilian Features:** **Teeth** in both jaws, **long bony tail** (20 free caudal vertebrae), **3 clawed digits** on forelimbs, solid non-pneumatic bones, no keel on sternum.',
+            },
+            {
+              text: '**Avian Features:** **Feathers** on wings & tail, forelimbs modified into **wings**, **furcula (wishbone)**, **beak**, **opposable hallux** for perching.',
+            },
+          ],
+        },
+        {
+          id: 'u3-bird-flight',
+          title: 'Flight Adaptations in Birds',
+          tag: 'Long Answer - 8M',
+          points: [
+            {
+              text: '**Morphological:** Streamlined **spindle-shaped body**, **feathers** (lightweight airfoil + insulation), forelimbs → **wings**, short tail with **rectrices**, mobile neck & beak.',
+            },
+            {
+              text: '**Anatomical / Skeletal:** **Pneumatic bones** (hollow with air spaces), **keeled sternum (carina)** for **pectoralis major & minor** flight muscles, **synsacrum**, **pygostyle**, **furcula**, fusion of carpometacarpus & tarsometatarsus.',
+            },
+            {
+              text: '**Physiological:** **9 Air Sacs** (double respiration), **4-chambered heart** & high BMR (40–42°C), **absence of urinary bladder** & **single left ovary** (weight reduction).',
             },
           ],
         },
