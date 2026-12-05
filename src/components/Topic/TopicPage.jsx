@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   BookOpen,
   Clock,
@@ -7,10 +7,29 @@ import {
   Circle,
   ChevronLeft,
   ChevronRight,
-  Award,
-  Layers,
+  Sparkles,
+  FileText,
 } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
+import { InteractiveDiagram } from '../Interactive/InteractiveDiagram';
+import { InteractiveSimulation } from '../Interactive/InteractiveSimulation';
+import { StepWalkthrough } from '../Interactive/StepWalkthrough';
+import { MindMapViewer } from '../Interactive/MindMapViewer';
+import { ComparativeTable } from '../Interactive/ComparativeTable';
+import { MnemonicCard } from '../Interactive/MnemonicCard';
+import { FlashcardDeck } from '../Interactive/FlashcardDeck';
+import { ExamQuizPanel } from '../Interactive/ExamQuizPanel';
+import { SnakeIdentificationKey } from '../Interactive/SnakeIdentificationKey';
+import { DentalFormulaExplorer } from '../Interactive/DentalFormulaExplorer';
+import { AorticArchesExplorer } from '../Interactive/AorticArchesExplorer';
+import { BrainComparisonViewer } from '../Interactive/BrainComparisonViewer';
+
+const MODES = [
+  { id: 'understand', label: 'Understand' },
+  { id: 'visualize', label: 'Visualize' },
+  { id: 'remember', label: 'Remember' },
+  { id: 'test', label: 'Test yourself' },
+];
 
 function computeReadingMinutes(sections) {
   let words = 0;
@@ -20,9 +39,7 @@ function computeReadingMinutes(sections) {
       const t = typeof pt === 'string' ? pt : pt.text || '';
       words += t.split(/\s+/).length;
       if (typeof pt !== 'string' && pt.subpoints) {
-        for (const sub of pt.subpoints) {
-          words += sub.split(/\s+/).length;
-        }
+        for (const sub of pt.subpoints) words += sub.split(/\s+/).length;
       }
     }
   }
@@ -42,6 +59,9 @@ export function TopicPage({
   unit,
   topic,
   activeSection = null,
+  conceptNumber = 1,
+  visuals = {},
+  unitExtras = {},
   isRevised,
   isBookmarked,
   onToggleRevised,
@@ -52,9 +72,14 @@ export function TopicPage({
   nextLabel,
   hasPrev,
   hasNext,
-  positionLabel,
-  children,
+  onFullChapterPrint,
 }) {
+  const [mode, setMode] = useState('understand');
+
+  useEffect(() => {
+    setMode('understand');
+  }, [topic.id, activeSection?.id]);
+
   const sectionsToRender = useMemo(
     () => (activeSection ? [activeSection] : topic.pointers || []),
     [activeSection, topic]
@@ -65,48 +90,66 @@ export function TopicPage({
     [sectionsToRender]
   );
 
+  const {
+    diagrams = [],
+    sims = [],
+    walkthroughs = [],
+    mindMaps = [],
+    tables = [],
+    snakeKey,
+    dentalExplorer,
+    aorticExplorer,
+    brainViewer,
+  } = visuals;
+
+  const hasSplitVisual = diagrams.length > 0 || sims.length > 0;
+  const primaryMnemonic = unit.mnemonics?.[0] || null;
+
   return (
-    <article className="space-y-6">
-      {/* Digital Textbook Header */}
-      <header className="rounded-2xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] p-6 shadow-2xs space-y-4">
+    <article className="space-y-6 pb-10">
+      {/* Concept Header */}
+      <header className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#D8EDB9]/70 dark:bg-[#1E3B30] text-[#123E33] dark:text-[#D8EDB9]">
-              Unit {String(unit.number).padStart(2, '0')}
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[var(--za-muted)]">
+            <span className="text-[#40976D]">
+              CHAPTER {String(unit.number).padStart(2, '0')} · CONCEPT {String(conceptNumber).padStart(2, '0')}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#657C72] dark:text-[#9DB3A8]">
+            <span>·</span>
+            <span className="inline-flex items-center gap-1 normal-case font-medium">
               <Clock className="w-3.5 h-3.5" />
               {readingMinutes} min read
             </span>
-            {(topic.examTags || []).map((tag, i) => (
-              <span
-                key={i}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F5F7F5] dark:bg-[#162B24] border border-[#E0E7E1] dark:border-[#20382F] text-[#203B35] dark:text-[#CBDAD2]"
-              >
-                <Award className="w-3 h-3 text-[#D97706]" />
-                {tag}
-              </span>
-            ))}
           </div>
 
-          <div className="no-print flex items-center gap-2">
+          <div className="no-print flex flex-wrap items-center gap-2">
+            {onFullChapterPrint && (
+              <button
+                type="button"
+                onClick={onFullChapterPrint}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D] cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                Full chapter notes
+              </button>
+            )}
+
             <button
               type="button"
               onClick={onToggleBookmark}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
                 isBookmarked
                   ? 'bg-[#D8EDB9] border-[#40976D] text-[#123E33]'
-                  : 'bg-white dark:bg-[#162B24] border-[#E0E7E1] dark:border-[#20382F] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D]'
+                  : 'border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D]'
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
-              {isBookmarked ? 'Bookmarked' : 'Bookmark'}
+              {isBookmarked ? 'Saved' : 'Save'}
             </button>
 
             <button
               type="button"
               onClick={onToggleRevised}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
                 isRevised
                   ? 'bg-[#16A34A] text-white border-[#16A34A]'
                   : 'bg-[#123E33] text-white border-[#123E33] hover:bg-[#185243]'
@@ -114,13 +157,11 @@ export function TopicPage({
             >
               {isRevised ? (
                 <>
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  Revised
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Revised
                 </>
               ) : (
                 <>
-                  <Circle className="w-3.5 h-3.5" />
-                  Mark as Revised
+                  <Circle className="w-3.5 h-3.5" /> Mark revised
                 </>
               )}
             </button>
@@ -128,106 +169,117 @@ export function TopicPage({
         </div>
 
         <div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-[#203B35] dark:text-white leading-snug">
+          <h1 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--za-text)] leading-tight">
             <FormattedText
-              text={activeSection ? activeSection.title : topic.title}
+              text={
+                activeSection
+                  ? activeSection.title
+                  : topic.title.replace(/^\d+\.\s*/, '')
+              }
             />
           </h1>
-          {activeSection && (
-            <p className="text-xs font-medium text-[#657C72] dark:text-[#9DB3A8] mt-1">
-              Part of <FormattedText text={topic.title} />
-            </p>
-          )}
-          {topic.summary && !activeSection && (
-            <p className="mt-2 text-sm text-[#657C72] dark:text-[#9DB3A8] leading-relaxed max-w-3xl">
+          {topic.summary && (
+            <p className="mt-2 text-base text-[var(--za-muted)] max-w-3xl leading-relaxed">
               <FormattedText text={topic.summary} />
             </p>
           )}
         </div>
+
+        {/* 4 Learning Mode Pills */}
+        <div className="no-print flex flex-wrap gap-2 pt-1">
+          {MODES.map((m) => {
+            const active = mode === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setMode(m.id)}
+                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#123E33] text-white'
+                    : 'bg-[var(--za-sage)] text-[var(--za-text)] hover:bg-[var(--za-lime)]/60'
+                }`}
+              >
+                {m.label}
+              </button>
+            );
+          })}
+        </div>
       </header>
 
-      {/* Textbook Content Body */}
-      <div className="rounded-2xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] p-6 sm:p-8 shadow-2xs space-y-8">
-        {sectionsToRender.map((sec, sIdx) => {
-          const points = sec.points || [];
-          const isCharGrid =
-            sec.title.toLowerCase().includes('character') && points.length >= 4;
-
-          return (
-            <section
-              key={sec.id || sIdx}
-              id={sec.id}
-              className={`scroll-mt-20 space-y-4 ${
-                sIdx > 0 ? 'pt-6 border-t border-[#E0E7E1] dark:border-[#20382F]' : ''
-              }`}
+      {/* MODE 1: UNDERSTAND (Split View: Editorial Text Left + Sticky Interactive Visual Right) */}
+      {mode === 'understand' && (
+        <div className="space-y-6">
+          <div
+            className={`grid grid-cols-1 ${
+              hasSplitVisual ? 'lg:grid-cols-12 gap-6 items-start' : ''
+            }`}
+          >
+            {/* Left: Clean Editorial Textbook Prose */}
+            <div
+              className={`${
+                hasSplitVisual ? 'lg:col-span-7' : 'max-w-3xl'
+              } rounded-2xl border border-[var(--za-border)] bg-[var(--za-card)] p-6 sm:p-8 space-y-8`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-heading text-xl font-bold text-[#123E33] dark:text-[#D8EDB9] flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#40976D] shrink-0" />
-                  <FormattedText text={sec.title} />
-                </h2>
-                {sec.tag && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#D8EDB9]/60 dark:bg-[#1E3B30] text-[#123E33] dark:text-[#D8EDB9]">
-                    {sec.tag}
-                  </span>
-                )}
-              </div>
+              {sectionsToRender.map((sec, sIdx) => (
+                <section
+                  key={sec.id || sIdx}
+                  id={sec.id}
+                  className={`space-y-5 ${
+                    sIdx > 0 ? 'pt-7 border-t border-[var(--za-border)]' : ''
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#123E33] dark:text-[#D8EDB9]">
+                      <FormattedText text={sec.title} />
+                    </h2>
+                    {sec.tag && (
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--za-sage)] text-[#123E33] dark:text-[#D8EDB9]">
+                        {sec.tag}
+                      </span>
+                    )}
+                  </div>
 
-              {isCharGrid ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                  {points.map((pt, pIdx) => {
-                    const text = typeof pt === 'string' ? pt : pt.text;
-                    const subpoints =
-                      typeof pt === 'string' ? [] : pt.subpoints || [];
-                    return (
-                      <div
-                        key={pIdx}
-                        className="rounded-xl border border-[#E0E7E1] dark:border-[#20382F] bg-[#F5F7F5]/60 dark:bg-[#0E1B17] p-4 space-y-2"
-                      >
-                        <div className="flex items-start gap-2.5">
-                          <span className="w-6 h-6 rounded-lg bg-[#123E33] text-[#D8EDB9] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                            {pIdx + 1}
-                          </span>
-                          <div className="reading-prose text-[#203B35] dark:text-[#E6EFEA]">
-                            <FormattedText text={text} />
+                  <div className="space-y-5">
+                    {(sec.points || []).map((pt, pIdx) => {
+                      const text = typeof pt === 'string' ? pt : pt.text;
+                      const subpoints =
+                        typeof pt === 'string' ? [] : pt.subpoints || [];
+
+                      if (isDefinitionPoint(text)) {
+                        return (
+                          <div
+                            key={pIdx}
+                            className="rounded-xl bg-[var(--za-sage)] border border-[var(--za-border)] p-5 space-y-2"
+                          >
+                            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+                              <BookOpen className="w-3.5 h-3.5" />
+                              Technical Definition
+                            </div>
+                            <div className="reading-prose">
+                              <FormattedText text={text} />
+                            </div>
+                            {subpoints.length > 0 && (
+                              <ul className="pl-4 space-y-1.5 text-[15px] text-[var(--za-muted)]">
+                                {subpoints.map((sub, subIdx) => (
+                                  <li key={subIdx} className="flex items-start gap-2">
+                                    <span className="text-[#40976D] font-bold">›</span>
+                                    <span><FormattedText text={sub} /></span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
-                        </div>
-                        {subpoints.length > 0 && (
-                          <ul className="pl-8 space-y-1 text-sm text-[#657C72] dark:text-[#9DB3A8]">
-                            {subpoints.map((sub, subIdx) => (
-                              <li key={subIdx} className="flex items-start gap-2">
-                                <span className="text-[#40976D] font-bold">›</span>
-                                <span><FormattedText text={sub} /></span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="space-y-4 max-w-3xl">
-                  {points.map((pt, pIdx) => {
-                    const text = typeof pt === 'string' ? pt : pt.text;
-                    const subpoints =
-                      typeof pt === 'string' ? [] : pt.subpoints || [];
+                        );
+                      }
 
-                    if (isDefinitionPoint(text)) {
                       return (
-                        <div
-                          key={pIdx}
-                          className="rounded-xl border-l-4 border-[#123E33] dark:border-[#40976D] bg-[#F5F7F5] dark:bg-[#162B24] p-4 space-y-2"
-                        >
-                          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
-                            <BookOpen className="w-3.5 h-3.5" />
-                            Technical Definition
-                          </div>
-                          <div className="reading-prose text-[#203B35] dark:text-[#E6EFEA]">
+                        <div key={pIdx} className="space-y-2">
+                          <div className="reading-prose">
                             <FormattedText text={text} />
                           </div>
                           {subpoints.length > 0 && (
-                            <ul className="pl-4 space-y-1 text-sm text-[#657C72] dark:text-[#9DB3A8]">
+                            <ul className="pl-5 border-l-2 border-[#D8EDB9] dark:border-[#284737] space-y-2 text-[15.5px] leading-relaxed text-[var(--za-muted)]">
                               {subpoints.map((sub, subIdx) => (
                                 <li key={subIdx} className="flex items-start gap-2">
                                   <span className="text-[#40976D] font-bold">›</span>
@@ -238,64 +290,121 @@ export function TopicPage({
                           )}
                         </div>
                       );
-                    }
+                    })}
+                  </div>
+                </section>
+              ))}
+            </div>
 
-                    return (
-                      <div key={pIdx} className="flex items-start gap-3">
-                        <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#40976D] shrink-0" />
-                        <div className="flex-1 space-y-2">
-                          <div className="reading-prose text-[#203B35] dark:text-[#E6EFEA]">
-                            <FormattedText text={text} />
-                          </div>
-                          {subpoints.length > 0 && (
-                            <ul className="pl-4 border-l-2 border-[#D8EDB9] dark:border-[#20382F] space-y-1.5 text-[14.5px] leading-relaxed text-[#657C72] dark:text-[#CBDAD2]">
-                              {subpoints.map((sub, subIdx) => (
-                                <li key={subIdx} className="flex items-start gap-2">
-                                  <span className="text-[#40976D] font-bold">›</span>
-                                  <span><FormattedText text={sub} /></span>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
+            {/* Right: Sticky Interactive Anatomy / Lab */}
+            {hasSplitVisual && (
+              <aside className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+                {diagrams.length > 0 && (
+                  <InteractiveDiagram diagrams={diagrams} />
+                )}
+                {diagrams.length === 0 && sims.length > 0 && (
+                  <InteractiveSimulation simulations={sims} />
+                )}
+              </aside>
+            )}
+          </div>
+
+          {/* Inline Memory Boost Bar */}
+          {primaryMnemonic && (
+            <div className="rounded-2xl border border-[#D97706]/30 bg-amber-50/60 dark:bg-amber-950/20 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <Sparkles className="w-4 h-4 text-[#D97706] mt-1 shrink-0" />
+                <div className="text-sm">
+                  <span className="font-bold uppercase tracking-wider text-xs text-[#D97706] mr-2">
+                    MEMORY BOOST
+                  </span>
+                  <span className="font-semibold text-[var(--za-text)]">
+                    <FormattedText text={primaryMnemonic.trick} />
+                  </span>
                 </div>
-              )}
-            </section>
-          );
-        })}
-      </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMode('remember')}
+                className="text-xs font-bold text-[#D97706] hover:underline cursor-pointer"
+              >
+                Decode &amp; flashcards →
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
-      {/* Topic Visuals, Interactive Labs & Quizzes */}
-      {children}
+      {/* MODE 2: VISUALIZE */}
+      {mode === 'visualize' && (
+        <div className="space-y-6">
+          {diagrams.length > 0 && <InteractiveDiagram diagrams={diagrams} />}
+          {sims.length > 0 && <InteractiveSimulation simulations={sims} />}
+          {walkthroughs.map((wt) => (
+            <StepWalkthrough key={wt.id} walkthrough={wt} />
+          ))}
+          {snakeKey && <SnakeIdentificationKey />}
+          {dentalExplorer && <DentalFormulaExplorer />}
+          {aorticExplorer && <AorticArchesExplorer />}
+          {brainViewer && <BrainComparisonViewer />}
+          {mindMaps.length > 0 && <MindMapViewer mindMaps={mindMaps} />}
+          {tables.map((tbl) => (
+            <ComparativeTable key={tbl.id} tableData={tbl} />
+          ))}
+        </div>
+      )}
 
-      {/* Previous / Next Navigation */}
-      <nav className="no-print flex flex-wrap items-center justify-between gap-3 pt-2">
+      {/* MODE 3: REMEMBER */}
+      {mode === 'remember' && (
+        <div className="space-y-6">
+          {unit.mnemonics?.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {unit.mnemonics.map((mn) => (
+                <MnemonicCard key={mn.id} mnemonic={mn} />
+              ))}
+            </div>
+          )}
+          {unit.flashcards?.length > 0 && (
+            <FlashcardDeck
+              flashcards={unit.flashcards}
+              unitTitle={`Unit ${unit.number}`}
+            />
+          )}
+        </div>
+      )}
+
+      {/* MODE 4: TEST YOURSELF */}
+      {mode === 'test' && (
+        <div className="space-y-6">
+          {unitExtras.quiz?.length > 0 && (
+            <ExamQuizPanel
+              questions={unitExtras.quiz}
+              unitTitle={`Unit ${unit.number}`}
+              videoQuery={unitExtras.videoQuery}
+            />
+          )}
+        </div>
+      )}
+
+      {/* Previous / Next Concept Footer */}
+      <nav className="no-print flex items-center justify-between gap-3 pt-4 border-t border-[var(--za-border)]">
         <button
           type="button"
           disabled={!hasPrev}
           onClick={onPrev}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D] disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D] disabled:opacity-40 cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
-          {prevLabel || 'Previous'}
+          {prevLabel || 'Previous concept'}
         </button>
-
-        {positionLabel && (
-          <span className="text-xs font-medium text-[#657C72] dark:text-[#9DB3A8]">
-            {positionLabel}
-          </span>
-        )}
 
         <button
           type="button"
           disabled={!hasNext}
           onClick={onNext}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#123E33] text-white hover:bg-[#185243] disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#123E33] text-white hover:bg-[#185243] disabled:opacity-40 cursor-pointer"
         >
-          {nextLabel || 'Next'}
+          {nextLabel || 'Next concept'}
           <ChevronRight className="w-4 h-4" />
         </button>
       </nav>

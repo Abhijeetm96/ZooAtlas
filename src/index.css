@@ -7,28 +7,45 @@
     --za-forest: #123E33;
     --za-green: #40976D;
     --za-lime: #D8EDB9;
-    --za-bg: #F5F7F5;
+    --za-sage: #EDF3EB;
+    --za-bg: #F6F7F4;
     --za-card: #FFFFFF;
-    --za-text: #203B35;
-    --za-muted: #657C72;
-    --za-border: #E0E7E1;
+    --za-text: #1B2E29;
+    --za-muted: #5F736B;
+    --za-border: #E2E8E2;
+
+    /* Subtle scientific category accents */
+    --za-cat-bio: #E6EFE6;
+    --za-cat-resp: #E3EEF5;
+    --za-cat-circ: #F5E6E1;
+    --za-cat-neuro: #EAE6F4;
+    --za-cat-skel: #EFE8DC;
   }
 
   .dark {
     --za-forest: #1A5243;
     --za-green: #54B384;
     --za-lime: #284737;
-    --za-bg: #0B1512;
-    --za-card: #11211C;
-    --za-text: #E6EFEA;
-    --za-muted: #9DB3A8;
-    --za-border: #20382F;
+    --za-sage: #142620;
+    --za-bg: #0B1411;
+    --za-card: #111F1B;
+    --za-text: #E8F0EC;
+    --za-muted: #98AEA3;
+    --za-border: #1F352D;
+
+    --za-cat-bio: #162B22;
+    --za-cat-resp: #152530;
+    --za-cat-circ: #2B1D1A;
+    --za-cat-neuro: #211D2E;
+    --za-cat-skel: #28231B;
   }
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background-color: var(--za-bg);
     color: var(--za-text);
+    font-size: 16px;
+    line-height: 1.65;
   }
 
   h1, h2, h3, h4, .font-heading {
@@ -40,8 +57,10 @@
   }
 
   .reading-prose {
-    font-size: 15.5px;
-    line-height: 1.75;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--za-text);
   }
 }
 
@@ -63,13 +82,11 @@
   transform: rotateY(180deg);
 }
 
-/* Accessible focus ring */
 :focus-visible {
   outline: 2px solid #40976D;
   outline-offset: 2px;
 }
 
-/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -78,7 +95,6 @@
   }
 }
 
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -87,14 +103,10 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(101, 124, 114, 0.35);
+  background: rgba(95, 115, 107, 0.35);
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(18, 62, 51, 0.65);
-}
 
-/* Print / Export to PDF styles */
 @media print {
   @page {
     margin: 1.2cm;
@@ -103,7 +115,7 @@
 
   body {
     background: #ffffff !important;
-    color: #203B35 !important;
+    color: #1B2E29 !important;
     font-size: 11pt !important;
   }
 
@@ -111,19 +123,10 @@
     display: none !important;
   }
 
-  .print-only {
-    display: block !important;
-  }
-
   .print-expand {
     display: block !important;
     max-height: none !important;
     opacity: 1 !important;
-  }
-
-  .print-break-inside-avoid {
-    break-inside: avoid;
-    page-break-inside: avoid;
   }
 
   aside, header, nav {

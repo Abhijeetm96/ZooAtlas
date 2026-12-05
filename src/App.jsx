@@ -1,47 +1,23 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { UNITS } from './data';
 import { UNIT_EXTRAS } from './data/quizAndSpecs';
-import { SidebarNavigation } from './components/Layout/SidebarNavigation';
 import { TopNav } from './components/Layout/TopNav';
+import { ChapterSidebar } from './components/Layout/ChapterSidebar';
 import { CommandSearch } from './components/Layout/CommandSearch';
-import { TableOfContents } from './components/Layout/TableOfContents';
 import { Dashboard } from './components/Dashboard/Dashboard';
+import { SyllabusPage } from './components/Dashboard/SyllabusPage';
 import { UnitOverviewPage } from './components/Unit/UnitOverviewPage';
 import { TopicPage } from './components/Topic/TopicPage';
-import { VisualLab } from './components/Workspaces/VisualLab';
-import { MindMapWorkspace } from './components/Workspaces/MindMapWorkspace';
-import { ComparisonWorkspace } from './components/Workspaces/ComparisonWorkspace';
+import { ExploreWorkspace } from './components/Workspaces/ExploreWorkspace';
 import { RevisionCentre } from './components/Workspaces/RevisionCentre';
 import { ExamCentre } from './components/Workspaces/ExamCentre';
-import { MindMapViewer } from './components/Interactive/MindMapViewer';
-import { InteractiveDiagram } from './components/Interactive/InteractiveDiagram';
-import { ComparativeTable } from './components/Interactive/ComparativeTable';
-import { StepWalkthrough } from './components/Interactive/StepWalkthrough';
-import { InteractiveSimulation } from './components/Interactive/InteractiveSimulation';
-import { ExamQuizPanel } from './components/Interactive/ExamQuizPanel';
-import { MnemonicCard } from './components/Interactive/MnemonicCard';
-import { SnakeIdentificationKey } from './components/Interactive/SnakeIdentificationKey';
-import { DentalFormulaExplorer } from './components/Interactive/DentalFormulaExplorer';
-import { AorticArchesExplorer } from './components/Interactive/AorticArchesExplorer';
-import { BrainComparisonViewer } from './components/Interactive/BrainComparisonViewer';
+import { PointerAccordion } from './components/Interactive/PointerAccordion';
 
 const STORAGE_REVISED_KEY = 'zoo_b050502t_revised_topics_v1';
 const STORAGE_DARK_KEY = 'zoo_b050502t_dark_mode_v1';
 const STORAGE_BOOKMARKS_KEY = 'zoo_atlas_bookmarks_v1';
 const STORAGE_RECENT_KEY = 'zoo_atlas_recent_v1';
 const STORAGE_FC_RATINGS_KEY = 'zoo_atlas_fc_ratings_v1';
-
-const WORKSPACE_VIEWS = [
-  'overview',
-  'study-units',
-  'visual-lab',
-  'mind-maps',
-  'comparisons',
-  'flashcards',
-  'exam',
-  'bookmarks',
-  'revision',
-];
 
 const TOPIC_VISUAL_IDS = {
   'u1-origin': { diagrams: ['diag-chordate-plan'], sims: ['sim-chordate-fate'], tables: ['u1-comp-chord-nonchord'] },
@@ -68,59 +44,50 @@ const TOPIC_VISUAL_IDS = {
 
 function parseHashRoute() {
   const raw = window.location.hash.replace(/^#\/?/, '');
-  if (!raw || raw === 'overview') {
-    return { view: 'overview', unitId: UNITS[0].id, topicId: null, sectionId: null };
+  if (!raw || raw === 'overview' || raw === 'learn') {
+    return { tab: 'learn', subview: 'home', unitId: UNITS[0].id, topicId: null, sectionId: null };
   }
   const [first, second = null, third = null] = raw.split('/');
-  if (WORKSPACE_VIEWS.includes(first)) {
-    return { view: first, unitId: UNITS[0].id, topicId: null, sectionId: null };
+
+  if (first === 'study-units' || first === 'syllabus') {
+    return { tab: 'learn', subview: 'syllabus', unitId: UNITS[0].id, topicId: null, sectionId: null };
   }
+  if (first === 'explore' || first === 'visual-lab') {
+    return { tab: 'explore', subview: 'anatomy', unitId: UNITS[0].id, topicId: null, sectionId: null };
+  }
+  if (first === 'mind-maps') {
+    return { tab: 'explore', subview: 'mind-maps', unitId: UNITS[0].id, topicId: null, sectionId: null };
+  }
+  if (first === 'comparisons') {
+    return { tab: 'explore', subview: 'comparisons', unitId: UNITS[0].id, topicId: null, sectionId: null };
+  }
+  if (first === 'practice' || first === 'exam') {
+    return { tab: 'practice', subview: 'exam', unitId: UNITS[0].id, topicId: null, sectionId: null };
+  }
+  if (first === 'revision' || first === 'flashcards' || first === 'bookmarks') {
+    return { tab: 'revision', subview: first, unitId: UNITS[0].id, topicId: null, sectionId: null };
+  }
+
   const validUnit = UNITS.some((u) => u.id === first) ? first : UNITS[0].id;
   return {
-    view: 'unit',
+    tab: 'learn',
+    subview: 'unit',
     unitId: validUnit,
     topicId: second || null,
     sectionId: third || null,
   };
 }
 
-function TopicVisuals({ unit, topicId }) {
-  const cfg = TOPIC_VISUAL_IDS[topicId];
-  if (!cfg) return null;
-
-  const diagrams = (unit.diagrams || []).filter((d) => cfg.diagrams?.includes(d.id));
-  const sims = (unit.simulations || []).filter((s) => cfg.sims?.includes(s.id));
-  const walkthroughs = (unit.walkthroughs || []).filter((w) => cfg.walkthroughs?.includes(w.id));
-  const mindMaps = (unit.mindMaps || []).filter((m) => cfg.mindMaps?.includes(m.id));
-  const tables = (unit.comparativeTables || []).filter((t) => cfg.tables?.includes(t.id));
-
-  return (
-    <div id="topic-visuals" className="space-y-5 scroll-mt-20">
-      {diagrams.length > 0 && <InteractiveDiagram diagrams={diagrams} />}
-      {sims.length > 0 && <InteractiveSimulation simulations={sims} />}
-      {walkthroughs.map((wt) => (
-        <StepWalkthrough key={wt.id} walkthrough={wt} />
-      ))}
-      {cfg.snakeKey && <SnakeIdentificationKey />}
-      {cfg.dentalExplorer && <DentalFormulaExplorer />}
-      {cfg.aorticExplorer && <AorticArchesExplorer />}
-      {cfg.brainViewer && <BrainComparisonViewer />}
-      {mindMaps.length > 0 && <MindMapViewer mindMaps={mindMaps} />}
-      {tables.map((tbl) => (
-        <ComparativeTable key={tbl.id} tableData={tbl} />
-      ))}
-    </div>
-  );
-}
-
 export function App() {
-  const initialRoute = parseHashRoute();
-  const [activeView, setActiveView] = useState(initialRoute.view);
-  const [activeUnitId, setActiveUnitId] = useState(initialRoute.unitId);
-  const [activeTopicId, setActiveTopicId] = useState(initialRoute.topicId);
-  const [activeSectionId, setActiveSectionId] = useState(initialRoute.sectionId);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [rightPanelOpen, setRightPanelOpen] = useState(true);
+  const initial = parseHashRoute();
+  const [activeTab, setActiveTab] = useState(initial.tab);
+  const [subview, setSubview] = useState(initial.subview);
+  const [activeUnitId, setActiveUnitId] = useState(initial.unitId);
+  const [activeTopicId, setActiveTopicId] = useState(initial.topicId);
+  const [activeSectionId, setActiveSectionId] = useState(initial.sectionId);
+  const [fullChapterMode, setFullChapterMode] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
+  const [chapterDrawerOpen, setChapterDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
   const [darkMode, setDarkMode] = useState(() => {
@@ -213,18 +180,19 @@ export function App() {
   useEffect(() => {
     const onHashChange = () => {
       const r = parseHashRoute();
-      setActiveView(r.view);
+      setActiveTab(r.tab);
+      setSubview(r.subview);
       setActiveUnitId(r.unitId);
       setActiveTopicId(r.topicId);
       setActiveSectionId(r.sectionId);
+      setFullChapterMode(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const activeUnit =
-    UNITS.find((u) => u.id === activeUnitId) || UNITS[0];
+  const activeUnit = UNITS.find((u) => u.id === activeUnitId) || UNITS[0];
   const unitExtras = UNIT_EXTRAS[activeUnit.id] || {};
 
   const totalTopics = useMemo(
@@ -236,14 +204,11 @@ export function App() {
     () =>
       UNITS.reduce(
         (sum, u) =>
-          sum +
-          (u.topics || []).filter((t) => Boolean(revisedTopics[t.id])).length,
+          sum + (u.topics || []).filter((t) => Boolean(revisedTopics[t.id])).length,
         0
       ),
     [revisedTopics]
   );
-
-  const bookmarkCount = Object.values(bookmarks).filter(Boolean).length;
 
   const flatSections = useMemo(() => {
     const list = [];
@@ -279,26 +244,49 @@ export function App() {
     if (!u || !t) return;
     setRecentTopics((prev) => {
       const filtered = prev.filter((x) => x.topicId !== topicId);
-      return [
-        { unitId, topicId, unitNumber: u.number, title: t.title },
-        ...filtered,
-      ].slice(0, 6);
+      return [{ unitId, topicId, unitNumber: u.number, title: t.title }, ...filtered].slice(0, 6);
     });
   };
 
-  const navigateView = (viewId) => {
-    setActiveView(viewId);
+  const selectPrimaryTab = (tabId) => {
+    setActiveTab(tabId);
     setActiveTopicId(null);
     setActiveSectionId(null);
-    window.location.hash = viewId === 'overview' ? '#/' : `#/${viewId}`;
+    setFullChapterMode(false);
+    setFocusMode(false);
+    if (tabId === 'learn') {
+      setSubview('home');
+      window.location.hash = '#/';
+    } else if (tabId === 'explore') {
+      setSubview('anatomy');
+      window.location.hash = '#/explore';
+    } else if (tabId === 'practice') {
+      setSubview('exam');
+      window.location.hash = '#/practice';
+    } else if (tabId === 'revision') {
+      setSubview('revision');
+      window.location.hash = '#/revision';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openSyllabus = () => {
+    setActiveTab('learn');
+    setSubview('syllabus');
+    setActiveTopicId(null);
+    setActiveSectionId(null);
+    setFocusMode(false);
+    window.location.hash = '#/study-units';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navigateUnit = (unitId, topicId = null, sectionId = null) => {
-    setActiveView('unit');
+    setActiveTab('learn');
+    setSubview('unit');
     setActiveUnitId(unitId);
     setActiveTopicId(topicId);
     setActiveSectionId(sectionId);
+    setFullChapterMode(false);
     if (topicId) recordRecent(unitId, topicId);
     const parts = [unitId];
     if (topicId) parts.push(topicId);
@@ -308,8 +296,22 @@ export function App() {
   };
 
   const handleSearchSelect = (res) => {
-    if (res.workspace) {
-      navigateView(res.workspace);
+    if (res.workspace === 'visual-lab') {
+      setActiveTab('explore');
+      setSubview('anatomy');
+      window.location.hash = '#/explore';
+    } else if (res.workspace === 'mind-maps') {
+      setActiveTab('explore');
+      setSubview('mind-maps');
+      window.location.hash = '#/mind-maps';
+    } else if (res.workspace === 'revision') {
+      setActiveTab('revision');
+      setSubview('revision');
+      window.location.hash = '#/revision';
+    } else if (res.workspace === 'exam') {
+      setActiveTab('practice');
+      setSubview('exam');
+      window.location.hash = '#/practice';
     } else if (res.topicId) {
       navigateUnit(res.unitId, res.topicId, res.sectionId || null);
     } else {
@@ -325,248 +327,200 @@ export function App() {
     setBookmarks((prev) => ({ ...prev, [topicId]: !prev[topicId] }));
   };
 
-  const handleRateFlashcard = (cardId, rating) => {
-    setFlashcardRatings((prev) => ({ ...prev, [cardId]: rating }));
+  const getVisualsForTopic = (unit, topicId) => {
+    const cfg = TOPIC_VISUAL_IDS[topicId];
+    if (!cfg) return {};
+    return {
+      diagrams: (unit.diagrams || []).filter((d) => cfg.diagrams?.includes(d.id)),
+      sims: (unit.simulations || []).filter((s) => cfg.sims?.includes(s.id)),
+      walkthroughs: (unit.walkthroughs || []).filter((w) => cfg.walkthroughs?.includes(w.id)),
+      mindMaps: (unit.mindMaps || []).filter((m) => cfg.mindMaps?.includes(m.id)),
+      tables: (unit.comparativeTables || []).filter((t) => cfg.tables?.includes(t.id)),
+      snakeKey: cfg.snakeKey,
+      dentalExplorer: cfg.dentalExplorer,
+      aorticExplorer: cfg.aorticExplorer,
+      brainViewer: cfg.brainViewer,
+    };
   };
 
-  // Breadcrumbs
-  const breadcrumbs = [{ label: 'B.Sc. Zoology', onClick: () => navigateView('overview') }];
-  if (activeView === 'overview') {
-    breadcrumbs.push({ label: 'Overview' });
-  } else if (activeView !== 'unit') {
-    const labels = {
-      'study-units': 'Study Units',
-      'visual-lab': 'Visual Laboratory',
-      'mind-maps': 'Mind Maps',
-      comparisons: 'Comparative Anatomy',
-      flashcards: 'Flashcards',
-      exam: 'Exam Practice',
-      bookmarks: 'Bookmarks',
-      revision: 'Revision Centre',
-    };
-    breadcrumbs.push({ label: labels[activeView] || activeView });
-  } else {
-    breadcrumbs.push({
-      label: `Unit ${activeUnit.number}: ${activeUnit.shortTitle}`,
-      onClick: activeTopic ? () => navigateUnit(activeUnit.id) : undefined,
-    });
-    if (activeTopic) {
-      breadcrumbs.push({
-        label: activeTopic.title.replace(/^\d+\.\s*/, ''),
-        onClick: activeSectionEntry
-          ? () => navigateUnit(activeUnit.id, activeTopic.id)
-          : undefined,
-      });
-    }
-    if (activeSectionEntry) {
-      breadcrumbs.push({ label: activeSectionEntry.section.title });
-    }
-  }
-
-  const showRightContext = activeView === 'unit';
-  const topicVisualCfg = activeTopic ? TOPIC_VISUAL_IDS[activeTopic.id] : null;
-  const contextDiagrams = topicVisualCfg?.diagrams
-    ? (activeUnit.diagrams || []).filter((d) => topicVisualCfg.diagrams.includes(d.id))
-    : activeUnit.diagrams || [];
+  const inChapterContext = activeTab === 'learn' && subview === 'unit';
 
   return (
-    <div className="min-h-screen flex bg-[#F5F7F5] dark:bg-[#0B1512] text-[#203B35] dark:text-[#E6EFEA]">
-      <SidebarNavigation
-        units={UNITS}
-        activeView={activeView}
-        activeUnitId={activeUnit.id}
-        activeTopicId={activeTopicId}
-        activeSectionId={activeSectionId}
-        revisedTopics={revisedTopics}
+    <div className="min-h-screen flex flex-col bg-[var(--za-bg)] text-[var(--za-text)]">
+      <TopNav
+        activeTab={activeTab}
+        onSelectTab={selectPrimaryTab}
+        onOpenSearch={() => setSearchOpen(true)}
         completedCount={completedTopics}
         totalCount={totalTopics}
-        bookmarkCount={bookmarkCount}
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode((d) => !d)}
-        onSelectView={navigateView}
-        onSelectUnit={(uId) => navigateUnit(uId)}
-        onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
-        onSelectSection={(uId, tId, sId) => navigateUnit(uId, tId, sId)}
-        isOpen={sidebarOpen}
-        onCloseMobile={() => {
-          if (window.innerWidth < 1024) setSidebarOpen(false);
-        }}
+        onPrint={() => window.print()}
+        showFocusToggle={inChapterContext && Boolean(activeTopic || activeSectionEntry)}
+        focusMode={focusMode}
+        onToggleFocusMode={() => setFocusMode((f) => !f)}
+        showChapterDrawerBtn={inChapterContext && !focusMode}
+        onToggleChapterDrawer={() => setChapterDrawerOpen((o) => !o)}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col">
-        <TopNav
-          breadcrumbs={breadcrumbs}
-          onOpenSearch={() => setSearchOpen(true)}
-          completedCount={completedTopics}
-          totalCount={totalTopics}
-          bookmarkCount={bookmarkCount}
-          onOpenBookmarks={() => navigateView('bookmarks')}
-          darkMode={darkMode}
-          onToggleDarkMode={() => setDarkMode((d) => !d)}
-          onToggleSidebar={() => setSidebarOpen((o) => !o)}
-          onToggleRightPanel={() => setRightPanelOpen((p) => !p)}
-          showRightPanelToggle={showRightContext}
-          onPrint={() => window.print()}
-        />
+      <div className="flex-1 flex min-w-0 max-w-[1440px] w-full mx-auto">
+        {inChapterContext && !focusMode && (
+          <ChapterSidebar
+            unit={activeUnit}
+            activeTopicId={activeTopicId}
+            activeSectionId={activeSectionId}
+            revisedTopics={revisedTopics}
+            onBackToSyllabus={openSyllabus}
+            onSelectUnitOverview={(uId) => navigateUnit(uId)}
+            onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
+            onSelectSection={(uId, tId, sId) => navigateUnit(uId, tId, sId)}
+            mobileOpen={chapterDrawerOpen}
+            onCloseMobile={() => setChapterDrawerOpen(false)}
+          />
+        )}
 
-        <div className="flex-1 flex min-w-0">
-          <main className="flex-1 min-w-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            {activeView === 'overview' && (
-              <Dashboard
-                units={UNITS}
-                revisedTopics={revisedTopics}
-                recentTopic={recentTopics[0] || null}
-                onSelectUnit={(uId) => navigateUnit(uId)}
-                onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
-                onSelectView={navigateView}
-              />
-            )}
-
-            {activeView === 'study-units' && (
-              <Dashboard
-                units={UNITS}
-                revisedTopics={revisedTopics}
-                recentTopic={recentTopics[0] || null}
-                onSelectUnit={(uId) => navigateUnit(uId)}
-                onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
-                onSelectView={navigateView}
-              />
-            )}
-
-            {activeView === 'visual-lab' && <VisualLab units={UNITS} />}
-            {activeView === 'mind-maps' && <MindMapWorkspace units={UNITS} />}
-            {activeView === 'comparisons' && <ComparisonWorkspace units={UNITS} />}
-            {(activeView === 'flashcards' ||
-              activeView === 'bookmarks' ||
-              activeView === 'revision') && (
-              <RevisionCentre
-                units={UNITS}
-                mode={activeView}
-                revisedTopics={revisedTopics}
-                bookmarks={bookmarks}
-                recentTopics={recentTopics}
-                flashcardRatings={flashcardRatings}
-                onRateFlashcard={handleRateFlashcard}
-                onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
-              />
-            )}
-            {activeView === 'exam' && (
-              <ExamCentre
-                units={UNITS}
-                unitExtras={UNIT_EXTRAS}
-                onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
-              />
-            )}
-
-            {activeView === 'unit' && activeSectionEntry && (
-              <TopicPage
-                unit={activeUnit}
-                topic={activeSectionEntry.topic}
-                activeSection={activeSectionEntry.section}
-                isRevised={Boolean(revisedTopics[activeSectionEntry.topic.id])}
-                isBookmarked={Boolean(bookmarks[activeSectionEntry.topic.id])}
-                onToggleRevised={() => toggleRevised(activeSectionEntry.topic.id)}
-                onToggleBookmark={() => toggleBookmark(activeSectionEntry.topic.id)}
-                hasPrev={activeSectionIndex > 0}
-                hasNext={activeSectionIndex < flatSections.length - 1}
-                prevLabel="Previous Subtopic"
-                nextLabel="Next Subtopic"
-                positionLabel={`Subtopic ${activeSectionIndex + 1} of ${flatSections.length}`}
-                onPrev={() => {
-                  const prev = flatSections[activeSectionIndex - 1];
-                  if (prev) navigateUnit(activeUnit.id, prev.topic.id, prev.section.id);
-                }}
-                onNext={() => {
-                  const next = flatSections[activeSectionIndex + 1];
-                  if (next) navigateUnit(activeUnit.id, next.topic.id, next.section.id);
-                }}
-              >
-                <TopicVisuals unit={activeUnit} topicId={activeSectionEntry.topic.id} />
-              </TopicPage>
-            )}
-
-            {activeView === 'unit' && !activeSectionEntry && activeTopic && (
-              <TopicPage
-                unit={activeUnit}
-                topic={activeTopic}
-                isRevised={Boolean(revisedTopics[activeTopic.id])}
-                isBookmarked={Boolean(bookmarks[activeTopic.id])}
-                onToggleRevised={() => toggleRevised(activeTopic.id)}
-                onToggleBookmark={() => toggleBookmark(activeTopic.id)}
-                hasPrev={activeTopicIndex > 0}
-                hasNext={activeTopicIndex < (activeUnit.topics?.length || 0) - 1}
-                prevLabel="Previous Topic"
-                nextLabel="Next Topic"
-                positionLabel={`Topic ${activeTopicIndex + 1} of ${activeUnit.topics?.length || 0}`}
-                onPrev={() => {
-                  const prev = activeUnit.topics[activeTopicIndex - 1];
-                  if (prev) navigateUnit(activeUnit.id, prev.id);
-                }}
-                onNext={() => {
-                  const next = activeUnit.topics[activeTopicIndex + 1];
-                  if (next) navigateUnit(activeUnit.id, next.id);
-                }}
-              >
-                <TopicVisuals unit={activeUnit} topicId={activeTopic.id} />
-                {activeUnit.mnemonics?.length > 0 && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {activeUnit.mnemonics.map((mn) => (
-                      <MnemonicCard key={mn.id} mnemonic={mn} />
-                    ))}
-                  </div>
-                )}
-                {unitExtras.quiz?.length > 0 && (
-                  <ExamQuizPanel
-                    questions={unitExtras.quiz}
-                    unitTitle={`Unit ${activeUnit.number}`}
-                    videoQuery={unitExtras.videoQuery}
-                  />
-                )}
-              </TopicPage>
-            )}
-
-            {activeView === 'unit' && !activeSectionEntry && !activeTopic && (
-              <UnitOverviewPage
-                unit={activeUnit}
-                unitExtras={unitExtras}
-                revisedTopics={revisedTopics}
-                onToggleRevised={toggleRevised}
-                onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
-                onSelectSection={(uId, tId, sId) => navigateUnit(uId, tId, sId)}
-              />
-            )}
-          </main>
-
-          {showRightContext && (
-            <TableOfContents
-              unit={activeUnit}
-              topic={activeTopic || activeSectionEntry?.topic}
-              sections={
-                activeTopic
-                  ? activeTopic.pointers || []
-                  : activeUnit.topics?.flatMap((t) => t.pointers || []) || []
-              }
-              diagrams={contextDiagrams}
-              mnemonics={activeUnit.mnemonics || []}
-              isBookmarked={Boolean(
-                bookmarks[(activeTopic || activeSectionEntry?.topic)?.id]
-              )}
-              isRevised={(tId) => Boolean(revisedTopics[tId])}
-              onJumpToSection={(secId) => {
-                document.getElementById(secId)?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              onJumpToVisuals={() => {
-                document.getElementById('topic-visuals')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              onToggleBookmark={() => {
-                const tId = (activeTopic || activeSectionEntry?.topic)?.id;
-                if (tId) toggleBookmark(tId);
-              }}
-              isOpen={rightPanelOpen}
-              onClose={() => setRightPanelOpen(false)}
+        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-7">
+          {activeTab === 'learn' && subview === 'home' && (
+            <Dashboard
+              units={UNITS}
+              revisedTopics={revisedTopics}
+              recentTopics={recentTopics}
+              onSelectUnit={(uId) => navigateUnit(uId)}
+              onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
+              onSelectTab={selectPrimaryTab}
+              onOpenSyllabus={openSyllabus}
             />
           )}
-        </div>
+
+          {activeTab === 'learn' && subview === 'syllabus' && (
+            <SyllabusPage
+              units={UNITS}
+              revisedTopics={revisedTopics}
+              onSelectUnit={(uId) => navigateUnit(uId)}
+              onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
+              onSelectSection={(uId, tId, sId) => navigateUnit(uId, tId, sId)}
+            />
+          )}
+
+          {inChapterContext && fullChapterMode && (
+            <div className="space-y-6 pb-10">
+              <div className="no-print flex items-center justify-between">
+                <h1 className="font-heading text-2xl font-bold">
+                  Full Chapter Notes — Unit {activeUnit.number}
+                </h1>
+                <button
+                  type="button"
+                  onClick={() => setFullChapterMode(false)}
+                  className="text-sm font-semibold text-[#40976D] hover:underline cursor-pointer"
+                >
+                  ← Back to concept view
+                </button>
+              </div>
+              {(activeUnit.topics || []).map((topic) => (
+                <PointerAccordion
+                  key={topic.id}
+                  topic={topic}
+                  isRevised={Boolean(revisedTopics[topic.id])}
+                  onToggleRevised={toggleRevised}
+                  defaultOpen={true}
+                />
+              ))}
+            </div>
+          )}
+
+          {inChapterContext && !fullChapterMode && activeSectionEntry && (
+            <TopicPage
+              unit={activeUnit}
+              topic={activeSectionEntry.topic}
+              activeSection={activeSectionEntry.section}
+              conceptNumber={activeSectionIndex + 1}
+              visuals={getVisualsForTopic(activeUnit, activeSectionEntry.topic.id)}
+              unitExtras={unitExtras}
+              isRevised={Boolean(revisedTopics[activeSectionEntry.topic.id])}
+              isBookmarked={Boolean(bookmarks[activeSectionEntry.topic.id])}
+              onToggleRevised={() => toggleRevised(activeSectionEntry.topic.id)}
+              onToggleBookmark={() => toggleBookmark(activeSectionEntry.topic.id)}
+              onFullChapterPrint={() => setFullChapterMode(true)}
+              hasPrev={activeSectionIndex > 0}
+              hasNext={activeSectionIndex < flatSections.length - 1}
+              prevLabel="Previous concept"
+              nextLabel="Next concept"
+              onPrev={() => {
+                const prev = flatSections[activeSectionIndex - 1];
+                if (prev) navigateUnit(activeUnit.id, prev.topic.id, prev.section.id);
+              }}
+              onNext={() => {
+                const next = flatSections[activeSectionIndex + 1];
+                if (next) navigateUnit(activeUnit.id, next.topic.id, next.section.id);
+              }}
+            />
+          )}
+
+          {inChapterContext && !fullChapterMode && !activeSectionEntry && activeTopic && (
+            <TopicPage
+              unit={activeUnit}
+              topic={activeTopic}
+              conceptNumber={activeTopicIndex + 1}
+              visuals={getVisualsForTopic(activeUnit, activeTopic.id)}
+              unitExtras={unitExtras}
+              isRevised={Boolean(revisedTopics[activeTopic.id])}
+              isBookmarked={Boolean(bookmarks[activeTopic.id])}
+              onToggleRevised={() => toggleRevised(activeTopic.id)}
+              onToggleBookmark={() => toggleBookmark(activeTopic.id)}
+              onFullChapterPrint={() => setFullChapterMode(true)}
+              hasPrev={activeTopicIndex > 0}
+              hasNext={activeTopicIndex < (activeUnit.topics?.length || 0) - 1}
+              prevLabel="Previous concept"
+              nextLabel="Next concept"
+              onPrev={() => {
+                const prev = activeUnit.topics[activeTopicIndex - 1];
+                if (prev) navigateUnit(activeUnit.id, prev.id);
+              }}
+              onNext={() => {
+                const next = activeUnit.topics[activeTopicIndex + 1];
+                if (next) navigateUnit(activeUnit.id, next.id);
+              }}
+            />
+          )}
+
+          {inChapterContext && !fullChapterMode && !activeSectionEntry && !activeTopic && (
+            <UnitOverviewPage
+              unit={activeUnit}
+              unitExtras={unitExtras}
+              revisedTopics={revisedTopics}
+              onToggleRevised={toggleRevised}
+              onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
+              onSelectSection={(uId, tId, sId) => navigateUnit(uId, tId, sId)}
+            />
+          )}
+
+          {activeTab === 'explore' && (
+            <ExploreWorkspace key={subview} units={UNITS} initialSubTab={subview} />
+          )}
+
+          {activeTab === 'practice' && (
+            <ExamCentre
+              units={UNITS}
+              unitExtras={UNIT_EXTRAS}
+              onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
+            />
+          )}
+
+          {activeTab === 'revision' && (
+            <RevisionCentre
+              units={UNITS}
+              mode={subview === 'bookmarks' ? 'bookmarks' : subview === 'flashcards' ? 'flashcards' : 'revision'}
+              revisedTopics={revisedTopics}
+              bookmarks={bookmarks}
+              recentTopics={recentTopics}
+              flashcardRatings={flashcardRatings}
+              onRateFlashcard={(id, r) =>
+                setFlashcardRatings((prev) => ({ ...prev, [id]: r }))
+              }
+              onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
+            />
+          )}
+        </main>
       </div>
 
       <CommandSearch

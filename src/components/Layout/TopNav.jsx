@@ -1,110 +1,142 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
-  PanelLeft,
   Search,
-  Printer,
-  Bookmark,
   Sun,
   Moon,
-  PanelRight,
+  Printer,
+  Menu,
+  X,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 
+const PRIMARY_TABS = [
+  { id: 'learn', label: 'Learn' },
+  { id: 'explore', label: 'Explore' },
+  { id: 'practice', label: 'Practice' },
+  { id: 'revision', label: 'Revision' },
+];
+
 export function TopNav({
-  breadcrumbs = [],
+  activeTab,
+  onSelectTab,
   onOpenSearch,
   completedCount,
   totalCount,
-  bookmarkCount,
-  onOpenBookmarks,
   darkMode,
   onToggleDarkMode,
-  onToggleSidebar,
-  onToggleRightPanel,
-  showRightPanelToggle = false,
   onPrint,
+  showFocusToggle = false,
+  focusMode = false,
+  onToggleFocusMode,
+  onToggleChapterDrawer,
+  showChapterDrawerBtn = false,
 }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
   return (
-    <header className="no-print sticky top-0 z-20 border-b border-[#E0E7E1] dark:border-[#20382F] bg-white/95 dark:bg-[#11211C]/95 backdrop-blur-md">
-      <div className="px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-        {/* Left: Sidebar toggle + Breadcrumb */}
-        <div className="flex items-center gap-3 min-w-0">
-          <button
-            type="button"
-            onClick={onToggleSidebar}
-            aria-label="Toggle left syllabus sidebar"
-            className="p-2 rounded-lg border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D] transition-colors cursor-pointer shrink-0"
-          >
-            <PanelLeft className="w-4 h-4" />
-          </button>
+    <header className="no-print sticky top-0 z-30 border-b border-[var(--za-border)] bg-[var(--za-card)]/95 backdrop-blur-md">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        {/* Left: Brand + Mobile Chapter Drawer + 4 Primary Nav Tabs */}
+        <div className="flex items-center gap-6 lg:gap-8">
+          <div className="flex items-center gap-2.5">
+            {showChapterDrawerBtn && (
+              <button
+                type="button"
+                onClick={onToggleChapterDrawer}
+                aria-label="Toggle chapter outline"
+                className="lg:hidden p-2 rounded-lg border border-[var(--za-border)] text-[var(--za-text)] cursor-pointer"
+              >
+                <Menu className="w-4 h-4" />
+              </button>
+            )}
 
-          <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-1.5 text-xs text-[#657C72] dark:text-[#9DB3A8] truncate">
-            {breadcrumbs.map((bc, idx) => (
-              <React.Fragment key={idx}>
-                {idx > 0 && <span className="opacity-50">/</span>}
-                {bc.onClick ? (
-                  <button
-                    type="button"
-                    onClick={bc.onClick}
-                    className="hover:text-[#123E33] dark:hover:text-[#D8EDB9] font-medium truncate cursor-pointer"
-                  >
-                    {bc.label}
-                  </button>
-                ) : (
-                  <span className="font-semibold text-[#203B35] dark:text-[#E6EFEA] truncate">
-                    {bc.label}
-                  </span>
-                )}
-              </React.Fragment>
-            ))}
+            <button
+              type="button"
+              onClick={() => onSelectTab('learn')}
+              className="font-heading text-xl font-extrabold tracking-tight text-[#123E33] dark:text-[#E8F0EC] cursor-pointer"
+            >
+              zoolatlas<span className="text-[#40976D]">.</span>
+            </button>
+          </div>
+
+          {/* 4 Primary Destinations (Desktop) */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+            {PRIMARY_TABS.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onSelectTab(tab.id)}
+                  className={`relative px-3.5 py-5 text-sm font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? 'text-[#123E33] dark:text-[#D8EDB9]'
+                      : 'text-[var(--za-muted)] hover:text-[var(--za-text)]'
+                  }`}
+                >
+                  {tab.label}
+                  {active && (
+                    <span className="absolute bottom-0 left-3.5 right-3.5 h-0.5 rounded-full bg-[#123E33] dark:bg-[#54B384]" />
+                  )}
+                </button>
+              );
+            })}
           </nav>
         </div>
 
-        {/* Right: Search Trigger, Progress Pill, Bookmarks, Print, DarkMode */}
-        <div className="flex items-center gap-2">
+        {/* Right: Search, Focus Mode, Progress, Theme, Print */}
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E0E7E1] dark:border-[#20382F] bg-[#F5F7F5] dark:bg-[#162B24] px-3 py-1.5 text-xs text-[#657C72] dark:text-[#9DB3A8] hover:border-[#40976D] transition-colors cursor-pointer min-w-[140px] sm:min-w-[220px] justify-between"
+            className="inline-flex items-center justify-between gap-3 rounded-xl border border-[var(--za-border)] bg-[var(--za-bg)] px-3.5 py-2 text-sm text-[var(--za-muted)] hover:border-[#40976D] transition-colors cursor-pointer sm:min-w-[220px]"
           >
-            <span className="flex items-center gap-2 truncate">
-              <Search className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">Search concepts...</span>
+            <span className="flex items-center gap-2">
+              <Search className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline">Search anything...</span>
             </span>
-            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-semibold rounded bg-white dark:bg-[#11211C] border border-[#E0E7E1] dark:border-[#20382F]">
-              Ctrl K
+            <kbd className="hidden md:inline-block text-xs font-medium opacity-75">
+              ⌘ K
             </kbd>
           </button>
 
-          <div
-            title={`Syllabus Progress: ${completedCount}/${totalCount} topics revised`}
-            className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#D8EDB9]/55 dark:bg-[#1E3B30] text-[#123E33] dark:text-[#D8EDB9] text-xs font-bold"
-          >
-            <span>{pct}%</span>
-          </div>
+          {showFocusToggle && (
+            <button
+              type="button"
+              onClick={onToggleFocusMode}
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                focusMode
+                  ? 'bg-[#123E33] text-white border-[#123E33]'
+                  : 'border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D]'
+              }`}
+            >
+              {focusMode ? (
+                <>
+                  <Minimize2 className="w-3.5 h-3.5" /> Exit focus
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="w-3.5 h-3.5" /> Focus mode
+                </>
+              )}
+            </button>
+          )}
 
-          <button
-            type="button"
-            onClick={onOpenBookmarks}
-            aria-label="Open bookmarks"
-            title="Bookmarks"
-            className="relative p-2 rounded-lg border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D] cursor-pointer"
+          <span
+            title={`${completedCount} of ${totalCount} topics revised`}
+            className="hidden lg:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-[var(--za-sage)] text-[#123E33] dark:text-[#D8EDB9] text-xs font-bold"
           >
-            <Bookmark className="w-4 h-4" />
-            {bookmarkCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#123E33] dark:bg-[#40976D] text-white text-[9px] font-bold flex items-center justify-center">
-                {bookmarkCount}
-              </span>
-            )}
-          </button>
+            {pct}%
+          </span>
 
           <button
             type="button"
             onClick={onPrint}
-            aria-label="Print or export to PDF"
+            aria-label="Print notes"
             title="Print / Export PDF"
-            className="hidden sm:inline-flex p-2 rounded-lg border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D] cursor-pointer"
+            className="hidden sm:inline-flex p-2 rounded-xl border border-[var(--za-border)] text-[var(--za-text)] hover:border-[#40976D] cursor-pointer"
           >
             <Printer className="w-4 h-4" />
           </button>
@@ -112,8 +144,8 @@ export function TopNav({
           <button
             type="button"
             onClick={onToggleDarkMode}
-            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="p-2 rounded-lg border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D] cursor-pointer"
+            aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="p-2 rounded-xl border border-[var(--za-border)] text-[var(--za-text)] hover:border-[#40976D] cursor-pointer"
           >
             {darkMode ? (
               <Sun className="w-4 h-4 text-[#D97706]" />
@@ -122,19 +154,42 @@ export function TopNav({
             )}
           </button>
 
-          {showRightPanelToggle && (
-            <button
-              type="button"
-              onClick={onToggleRightPanel}
-              aria-label="Toggle contextual study panel"
-              title="Chapter Context"
-              className="p-2 rounded-lg border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#162B24] text-[#203B35] dark:text-[#E6EFEA] hover:border-[#40976D] cursor-pointer"
-            >
-              <PanelRight className="w-4 h-4" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((m) => !m)}
+            aria-label="Toggle mobile menu"
+            className="md:hidden p-2 rounded-xl border border-[var(--za-border)] text-[var(--za-text)] cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Primary Nav Dropdown */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-[var(--za-border)] bg-[var(--za-card)] px-4 py-3 flex flex-wrap gap-2">
+          {PRIMARY_TABS.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  onSelectTab(tab.id);
+                  setMobileMenuOpen(false);
+                }}
+                className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer ${
+                  active
+                    ? 'bg-[#123E33] text-white'
+                    : 'bg-[var(--za-bg)] text-[var(--za-text)]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </header>
   );
 }
