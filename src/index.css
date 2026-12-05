@@ -8,11 +8,12 @@
     --za-green: #40976D;
     --za-lime: #D8EDB9;
     --za-sage: #EDF3EB;
-    --za-bg: #F6F7F4;
+    --za-bg: #FAFAF8;
     --za-card: #FFFFFF;
-    --za-text: #1B2E29;
-    --za-muted: #5F736B;
-    --za-border: #E2E8E2;
+    --za-text: #203B35;
+    --za-muted: #657C72;
+    --za-border: #E0E7E1;
+    --za-reading-size: 17.5px;
 
     /* Subtle scientific category accents */
     --za-cat-bio: #E6EFE6;
@@ -58,9 +59,27 @@
 
   .reading-prose {
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 17.5px;
+    font-size: var(--za-reading-size, 17.5px);
     line-height: 1.78;
     color: var(--za-text);
+  }
+
+  .reading-body {
+    font-size: var(--za-reading-size, 17.5px);
+    line-height: 1.75;
+    color: var(--za-text);
+  }
+
+  .za-text-sm {
+    --za-reading-size: 16px;
+  }
+
+  .za-text-md {
+    --za-reading-size: 17.5px;
+  }
+
+  .za-text-lg {
+    --za-reading-size: 19px;
   }
 }
 

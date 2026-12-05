@@ -76,7 +76,13 @@ export const unit1 = {
               text: '**3. Hemichordate Theory (Bateson):** Proposed that **stomochord** of *Balanoglossus* is homologous to chordate **notochord** (now considered a buccal diverticulum, not true notochord, though gill slits & dorsal nerve cord show true affinity).',
             },
             {
-              text: '**4. Older Rejected Theories (Brief Exam Contrast):** **Annelid theory** (Dohrn/Semper — requires dorso-ventral inversion; fails on cleavage/coelom) and **Arachnid/Arthropod theory** (Patten/Gaskell — exoskeleton & compound eye incompatibilities).',
+              text: '**4. Older & Modern Theories (Exam Synthesis):**',
+              subpoints: [
+                '**Annelid Theory & Dorso-Ventral Axis Inversion (Dohrn; Nübler-Jung & Arendt, 1994):** Early morphology failed on cleavage/coelom, but modern *BMP4/Chordin* (*sog/dpp*) developmental genetics supports dorso-ventral inversion in bilaterian ancestors.',
+                '**Romer’s Dual Animal Theory (1972):** Vertebrates evolved as a fusion of a sessile **visceral** component (filter-feeding gut) and a motile **somatic** component (muscular locomotor tail).',
+                '**Modern Phylogenomics (Delsuc et al., 2006; Satoh et al., 2014):** **Ambulacraria** unites Echinodermata + Hemichordata (outside Chordata), whereas **Olfactores** unites **Tunicata + Vertebrata** as sister taxa, leaving Cephalochordata basal.',
+                '**Developmental & Fossil Evidence:** *Pax1/9* pharyngeal transcriptional network links hemichordate and chordate gill slits (Gillis et al., 2012); Middle Cambrian *Pikaia gracilens* (reinterpreted by Mussini et al., 2024) documents stem-group chordate myomeres and axial structures.',
+              ],
             },
           ],
         },
@@ -223,10 +229,14 @@ export const unit1 = {
               text: '**Nervous System & Sense Organs:** Primitive intra-epidermal **nerve plexus** thickened into **mid-dorsal** and **mid-ventral nerve cords** connected by a **circum-enteric nerve ring** in collar; **collar cord** is hollow (**neurocoel**) in some species (chordate affinity!). Sense organs: **pre-oral ciliary organ** (chemoreceptor on proboscis base) + neurosensory cells.',
             },
             {
+              text: '**Excretion & Hindgut Support:** Proboscis **glomerulus** contains **podocytes** performing ultrafiltration (Balser & Ruppert, 1990); **pygochord** (ventral vacuolated endodermal rod) supports the fragile post-hepatic hindgut.',
+            },
+            {
               text: '**Reproduction & Affinities:** Sexes separate (dioecious); **paired gonads** in genital wings; external fertilization in seawater.',
               subpoints: [
-                '**Affinities with Chordates:** Pharyngeal gill slits, hollow collar nerve cord, post-anal tail in *Harrimania* larva (though stomochord is NOT a true notochord).',
-                '**Affinities with Echinoderms:** **Tornaria–Bipinnaria** larval similarity, enterocoelic coelom, radial indeterminate cleavage, **creatine/arginine phosphate** biochemistry.',
+                '**Affinities with Chordates:** Pharyngeal gill slits (*Pax1/9*), hollow collar nerve cord, post-anal tail in *Harrimania* larva (though **stomochord** is foregut endoderm, NOT a true mesodermal notochord).',
+                '**Affinities with Echinoderms (Ambulacraria):** **Tornaria–Bipinnaria** larval similarity, tripartite enterocoelic coelom, radial indeterminate cleavage, **creatine/arginine phosphate** biochemistry.',
+                '**Class Pterobranchia & Graptolites:** Colonial tube-dwellers (*Cephalodiscus*, *Rhabdopleura* — an **extant graptolite**, Mitchell et al., 2013) + planktonic *Planctosphaera pelagica*.',
               ],
             },
           ],
@@ -245,6 +255,7 @@ export const unit1 = {
                 '**Apical plate** at anterior pole with **apical tuft of cilia** and **eye spots**.',
                 'Two ciliated bands: **Circumoral band** (longitudinal/sinuous, for feeding) and **Telotroch** (posterior circular ring, for locomotion).',
                 'Complete gut (mouth, oesophagus, stomach, intestine, posterior anus) and **hydrocoel/protocoel** opening via **hydropore**.',
+                '**Metamorphosis Sequence:** **Müller → Heider → Metschnikoff → Krohn → Spengel → Agassiz** stages; *Balanoglossus misakiensis* lacks the classic **Krohn stage** (Urata & Yamaguchi, 2004).',
               ],
             },
             {

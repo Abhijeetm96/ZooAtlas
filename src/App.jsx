@@ -91,6 +91,13 @@ export function App() {
   const [conceptsViewed, setConceptsViewed] = useState(() => loadJson(STORAGE_VIEWED_KEY, {}));
   const [savedDiagrams, setSavedDiagrams] = useState(() => loadJson(STORAGE_SAVED_DIAG_KEY, {}));
   const [recentDiagrams, setRecentDiagrams] = useState(() => loadJson(STORAGE_RECENT_DIAG_KEY, []));
+  const [textSize, setTextSize] = useState(() => loadJson('zoo_atlas_text_size_v1', 'md'));
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('zoo_atlas_text_size_v1', JSON.stringify(textSize));
+    } catch {}
+  }, [textSize]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -324,7 +331,7 @@ export function App() {
   const inChapterContext = activeTab === 'learn' && subview === 'unit';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--za-bg)] text-[var(--za-text)]">
+    <div className={`min-h-screen flex flex-col bg-[var(--za-bg)] text-[var(--za-text)] za-text-${textSize}`}>
       <TopNav
         activeTab={activeTab}
         onSelectTab={selectPrimaryTab}
@@ -334,6 +341,8 @@ export function App() {
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode((d) => !d)}
         onPrint={() => window.print()}
+        textSize={textSize}
+        onChangeTextSize={setTextSize}
         showFocusToggle={inChapterContext && Boolean(activeTopic || activeSectionEntry)}
         focusMode={focusMode}
         onToggleFocusMode={() => setFocusMode((f) => !f)}

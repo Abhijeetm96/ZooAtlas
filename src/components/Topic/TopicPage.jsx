@@ -13,8 +13,17 @@ import {
   Maximize2,
   Minimize2,
   GripVertical,
+  Target,
+  Lightbulb,
+  AlertTriangle,
+  HelpCircle,
+  GraduationCap,
+  Layers,
+  BookMarked,
 } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
+import { getV5TopicModule } from '../../data/v5Modules';
+import { SCIENTIFIC_REFERENCES } from '../../data/references';
 import { InteractiveDiagram } from '../Interactive/InteractiveDiagram';
 import { InteractiveSimulation } from '../Interactive/InteractiveSimulation';
 import { StepWalkthrough } from '../Interactive/StepWalkthrough';
@@ -219,6 +228,16 @@ export function TopicPage({
     aorticExplorer ||
     brainViewer;
 
+  const v5 = useMemo(() => getV5TopicModule(topic.id), [topic.id]);
+  const [depthMode, setDepthMode] = useState('detailed'); // 'quick' | 'detailed' | 'advanced'
+  const [revealedRecall, setRevealedRecall] = useState({});
+  const [expandedAnswers, setExpandedAnswers] = useState({});
+
+  const v5Refs = useMemo(() => {
+    if (!v5?.referenceIds) return [];
+    return v5.referenceIds.map((id) => SCIENTIFIC_REFERENCES[id]).filter(Boolean);
+  }, [v5]);
+
   const currentStageIndex = STAGES.findIndex((s) => s.id === mode);
   const currentStage = STAGES[currentStageIndex] || STAGES[0];
 
@@ -302,9 +321,10 @@ export function TopicPage({
           )}
         </div>
 
-        {/* Guided 4-Stage Journey Bar */}
+        {/* Guided 4-Stage Journey Bar + Depth Mode */}
         <div className="no-print rounded-2xl border border-[var(--za-border)] bg-[var(--za-card)] p-4 space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
             {STAGES.map((st, idx) => {
               const active = mode === st.id;
               const visited = Boolean(visitedStages[st.id]);
@@ -336,6 +356,34 @@ export function TopicPage({
                 </button>
               );
             })}
+            </div>
+
+            {mode === 'understand' && v5 && (
+              <div
+                role="group"
+                aria-label="Reading depth mode"
+                className="inline-flex items-center rounded-xl border border-[var(--za-border)] bg-[var(--za-bg)] p-0.5 text-xs"
+              >
+                {[
+                  { id: 'quick', label: 'Quick Revision' },
+                  { id: 'detailed', label: 'Detailed Study' },
+                  { id: 'advanced', label: 'Advanced' },
+                ].map((dm) => (
+                  <button
+                    key={dm.id}
+                    type="button"
+                    onClick={() => setDepthMode(dm.id)}
+                    className={`px-2.5 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+                      depthMode === dm.id
+                        ? 'bg-[#123E33] text-white'
+                        : 'text-[var(--za-muted)] hover:text-[var(--za-text)]'
+                    }`}
+                  >
+                    {dm.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--za-muted)] pt-1 border-t border-[var(--za-border)]/70">
             <span>
@@ -406,6 +454,63 @@ export function TopicPage({
                 hasSplitVisual && !wideVisual ? 'lg:min-w-[340px]' : 'max-w-3xl'
               } space-y-8 py-2`}
             >
+              {/* V5 Concept Anchors: Learning Objectives, Prerequisites, Simple Terms & Technical Definition */}
+              {v5 && (
+                <div className="space-y-4">
+                  {depthMode !== 'quick' && v5.learningObjectives?.length > 0 && (
+                    <div className="rounded-xl border border-[var(--za-border)] bg-[var(--za-card)] p-4 space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+                        <Target className="w-3.5 h-3.5 text-[#40976D]" />
+                        Learning Objectives
+                      </div>
+                      <ul className="space-y-1 text-sm text-[var(--za-text)]">
+                        {v5.learningObjectives.map((obj, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="text-[#40976D] font-bold">•</span>
+                            <span>{obj}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {v5.prerequisites?.length > 0 && (
+                        <div className="pt-2 border-t border-[var(--za-border)]/70 text-xs text-[var(--za-muted)]">
+                          <strong className="text-[var(--za-text)]">Prerequisites:</strong>{' '}
+                          {v5.prerequisites.join(' · ')}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {v5.inSimpleTerms && (
+                    <div className="rounded-xl bg-[var(--za-cat-bio)] border border-[var(--za-border)] p-4 space-y-1.5">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+                        <Lightbulb className="w-3.5 h-3.5 text-[#40976D]" />
+                        In Simple Terms
+                      </div>
+                      <p className="reading-body text-[var(--za-text)]">{v5.inSimpleTerms}</p>
+                    </div>
+                  )}
+
+                  {v5.technicalDefinition && (
+                    <div className="rounded-xl bg-[var(--za-sage)] border border-[var(--za-border)] p-4 space-y-1.5">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+                        <BookOpen className="w-3.5 h-3.5 text-[#40976D]" />
+                        Technical Definition
+                      </div>
+                      <p className="reading-prose text-[var(--za-text)]">{v5.technicalDefinition}</p>
+                    </div>
+                  )}
+
+                  {depthMode === 'quick' && (
+                    <div className="text-xs text-[var(--za-muted)] flex items-center gap-1.5 px-1">
+                      <Layers className="w-3.5 h-3.5 text-[#40976D]" />
+                      <span>
+                        <strong>Quick Revision mode:</strong> Showing core takeaways & exam traps. Switch to <strong>Detailed Study</strong> for full subpoints and structure tables.
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {sectionsToRender.map((sec, sIdx) => (
                 <section
                   key={sec.id || sIdx}
@@ -446,7 +551,7 @@ export function TopicPage({
                           <div className="reading-prose">
                             <FormattedText text={text} />
                           </div>
-                          {subpoints.length > 0 && (
+                          {depthMode !== 'quick' && subpoints.length > 0 && (
                             <ul className="pl-5 border-l-2 border-[#D8EDB9] dark:border-[#284737] space-y-2 text-[15.5px] leading-relaxed text-[var(--za-muted)]">
                               {subpoints.map((sub, subIdx) => (
                                 <li key={subIdx} className="flex items-start gap-2">
@@ -462,6 +567,80 @@ export function TopicPage({
                   </div>
                 </section>
               ))}
+
+              {/* V5 Structure-Function Table, Advanced Notes, Common Mistakes & References */}
+              {v5 && (
+                <div className="space-y-6 pt-6 border-t border-[var(--za-border)]">
+                  {depthMode !== 'quick' && v5.structureFunctionTable?.length > 0 && (
+                    <div className="space-y-2.5">
+                      <h3 className="font-heading text-lg font-bold text-[#123E33] dark:text-[#D8EDB9]">
+                        Structure & Function Summary
+                      </h3>
+                      <div className="overflow-x-auto rounded-xl border border-[var(--za-border)] bg-[var(--za-card)]">
+                        <table className="w-full text-left text-sm">
+                          <thead className="bg-[var(--za-sage)] text-xs uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+                            <tr>
+                              <th className="px-4 py-2.5 font-bold">Structure / Taxon</th>
+                              <th className="px-4 py-2.5 font-bold">Location / Scope</th>
+                              <th className="px-4 py-2.5 font-bold">Function / Significance</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[var(--za-border)]">
+                            {v5.structureFunctionTable.map((row, idx) => (
+                              <tr key={idx}>
+                                <td className="px-4 py-2.5 font-semibold text-[var(--za-text)]">{row.structure}</td>
+                                <td className="px-4 py-2.5 text-[var(--za-muted)]">{row.location}</td>
+                                <td className="px-4 py-2.5 text-[var(--za-text)]">{row.function}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {depthMode === 'advanced' && v5.advancedNotes && (
+                    <div className="rounded-xl bg-[var(--za-cat-neuro)] border border-[var(--za-border)] p-4 space-y-1.5">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+                        <GraduationCap className="w-4 h-4" />
+                        Advanced Evolutionary & Research Perspective
+                      </div>
+                      <p className="reading-body text-[var(--za-text)]">{v5.advancedNotes}</p>
+                    </div>
+                  )}
+
+                  {v5.commonMistakes?.length > 0 && (
+                    <div className="rounded-xl bg-[var(--za-cat-circ)] border border-[var(--za-border)] p-4 space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#9A3412] dark:text-[#FDBA74]">
+                        <AlertTriangle className="w-4 h-4" />
+                        Common Mistakes & Exam Traps
+                      </div>
+                      <ul className="space-y-1.5 text-sm text-[var(--za-text)]">
+                        {v5.commonMistakes.map((m, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="font-bold text-[#D97706]">!</span>
+                            <span>{m}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {v5Refs.length > 0 && (
+                    <details className="rounded-xl border border-[var(--za-border)] bg-[var(--za-card)] p-4">
+                      <summary className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--za-muted)] cursor-pointer">
+                        <BookMarked className="w-3.5 h-3.5 text-[#40976D]" />
+                        Scientific References ({v5Refs.length})
+                      </summary>
+                      <ol className="mt-3 space-y-1.5 text-xs text-[var(--za-muted)] list-decimal pl-5">
+                        {v5Refs.map((ref) => (
+                          <li key={ref.id}>{ref.citation}</li>
+                        ))}
+                      </ol>
+                    </details>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Resizable Divider Handle (Desktop Only) */}
@@ -561,6 +740,47 @@ export function TopicPage({
       {/* STAGE 3: REMEMBER */}
       {mode === 'remember' && (
         <div className="space-y-6">
+          {v5?.quickRecall?.length > 0 && (
+            <div className="rounded-2xl border border-[var(--za-border)] bg-[var(--za-card)] p-5 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+                <HelpCircle className="w-4 h-4 text-[#40976D]" />
+                Quick Recall Check (Click to Reveal)
+              </div>
+              <div className="space-y-2.5">
+                {v5.quickRecall.map((item, idx) => {
+                  const open = Boolean(revealedRecall[`${topic.id}-${idx}`]);
+                  return (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-[var(--za-border)] bg-[var(--za-bg)] p-3.5 space-y-2"
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setRevealedRecall((prev) => ({
+                            ...prev,
+                            [`${topic.id}-${idx}`]: !prev[`${topic.id}-${idx}`],
+                          }))
+                        }
+                        className="w-full text-left flex items-center justify-between gap-3 text-sm font-semibold text-[var(--za-text)] cursor-pointer"
+                      >
+                        <span>{item.q}</span>
+                        <span className="text-xs font-bold text-[#40976D] shrink-0">
+                          {open ? 'Hide' : 'Reveal'}
+                        </span>
+                      </button>
+                      {open && (
+                        <div className="pt-2 border-t border-[var(--za-border)] text-sm text-[#123E33] dark:text-[#D8EDB9]">
+                          {item.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {mnemonics.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {mnemonics.map((mn) => (
@@ -602,7 +822,62 @@ export function TopicPage({
 
       {/* STAGE 4: TEST YOURSELF */}
       {mode === 'test' && (
-        <div className="space-y-4">
+        <div className="space-y-6">
+          {v5?.workedExamAnswers?.length > 0 && (
+            <div className="rounded-2xl border border-[var(--za-border)] bg-[var(--za-card)] p-5 space-y-3">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+                  <GraduationCap className="w-4 h-4 text-[#40976D]" />
+                  Worked University Exam Answers (2M / 4M / 8M)
+                </div>
+              </div>
+              <div className="space-y-2.5">
+                {v5.workedExamAnswers.map((ans, idx) => {
+                  const key = `${topic.id}-ans-${idx}`;
+                  const open = Boolean(expandedAnswers[key]);
+                  return (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-[var(--za-border)] bg-[var(--za-bg)] p-4 space-y-2"
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedAnswers((prev) => ({ ...prev, [key]: !prev[key] }))
+                        }
+                        className="w-full text-left flex items-start justify-between gap-3 cursor-pointer"
+                      >
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2">
+                            <span className="px-2 py-0.5 rounded-md bg-[#123E33] text-white text-[11px] font-bold">
+                              {ans.marks}
+                            </span>
+                            <span className="text-[11px] font-semibold text-[var(--za-muted)]">
+                              {ans.sourceLabel}
+                            </span>
+                          </div>
+                          <div className="text-sm font-semibold text-[var(--za-text)]">
+                            {ans.question}
+                          </div>
+                        </div>
+                        <ChevronDown
+                          className={`w-4 h-4 text-[var(--za-muted)] shrink-0 mt-1 transition-transform ${
+                            open ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      {open && (
+                        <div className="pt-2.5 border-t border-[var(--za-border)] text-sm text-[var(--za-text)] whitespace-pre-line leading-relaxed">
+                          {ans.answer}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {isUnitFallbackQuiz && (
             <div className="text-xs font-semibold text-[var(--za-muted)]">
               Showing <strong>Unit {unit.number}-level</strong> assessment questions:

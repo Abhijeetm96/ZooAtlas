@@ -77,7 +77,7 @@ export const unit2 = {
               text: '**5. Atrium & Atriopore:** Ectoderm-lined cavity surrounding the pharynx laterally and ventrally; protects delicate **150–200 pairs of gill slits** from sand; opens out via **atriopore**.',
             },
             {
-              text: '**6. Excretory System (Solenocytes / Protonephridia):** ~90 pairs of segmentally arranged **nephridia** above the pharynx bearing flame-like **solenocytes** (flagellated cells) — an **annelid/platyhelminth-like** feature!',
+              text: '**6. Excretory System (Cyrtopodocytes / Solenocytes):** ~90 pairs of segmentally arranged **nephridia** above the pharynx; classically called **solenocytes**, modern ultrastructure (Brandenburg & Kümmel, 1961; Ruppert, 1997) identifies them as **cyrtopodocytes** of **mesodermal** origin. Note: **Hatschek’s nephridium** (excretory, dorsal left pharynx) is distinct from **Hatschek’s pit** (ectodermal mucus pit).',
             },
           ],
         },
@@ -86,10 +86,10 @@ export const unit2 = {
           title: 'Physiology: Filter Feeding & Closed Circulation',
           points: [
             {
-              text: '**Filter Feeding:** Water drawn by **wheel organ** & **pharyngeal cilia** → strained by **buccal cirri & velar tentacles** → enters pharynx → food trapped in **endostyle mucus** → carried dorsally by **peripharyngeal bands** to **epipharyngeal groove** → swept into oesophagus & midgut (**hepatic caecum** secretes enzymes); water exits gill slits → **atrium → atriopore**.',
+              text: '**Filter Feeding & Gut:** Water drawn by **wheel organ** & **pharyngeal cilia** → strained by **buccal cirri & velar tentacles** → enters pharynx (primary + tongue gill bars joined by transverse **synapticula**) → food trapped in **endostyle mucus** → carried dorsally by **peripharyngeal bands** to **epipharyngeal groove** → swept into oesophagus & midgut (**ileo-colon ring** rotates food cord with **hepatic caecum** enzymes); water exits gill slits → **atrium → atriopore** (gas exchange occurs largely across thin body wall surfaces).',
             },
             {
-              text: '**Circulatory System:** **Closed** type, colourless blood **without RBCs or haemoglobin**; **no true heart** (pulsatile **sinus venosus** + contractile ventral aorta & bulbilli at gill bar bases).',
+              text: '**Circulatory System & Larval Asymmetry:** **Closed** type, colourless blood **without RBCs or haemoglobin**; **no true heart** (pulsatile **sinus venosus** + contractile ventral aorta & **bulbilli** at gill bar bases). **Larval asymmetry:** *Amphioxus* larva hatches with an asymmetric left mouth and right-shifted gill slits before straightening at metamorphosis.',
               subpoints: [
                 'Blood flows **anteriorly in ventral aorta** and **posteriorly in dorsal aortae** (typical chordate plan); **hepatic portal system** present.',
               ],
@@ -139,7 +139,7 @@ export const unit2 = {
           tag: 'Short Note - 5M',
           points: [
             {
-              text: '**Nervous System & Neural Gland:** Adult has a single solid **cerebral ganglion** (brain) between the two siphons. Below it lies the **neural gland** (excretory + endocrine; **homologous to vertebrate pituitary**); **nephrocytes** also store urates.',
+              text: '**Nervous System & Neural Gland:** Adult has a single solid **cerebral ganglion** (brain) between the two siphons. Below it lies the **neural gland** opening into the pharynx via a ciliated **dorsal tubercle** (definite anatomical landmark; its excretory/endocrine role is classically taught as **uncertain**, while **nephrocytes** store urates). *Taxonomy note:* *Herdmania pallida* belongs to **Order Stolidobranchia, Family Pyuridae**; pelagic *Oikopleura* (Class Appendicularia) retains its tail and secretes a mucopolysaccharide **house** for feeding.',
             },
             {
               text: '**Heart & Pericardium:** Tubular, U-shaped, **valveless** myogenic heart enclosed in a pericardium.',

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
 import { MnemonicCard } from '../Interactive/MnemonicCard';
+import { GlossaryWorkspace } from '../Revision/GlossaryWorkspace';
 
 export function RevisionCentre({
   units,
@@ -26,6 +27,7 @@ export function RevisionCentre({
 }) {
   const [selectedUnitId, setSelectedUnitId] = useState('all');
   const [onlyDifficult, setOnlyDifficult] = useState(false);
+  const [revisionView, setRevisionView] = useState('deck'); // 'deck' | 'glossary'
 
   const deck = useMemo(() => {
     const all = units.flatMap((u) =>
@@ -165,9 +167,39 @@ export function RevisionCentre({
           {mode === 'flashcards' ? 'Flashcards Studio' : 'Revision Centre'}
         </h1>
         <p className="text-sm text-[#657C72] dark:text-[#9DB3A8] mt-1">
-          Rate cards as Easy, Medium, or Difficult and review your revised topics, bookmarks, and mnemonics.
+          Rate cards as Easy, Medium, or Difficult and review your revised topics, bookmarks, mnemonics, and scientific glossary.
         </p>
+
+        <div className="mt-4 inline-flex rounded-xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] p-1">
+          <button
+            type="button"
+            onClick={() => setRevisionView('deck')}
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer ${
+              revisionView === 'deck'
+                ? 'bg-[#123E33] text-white'
+                : 'text-[#657C72] dark:text-[#9DB3A8]'
+            }`}
+          >
+            Flashcards & Mnemonics
+          </button>
+          <button
+            type="button"
+            onClick={() => setRevisionView('glossary')}
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer ${
+              revisionView === 'glossary'
+                ? 'bg-[#123E33] text-white'
+                : 'text-[#657C72] dark:text-[#9DB3A8]'
+            }`}
+          >
+            Scientific Glossary
+          </button>
+        </div>
       </header>
+
+      {revisionView === 'glossary' ? (
+        <GlossaryWorkspace onOpenTopic={onSelectTopic} />
+      ) : (
+        <>
 
       {/* Flashcard Active Recall Studio */}
       <section className="rounded-2xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] p-5 sm:p-6 space-y-4">
@@ -423,6 +455,8 @@ export function RevisionCentre({
               ))}
             </div>
           </div>
+        </>
+      )}
         </>
       )}
     </div>

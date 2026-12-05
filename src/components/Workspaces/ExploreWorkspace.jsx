@@ -8,6 +8,7 @@ import {
   Bookmark,
   Clock,
   ArrowRight,
+  GitBranch,
 } from 'lucide-react';
 import { InteractiveDiagram } from '../Interactive/InteractiveDiagram';
 import { InteractiveSimulation } from '../Interactive/InteractiveSimulation';
@@ -18,6 +19,7 @@ import { AorticArchesExplorer } from '../Interactive/AorticArchesExplorer';
 import { BrainComparisonViewer } from '../Interactive/BrainComparisonViewer';
 import { MindMapWorkspace } from './MindMapWorkspace';
 import { ComparisonWorkspace } from './ComparisonWorkspace';
+import { ClassificationExplorer } from '../Explore/ClassificationExplorer';
 import { FormattedText } from '../common/FormattedText';
 import { TOPIC_MAPPINGS } from '../../data/conceptMap';
 
@@ -26,6 +28,7 @@ const SUB_TABS = [
   { id: 'simulations', label: 'Simulations & Explorers', icon: Microscope },
   { id: 'mind-maps', label: 'Mind Maps', icon: Network },
   { id: 'comparisons', label: 'Comparative Anatomy', icon: Table2 },
+  { id: 'classification', label: 'Classification Tree', icon: GitBranch },
 ];
 
 function findRelatedTopic(units, diagramId) {
@@ -358,6 +361,7 @@ export function ExploreWorkspace({
 
       {subTab === 'mind-maps' && <MindMapWorkspace units={units} />}
       {subTab === 'comparisons' && <ComparisonWorkspace units={units} />}
+      {subTab === 'classification' && <ClassificationExplorer />}
     </div>
   );
 }

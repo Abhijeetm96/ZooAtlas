@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Award, BookOpen, Table2, Eye, ArrowRight } from 'lucide-react';
 import { ExamQuizPanel } from '../Interactive/ExamQuizPanel';
+import { DiagramDrawingGuide } from '../Practice/DiagramDrawingGuide';
 import { FormattedText } from '../common/FormattedText';
 
 export function ExamCentre({ units, unitExtras = {}, onSelectTopic }) {
@@ -209,23 +210,32 @@ export function ExamCentre({ units, unitExtras = {}, onSelectTopic }) {
       )}
 
       {category === 'diagrams' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {diagramQuestions.map(({ unit, diagram }) => (
-            <div
-              key={diagram.id}
-              className="rounded-2xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] p-5 space-y-1.5"
-            >
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#40976D]">
-                Unit {unit.number} · {diagram.hotspots?.length || 0} Key Labels
-              </span>
-              <div className="font-heading text-sm font-bold text-[#203B35] dark:text-white">
-                <FormattedText text={diagram.title} />
-              </div>
-              <p className="text-xs text-[#657C72] dark:text-[#9DB3A8]">
-                Practice labeling: {(diagram.hotspots || []).map((h) => h.label).join(', ')}
-              </p>
+        <div className="space-y-8">
+          <DiagramDrawingGuide />
+
+          <div className="space-y-3">
+            <h3 className="font-heading text-lg font-bold text-[#123E33] dark:text-[#D8EDB9]">
+              Interactive Diagram Label Checklists
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {diagramQuestions.map(({ unit, diagram }) => (
+                <div
+                  key={diagram.id}
+                  className="rounded-2xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] p-5 space-y-1.5"
+                >
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#40976D]">
+                    Unit {unit.number} · {diagram.hotspots?.length || 0} Key Labels
+                  </span>
+                  <div className="font-heading text-sm font-bold text-[#203B35] dark:text-white">
+                    <FormattedText text={diagram.title} />
+                  </div>
+                  <p className="text-xs text-[#657C72] dark:text-[#9DB3A8]">
+                    Practice labeling: {(diagram.hotspots || []).map((h) => h.label).join(', ')}
+                  </p>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       )}
     </div>

@@ -31,6 +31,8 @@ export function TopNav({
   onToggleFocusMode,
   onToggleChapterDrawer,
   showChapterDrawerBtn = false,
+  textSize = 'md',
+  onChangeTextSize,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
@@ -130,6 +132,34 @@ export function TopNav({
           >
             {pct}%
           </span>
+
+          {onChangeTextSize && (
+            <div
+              role="group"
+              aria-label="Reading text size"
+              className="hidden sm:inline-flex items-center rounded-xl border border-[var(--za-border)] bg-[var(--za-bg)] p-0.5"
+            >
+              {[
+                { id: 'sm', label: 'A-' },
+                { id: 'md', label: 'A' },
+                { id: 'lg', label: 'A+' },
+              ].map((sz) => (
+                <button
+                  key={sz.id}
+                  type="button"
+                  onClick={() => onChangeTextSize(sz.id)}
+                  title={`Reading font size: ${sz.label}`}
+                  className={`px-2 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    textSize === sz.id
+                      ? 'bg-[#123E33] text-white'
+                      : 'text-[var(--za-muted)] hover:text-[var(--za-text)]'
+                  }`}
+                >
+                  {sz.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           <button
             type="button"

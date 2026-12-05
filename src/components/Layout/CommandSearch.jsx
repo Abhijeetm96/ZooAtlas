@@ -11,10 +11,14 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
+import { GLOSSARY_ENTRIES } from '../../data/glossary';
+import { MODERN_PHYLOGENETIC_CLADES } from '../../data/classificationTree';
 
 const CATEGORY_META = {
   Topics: { icon: BookOpen, color: 'text-[#40976D]' },
   Subtopics: { icon: Layers, color: 'text-[#123E33] dark:text-[#7CCFA4]' },
+  Glossary: { icon: BookOpen, color: 'text-[#40976D]' },
+  Classification: { icon: Network, color: 'text-[#40976D]' },
   Diagrams: { icon: Eye, color: 'text-[#40976D]' },
   'Mind Maps': { icon: Network, color: 'text-[#40976D]' },
   Mnemonics: { icon: Sparkles, color: 'text-[#D97706]' },
@@ -165,7 +169,36 @@ export function CommandSearch({
       }
     }
 
-    return items.slice(0, 20);
+    for (const g of GLOSSARY_ENTRIES) {
+      if (
+        g.term.toLowerCase().includes(q) ||
+        g.definition.toLowerCase().includes(q)
+      ) {
+        items.push({
+          category: 'Glossary',
+          unitId: g.unitId.replace('unit', 'unit-'),
+          topicId: g.topicId,
+          title: g.term,
+          subtitle: g.simpleExplanation,
+        });
+      }
+    }
+
+    for (const cl of MODERN_PHYLOGENETIC_CLADES) {
+      if (
+        cl.name.toLowerCase().includes(q) ||
+        cl.synapomorphies.some((s) => s.toLowerCase().includes(q))
+      ) {
+        items.push({
+          category: 'Classification',
+          workspace: 'explore',
+          title: cl.name,
+          subtitle: `${cl.rank} · ${cl.children.join(', ')}`,
+        });
+      }
+    }
+
+    return items.slice(0, 24);
   }, [query, units, unitExtras]);
 
   const grouped = useMemo(() => {
