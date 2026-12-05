@@ -14,24 +14,28 @@ export const UNIT_EXTRAS = {
     ],
     quiz: [
       {
+        id: 'u1-q1',
         question: 'Which of the following is NOT one of the 4 fundamental chordate characters?',
         options: ['Dorsal tubular nerve cord', 'Stomochord', 'Pharyngeal gill slits', 'Post-anal tail'],
         correctIndex: 1,
         explanation: 'The **stomochord** is an endodermal buccal diverticulum found in Hemichordata (*Balanoglossus*), not a true mesodermal notochord.',
       },
       {
+        id: 'u1-q2',
         question: 'Who proposed the Paedomorphosis (Neoteny) theory of chordate origin from the Ascidian tadpole larva?',
         options: ['William Bateson', 'Walter Garstang', 'Johannes Müller', 'Libbie Hyman'],
         correctIndex: 1,
         explanation: '**Walter Garstang (1928)** proposed that vertebrates evolved by **paedomorphosis** of an ascidian-like tadpole larva.',
       },
       {
+        id: 'u1-q3',
         question: 'Which ciliated band in the Tornaria larva is absent in the Echinoderm Bipinnaria larva?',
         options: ['Circumoral band', 'Apical tuft', 'Telotroch', 'Pre-oral loop'],
         correctIndex: 2,
         explanation: 'The **Telotroch** (posterior circular ciliated ring for locomotion) is unique to Tornaria.',
       },
       {
+        id: 'u1-q4',
         question: 'Which extinct jawless vertebrate class is characterized by heavy dermal bony head-shields?',
         options: ['Cyclostomata', 'Ostracodermi', 'Placodermi', 'Dipnoi'],
         correctIndex: 1,
@@ -54,24 +58,28 @@ export const UNIT_EXTRAS = {
     ],
     quiz: [
       {
+        id: 'u2-q1',
         question: 'In *Branchiostoma*, which structure is considered homologous to the vertebrate adenohypophysis (pituitary)?',
         options: ['Wheel organ', 'Hatschek’s pit', 'Velum', 'Brown funnel'],
         correctIndex: 1,
         explanation: '**Hatschek’s pit** on the oral hood roof is homologous to the **vertebrate pituitary** (while **Endostyle** is homologous to the **thyroid**).',
       },
       {
+        id: 'u2-q2',
         question: 'What is the periodicity of blood-flow reversal in the tubular heart of *Herdmania*?',
         options: ['Every 10 seconds', 'Every 2–3 minutes', 'Every 1 hour', 'Only during breeding'],
         correctIndex: 1,
         explanation: 'The valveless tubular heart of *Herdmania* reverses its peristaltic beat every **2–3 minutes** (Advisceral ↔ Abvisceral).',
       },
       {
+        id: 'u2-q3',
         question: 'Which spicules in *Herdmania* are found in BOTH the test and the mantle/internal organs?',
         options: ['Microscleres', 'Megascleres', 'Siliceous triaxons', 'Spongin fibres'],
         correctIndex: 1,
         explanation: '**Megascleres** (1.5–3.5 mm) occur in both test and mantle, whereas **Microscleres** occur only in the test.',
       },
       {
+        id: 'u2-q4',
         question: 'During retrogressive metamorphosis of *Herdmania*, which larval structure enlarges progressively?',
         options: ['Notochord', 'Tail muscles', 'Pharynx (Branchial sac)', 'Ocellus & Statocyst'],
         correctIndex: 2,
@@ -94,24 +102,28 @@ export const UNIT_EXTRAS = {
     ],
     quiz: [
       {
+        id: 'u3-q1',
         question: 'Which scale character is diagnostic of the Common Krait (*Bungarus caeruleus*)?',
         options: ['3rd supralabial touching eye & nostril', 'Loreal pit between eye & nostril', 'Enlarged hexagonal mid-dorsal scales + largest 4th infralabial', 'Laterally compressed oar-like tail'],
         correctIndex: 2,
         explanation: 'Kraits have **enlarged hexagonal vertebral scales** and the **4th infralabial** is the largest.',
       },
       {
+        id: 'u3-q2',
         question: 'Which type of caudal fin is found in modern bony fishes (Teleosts like *Labeo*)?',
         options: ['Diphycercal', 'Heterocercal', 'Homocercal', 'Hypocercal'],
         correctIndex: 2,
         explanation: 'Teleosts have a **Homocercal** tail (externally symmetrical, internally supported by an upward-tilted urostyle).',
       },
       {
+        id: 'u3-q3',
         question: 'What is the total number of teeth in a Dog (*Canis*) and which teeth form the carnassials?',
         options: ['28 teeth; Incisors', '42 teeth; upper PM4 & lower M1', '32 teeth; upper PM1 & lower M3', '44 teeth; Canines'],
         correctIndex: 1,
         explanation: 'Dog dental formula is **3.1.4.2 / 3.1.4.3 × 2 = 42**, with **PM4 (upper)** and **M1 (lower)** forming **carnassial teeth**.',
       },
       {
+        id: 'u3-q4',
         question: 'Which amphibian carries fertilized egg strings wrapped around his hindlegs?',
         options: ['*Ichthyophis*', '*Alytes* (Midwife Toad)', '*Pipa americana*', '*Ambystoma*'],
         correctIndex: 1,
@@ -134,18 +146,21 @@ export const UNIT_EXTRAS = {
     ],
     quiz: [
       {
+        id: 'u4-q1',
         question: 'According to Reichert’s theory, which bones form the Malleus, Incus, and Stapes in mammals?',
         options: ['Quadrate, Articular, Hyomandibula', 'Articular, Quadrate, Hyomandibula', 'Hyomandibula, Quadrate, Articular', 'Dentary, Squamosal, Hyoid'],
         correctIndex: 1,
         explanation: '**Articular → Malleus**, **Quadrate → Incus**, and **Hyomandibula → Stapes** (Remember: **QA-IM & H-CS**).',
       },
       {
+        id: 'u4-q2',
         question: 'Which jaw suspensorium is characteristic of *Scoliodon* and most Teleosts?',
         options: ['Autodiastylic', 'Amphistylic', 'Hyostylic', 'Craniostylic'],
         correctIndex: 2,
         explanation: 'In **Hyostylic** suspensorium, the upper jaw has no direct fusion with the cranium and is suspended solely by the **hyomandibula**.',
       },
       {
+        id: 'u4-q3',
         question: 'How do deer antlers differ from cattle horns?',
         options: ['Antlers are epidermal keratin and permanent', 'Antlers are purely dermal bone, branched, and shed annually', 'Antlers have a hollow keratin sheath', 'Antlers occur only in females'],
         correctIndex: 1,
@@ -168,18 +183,21 @@ export const UNIT_EXTRAS = {
     ],
     quiz: [
       {
+        id: 'u5-q1',
         question: 'Which chamber of the ruminant stomach is the ONLY glandular (true) stomach secreting HCl and pepsin?',
         options: ['Rumen', 'Reticulum', 'Omasum', 'Abomasum'],
         correctIndex: 3,
         explanation: '**Abomasum** is the 4th and only glandular chamber (homologous to simple mammalian stomach).',
       },
       {
+        id: 'u5-q2',
         question: 'In grain-eating birds, which stomach part mechanically grinds food using swallowed grit?',
         options: ['Crop', 'Proventriculus', 'Gizzard (Ventriculus)', 'Rectal caecum'],
         correctIndex: 2,
         explanation: 'The muscular **Gizzard** lined by tough **koilin** crushes seeds with swallowed stones, replacing teeth.',
       },
       {
+        id: 'u5-q3',
         question: 'In which group of vertebrates is the Gall Bladder naturally absent?',
         options: ['Frogs & Toads', 'Pigeon, Horse & Rat', 'Sharks & Rays', 'Crocodiles & Lizards'],
         correctIndex: 1,
@@ -202,6 +220,7 @@ export const UNIT_EXTRAS = {
     ],
     quiz: [
       {
+        id: 'u6-q1',
         question: 'Match the fish genera *Anabas*, *Clarias*, and *Heteropneustes* with their accessory respiratory organs:',
         options: [
           'Labyrinthine, Arborescent, Tubular air sacs',
@@ -213,12 +232,14 @@ export const UNIT_EXTRAS = {
         explanation: '*Anabas* = **Labyrinthine**, *Clarias* = **Arborescent (dendritic)**, *Heteropneustes* = **Tubular air sacs**.',
       },
       {
+        id: 'u6-q2',
         question: 'Where is the avian sound-producing organ (Syrinx) located?',
         options: ['Top of trachea (larynx)', 'Bifurcation of trachea into primary bronchi', 'Inside posterior air sacs', 'Pharyngeal roof'],
         correctIndex: 1,
         explanation: 'The **Syrinx** sits at the junction (bifurcation) of the trachea and primary bronchi.',
       },
       {
+        id: 'u6-q3',
         question: 'Why does counter-current exchange in fish gills extract over 80% of dissolved O₂?',
         options: ['Blood & water flow in same direction', 'Blood flows opposite to water, maintaining an O₂ diffusion gradient along the entire lamella', 'Air sacs pump water', 'Haemoglobin is absent'],
         correctIndex: 1,
@@ -241,18 +262,21 @@ export const UNIT_EXTRAS = {
     ],
     quiz: [
       {
+        id: 'u7-q1',
         question: 'Which systemic aortic arch (Arch IV) persists in Birds vs. Mammals?',
         options: ['Left in Birds, Right in Mammals', 'Right in Birds, Left in Mammals', 'Both persist in Birds, only Left in Mammals', 'Both disappear in Mammals'],
         correctIndex: 1,
         explanation: '**Only Right IV** persists in **Birds**; **only Left IV** persists in **Mammals**.',
       },
       {
+        id: 'u7-q2',
         question: 'How many pairs of functional aortic arches are present in *Scoliodon*?',
         options: ['3 pairs', '4 pairs', '5 pairs', '6 pairs'],
         correctIndex: 2,
         explanation: '*Scoliodon* has **5 pairs** of functional branchial aortic arches supplying its 5 pairs of gills.',
       },
       {
+        id: 'u7-q3',
         question: 'Which type of mammalian uterus has two completely separate uteri and two cervices (e.g., Rabbit)?',
         options: ['Simplex', 'Bicornuate', 'Bipartite', 'Duplex'],
         correctIndex: 3,
@@ -275,6 +299,7 @@ export const UNIT_EXTRAS = {
     ],
     quiz: [
       {
+        id: 'u8-q1',
         question: 'What are the four lobes of the human cerebral hemisphere (forebrain)?',
         options: [
           'Frontal, Parietal, Temporal, Occipital',
@@ -286,12 +311,14 @@ export const UNIT_EXTRAS = {
         explanation: 'The 4 lobes of the human cerebrum are **Frontal, Parietal, Temporal, and Occipital**.',
       },
       {
+        id: 'u8-q2',
         question: 'Which structure connects the two cerebral hemispheres exclusively in Eutherian (placental) mammals?',
         options: ['Foramen of Monro', 'Iter', 'Corpus Callosum', 'Pons Varolii'],
         correctIndex: 2,
         explanation: '**Corpus Callosum** is unique to placental (**Eutherian**) mammals.',
       },
       {
+        id: 'u8-q3',
         question: 'In which vertebrate class is the cerebellum reduced to a mere transverse band?',
         options: ['Pisces', 'Amphibia (Frog)', 'Aves', 'Mammalia'],
         correctIndex: 1,

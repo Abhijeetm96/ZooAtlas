@@ -13,8 +13,10 @@ import {
 import { FormattedText } from '../common/FormattedText';
 import { GLOSSARY_ENTRIES } from '../../data/glossary';
 import { MODERN_PHYLOGENETIC_CLADES } from '../../data/classificationTree';
+import { ALL_CONCEPTS } from '../../data/concepts/index';
 
 const CATEGORY_META = {
+  Concepts: { icon: BookOpen, color: 'text-[#40976D]' },
   Topics: { icon: BookOpen, color: 'text-[#40976D]' },
   Subtopics: { icon: Layers, color: 'text-[#123E33] dark:text-[#7CCFA4]' },
   Glossary: { icon: BookOpen, color: 'text-[#40976D]' },
@@ -169,6 +171,23 @@ export function CommandSearch({
       }
     }
 
+    for (const c of ALL_CONCEPTS) {
+      if (
+        c.title.toLowerCase().includes(q) ||
+        (c.subtitle || '').toLowerCase().includes(q) ||
+        (c.simpleExplanation || '').toLowerCase().includes(q)
+      ) {
+        items.push({
+          category: 'Concepts',
+          unitId: c.unitId,
+          topicId: c.parentTopicId,
+          sectionId: c.sectionId,
+          title: c.title,
+          subtitle: c.sourcePages ? `${c.unitId.toUpperCase()} · ${c.sourcePages}` : c.subtitle,
+        });
+      }
+    }
+
     for (const g of GLOSSARY_ENTRIES) {
       if (
         g.term.toLowerCase().includes(q) ||
@@ -176,7 +195,7 @@ export function CommandSearch({
       ) {
         items.push({
           category: 'Glossary',
-          unitId: g.unitId.replace('unit', 'unit-'),
+          unitId: g.unitId,
           topicId: g.topicId,
           title: g.term,
           subtitle: g.simpleExplanation,

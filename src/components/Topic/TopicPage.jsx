@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
 import { getV5TopicModule } from '../../data/v5Modules';
+import { getConceptsForTopic } from '../../data/concepts/index';
 import { SCIENTIFIC_REFERENCES } from '../../data/references';
 import { InteractiveDiagram } from '../Interactive/InteractiveDiagram';
 import { InteractiveSimulation } from '../Interactive/InteractiveSimulation';
@@ -229,6 +230,10 @@ export function TopicPage({
     brainViewer;
 
   const v5 = useMemo(() => getV5TopicModule(topic.id), [topic.id]);
+  const conceptModules = useMemo(
+    () => getConceptsForTopic(topic.id, activeSection?.id),
+    [topic.id, activeSection?.id]
+  );
   const [depthMode, setDepthMode] = useState('detailed'); // 'quick' | 'detailed' | 'advanced'
   const [revealedRecall, setRevealedRecall] = useState({});
   const [expandedAnswers, setExpandedAnswers] = useState({});
@@ -567,6 +572,54 @@ export function TopicPage({
                   </div>
                 </section>
               ))}
+
+              {/* V5 Concept Modules Breakdown (from normalized concept dataset) */}
+              {conceptModules.length > 0 && depthMode !== 'quick' && (
+                <div className="space-y-3 pt-4 border-t border-[var(--za-border)]">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#40976D]">
+                    Core Concepts in This {activeSection ? 'Subchapter' : 'Chapter'} ({conceptModules.length})
+                  </div>
+                  <div className="space-y-3">
+                    {conceptModules.map((cm) => (
+                      <div
+                        key={cm.id}
+                        className="rounded-xl border border-[var(--za-border)] bg-[var(--za-card)] p-4 space-y-2"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h4 className="font-heading text-base font-bold text-[#123E33] dark:text-[#D8EDB9]">
+                            {cm.title}
+                          </h4>
+                          <div className="flex items-center gap-1.5 text-[11px]">
+                            {cm.sourcePages && (
+                              <span className="px-2 py-0.5 rounded-md bg-[var(--za-sage)] text-[#123E33] dark:text-[#D8EDB9] font-semibold">
+                                {cm.sourcePages}
+                              </span>
+                            )}
+                            <span className="px-2 py-0.5 rounded-md bg-[#16A34A]/10 text-[#16A34A] font-semibold">
+                              {cm.verificationStatus}
+                            </span>
+                          </div>
+                        </div>
+                        {cm.subtitle && (
+                          <p className="text-xs text-[var(--za-muted)]">{cm.subtitle}</p>
+                        )}
+                        {cm.simpleExplanation && (
+                          <p className="text-sm text-[var(--za-text)] leading-relaxed">
+                            <strong className="text-[#40976D]">In simple terms: </strong>
+                            {cm.simpleExplanation}
+                          </p>
+                        )}
+                        {cm.technicalDefinition && (
+                          <p className="text-xs text-[var(--za-muted)] leading-relaxed border-l-2 border-[#40976D] pl-3">
+                            <strong className="text-[var(--za-text)]">Technical definition: </strong>
+                            {cm.technicalDefinition}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* V5 Structure-Function Table, Advanced Notes, Common Mistakes & References */}
               {v5 && (

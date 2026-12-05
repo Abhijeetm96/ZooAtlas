@@ -82,7 +82,7 @@ export function GlossaryWorkspace({ onOpenTopic }) {
               {onOpenTopic && entry.unitId && entry.topicId && (
                 <button
                   type="button"
-                  onClick={() => onOpenTopic(entry.unitId.replace('unit', 'unit-'), entry.topicId)}
+                  onClick={() => onOpenTopic(entry.unitId, entry.topicId)}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#40976D] hover:underline shrink-0 cursor-pointer"
                 >
                   Open unit <ArrowUpRight className="w-3.5 h-3.5" />
