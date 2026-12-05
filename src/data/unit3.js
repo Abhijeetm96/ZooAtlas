@@ -1,0 +1,525 @@
+export const unit3 = {
+  id: 'unit-3',
+  number: 3,
+  shortTitle: 'Vertebrate Classification & Adaptations',
+  title: 'UNIT III: Classification & General Characteristics of Vertebrates',
+  subtitle:
+    'Classification up to Orders (Pisces to Mammalia), Poisonous vs. Non-poisonous Snakes & Biting Mechanism, Neoteny & Paedogenesis, Bird Migration, and Mammalian Dentition.',
+  lectures: 8,
+  hasSnakeKey: true,
+  hasDentalExplorer: true,
+  topics: [
+    {
+      id: 'u3-classification',
+      title: '1. General Characters & Classification of Vertebrate Classes (Up to Order)',
+      examTags: ['Long Answer - 15M'],
+      summary:
+        'Diagnostic characters and order-level classification of Pisces, Amphibia, Reptilia, Aves, and Mammalia with classic Indian and global examples.',
+      pointers: [
+        {
+          id: 'u3-class-pisces',
+          title: 'Superclass Pisces (Chondrichthyes & Osteichthyes)',
+          points: [
+            {
+              text: '**Chondrichthyes (Cartilaginous Fishes):** Endoskeleton cartilaginous, **placoid scales**, **5–7 pairs of gill slits without operculum**, ventral mouth, **heterocercal tail**, **claspers** in males, **no swim bladder**.',
+              subpoints: [
+                '**Order Selachii (Pleurotremata / Sharks):** Lateral gill slits, spindle-shaped body (*Scoliodon*, *Sphyrna*).',
+                '**Order Batoidei (Hypotremata / Rays & Skates):** Dorso-ventrally flattened, ventral gill slits (*Torpedo* [electric ray], *Trygon* [sting ray], *Pristis*).',
+                '**Order Chimaeriformes (Holocephali):** Gill slits covered by operculum, rat-like tail (*Chimaera* — King of Herrings).',
+              ],
+            },
+            {
+              text: '**Osteichthyes (Bony Fishes):** Bony endoskeleton, **cycloid/ctenoid/ganoid scales**, **4 pairs of gills covered by operculum**, **swim bladder** present, **homocercal** (or diphycercal) tail.',
+              subpoints: [
+                '**Order Acipenseriformes:** Ganoid scutes, heterocercal tail (*Acipenser* — Sturgeon).',
+                '**Order Cypriniformes:** Weberian ossicles, toothless jaws (*Labeo rohita*, *Catla*, *Clarias*).',
+                '**Order Anguilliformes:** Eel-like body, pelvic fins absent (*Anguilla* — Freshwater eel).',
+                '**Order Syngnathiformes:** Tubular snout, male brood pouch (*Hippocampus* — Sea horse, *Syngnathus*).',
+                '**Order Perciformes:** Spiny-rayed fins (*Anabas* — Climbing perch, *Channa*).',
+                '**Order Dipnoi (Lungfishes):** **Diphycercal** tail, internal nostrils, **lungs** (*Protopterus*, *Lepidosiren*, *Neoceratodus*).',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'u3-class-amphibia',
+          title: 'Class Amphibia (Living Orders — Lissamphibia)',
+          points: [
+            {
+              text: '**General Characters:** Poikilothermic, **moist glandular skin without scales**, **3-chambered heart** (2 auricles, 1 ventricle), **dicondylic skull**, 10 pairs cranial nerves, **mesonephric kidney**.',
+            },
+            {
+              text: '**Order 1. Gymnophiona (Apoda):** Limbless, worm-like, burrowing, blind, dermal scales embedded in skin annuli (*Ichthyophis*, *Uraeotyphlus*).',
+            },
+            {
+              text: '**Order 2. Urodela (Caudata):** Lizard-like with **persistent tail** and 2 pairs of equal limbs (*Salamandra*, *Ambystoma* [Axolotl], *Necturus*, *Triturus*).',
+            },
+            {
+              text: '**Order 3. Anura (Salientia):** **Tailless** adults, hindlimbs elongated for leaping, external fertilization, **tadpole larva** (*Rana tigrina*, *Bufo*, *Hyla*, *Rhacophorus*).',
+            },
+          ],
+        },
+        {
+          id: 'u3-class-reptilia',
+          title: 'Class Reptilia (Living Orders)',
+          points: [
+            {
+              text: '**General Characters:** Poikilothermic, dry cornified skin with **epidermal scales/scutes**, **monocondylic skull**, **cleidoic (amniotic) eggs**, **metanephric kidney** (uricotelic), 12 pairs cranial nerves.',
+            },
+            {
+              text: '**Order 1. Chelonia (Testudines):** Body encased in dorsal **carapace** & ventral **plastron**; toothless jaws with horny beak (*Testudo* [Tortoise], *Chelone* [Turtle], *Trionyx*).',
+            },
+            {
+              text: '**Order 2. Rhynchocephalia:** Living fossil with **3rd parietal eye**, amphicoelous vertebrae (*Sphenodon punctatum* — Tuatara of New Zealand).',
+            },
+            {
+              text: '**Order 3. Squamata:** Epidermal scales shed by **ecdysis**; movable **quadrate** (streptostylic skull). Suborder **Lacertilia** (Lizards: *Calotes*, *Hemidactylus*, *Chamaeleon*, *Varanus*) & Suborder **Ophidia** (Snakes: *Naja*, *Vipera*, *Python*).',
+            },
+            {
+              text: '**Order 4. Crocodilia:** **4-chambered heart**, **thecodont teeth**, muscular diaphragm-like septum (*Crocodylus*, *Gavialis* [Gharial], *Alligator*).',
+            },
+          ],
+        },
+        {
+          id: 'u3-class-aves',
+          title: 'Class Aves (Major Orders)',
+          points: [
+            {
+              text: '**General Characters:** Homeothermic, **feathers**, forelimbs modified into **wings**, **pneumatic bones**, toothless **beak**, **4-chambered heart**, **air sacs** (double respiration), **synsacrum** & **pygostyle**.',
+            },
+            {
+              text: '**Superorder Palaeognathae (Ratitae — Flightless):** Raft-like sternum **without keel**, reduced wings (*Struthio* [Ostrich], *Dromaius* [Emu], *Apteryx* [Kiwi]).',
+            },
+            {
+              text: '**Superorder Neognathae (Carinatae — Flying):** Keeled sternum (**carina**), well-developed flight muscles:',
+              subpoints: [
+                '**Columbiformes:** *Columba livia* (Pigeon); **Psittaciformes:** *Psittacula* (Parrot); **Galliformes:** *Pavo cristatus* (Peacock); **Falconiformes:** *Milvus* (Kite); **Strigiformes:** *Bubo* (Owl); **Passeriformes:** *Passer* (Sparrow), *Corvus* (Crow); **Sphenisciformes:** *Aptenodytes* (Penguin).',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'u3-class-mammalia',
+          title: 'Class Mammalia (Subclasses & Key Orders)',
+          points: [
+            {
+              text: '**General Characters:** Homeothermic, **hair**, **mammary glands**, **muscular diaphragm**, **7 cervical vertebrae**, **dicondylic skull**, **enucleated biconcave RBCs**, **3 ear ossicles** (malleus, incus, stapes).',
+            },
+            {
+              text: '**Subclass Prototheria (Order Monotremata):** **Egg-laying** mammals with **cloaca**, no pinna, nippleless mammary glands (*Ornithorhynchus* [Platypus], *Tachyglossus* [Echidna]).',
+            },
+            {
+              text: '**Subclass Theria — Infraclass Metatheria (Order Marsupialia):** Viviparous, **marsupium (brood pouch)**, yolk-sac placenta (*Macropus* [Kangaroo], *Didelphis* [Opossum]).',
+            },
+            {
+              text: '**Subclass Theria — Infraclass Eutheria (Placental Mammals):** True **chorioallantoic placenta**, corpus callosum present:',
+              subpoints: [
+                '**Insectivora:** *Suncus*; **Chiroptera:** *Pteropus* (Bat); **Rodentia:** *Rattus*, *Funambulus*; **Lagomorpha:** *Oryctolagus* (Rabbit); **Carnivora:** *Panthera*, *Canis*; **Proboscidea:** *Elephas*; **Perissodactyla:** *Equus* (Horse); **Artiodactyla:** *Bos*, *Camelus*; **Cetacea:** *Balaenoptera* (Whale), *Delphinus*; **Primates:** *Macaca*, *Homo sapiens*.',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'u3-snakes',
+      title: '2. Poisonous vs. Non-Poisonous Snakes & Biting Mechanism',
+      examTags: ['Long Answer - 15M', 'Diagram Important'],
+      summary:
+        'Morphological identification key using tail & scale patterns, venom apparatus, fang classification, and kinetic skull mechanics during a snake bite.',
+      pointers: [
+        {
+          id: 'u3-snake-id',
+          title: 'Identification Key: Poisonous vs. Non-Poisonous Snakes',
+          points: [
+            {
+              text: '**1. Tail:** **Laterally compressed (oar-like)** → Always **Poisonous Sea Snake** (*Hydrophis*). **Cylindrical/tapering** → check belly scales.',
+            },
+            {
+              text: '**2. Ventral (Belly) Scales:** **Small, narrow** (do not span full belly width) → **Non-Poisonous** (*Python*, *Typhlops*, *Eryx*). **Broad transverse plates** spanning full belly width → check head scales.',
+            },
+            {
+              text: '**3. Head Scales (when belly plates are broad):**',
+              subpoints: [
+                '**Small scales on triangular head + Loreal Pit** (between eye & nostril) → **Pit Viper** (Poisonous, *Trimeresurus*).',
+                '**Small scales on triangular head, NO Loreal Pit** → **Pitless Viper** (Poisonous, *Vipera russelli*, *Echis*).',
+                '**Large Head Shields:** Check **3rd supralabial** touching eye & nostril → **Cobra** (*Naja*); check **enlarged hexagonal vertebral scales + largest 4th infralabial** → **Krait** (*Bungarus*); otherwise mostly **Non-Poisonous** (*Ptyas*, *Natrix*).',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'u3-snake-fangs',
+          title: 'Venom Apparatus & Types of Fangs',
+          tag: 'Short Note - 5M',
+          points: [
+            {
+              text: '**Venom Glands:** Pair of modified **superior labial (parotid) salivary glands** behind eyes; duct opens at the base of the fang. Venom is **neurotoxic** (Cobra, Krait, Sea snake) or **hemotoxic/vasculotoxic** (Vipers).',
+            },
+            {
+              text: '**1. Solenoglyphous:** Single pair of **long, hollow, movable/foldable fangs** on short rotatable maxilla (e.g., **Vipers** — *Vipera*, *Crotalus*).',
+            },
+            {
+              text: '**2. Proteroglyphous:** Short, **permanently erect, grooved/tubular fangs** at the **anterior** end of maxilla (e.g., **Cobra, Krait, Sea Snakes**).',
+            },
+            {
+              text: '**3. Opisthoglyphous:** Enlarged grooved fangs at the **posterior** end of maxilla (mildly venomous rear-fanged colubrids, e.g., *Dryophis*, *Boiga*).',
+            },
+            {
+              text: '**4. Aglyphous:** All teeth solid, uniform, ungrooved; **no fangs** (Non-poisonous snakes, e.g., *Python*, *Ptyas*).',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'u3-neoteny',
+      title: '3. Neoteny and Paedogenesis (Axolotl Larva)',
+      examTags: ['Short Note - 5M', 'Long Answer - 15M'],
+      summary:
+        'Retention of larval characters into sexual maturity, exemplified by the Axolotl larva of *Ambystoma tigrinum*, and its hormonal & environmental regulation.',
+      pointers: [
+        {
+          id: 'u3-neoteny-def',
+          title: 'Definitions & Types of Neoteny (Kollmann, 1884)',
+          points: [
+            {
+              text: '**Neoteny:** Retention of **larval/juvenile somatic characters** beyond the normal period of metamorphosis (slowing of somatic development relative to reproductive development).',
+            },
+            {
+              text: '**Paedogenesis:** Attainment of **sexual maturity and reproduction in the larval stage** itself (e.g., **Axolotl larva** of *Ambystoma tigrinum* reproduces while retaining external gills and tail fin).',
+            },
+            {
+              text: '**1. Partial Neoteny:** Temporary delay in metamorphosis due to harsh winter or drought (e.g., *Rana* tadpoles wintering before metamorphosing).',
+            },
+            {
+              text: '**2. Intermediate Neoteny:** Larva reproduces sexually (**paedogenesis**) but **can metamorphose** into adult if treated with **thyroxine** or iodine (e.g., **Axolotl larva** of *Ambystoma*).',
+            },
+            {
+              text: '**3. Total (Obligate) Neoteny:** Permanent retention of larval gills throughout life; **never metamorphoses** even with thyroxine due to tissue insensitivity (e.g., *Necturus*, *Proteus*, *Siren*).',
+            },
+          ],
+        },
+        {
+          id: 'u3-neoteny-factors',
+          title: 'Hormonal & Environmental Factors',
+          points: [
+            {
+              text: '**Hormonal Cause:** **Hypothyroidism** — insufficient **thyroxine (T4/T3)** secretion from thyroid gland, or failure of hypothalamus/pituitary (**TSH**) to stimulate thyroid.',
+            },
+            {
+              text: '**Environmental Factors:** **Iodine deficiency** in mountain lakes (Lake Xochimilco, Mexico), **low water temperature** (suppresses thyroid), and abundant aquatic food making terrestrial migration disadvantageous.',
+            },
+            {
+              text: '**Evolutionary Significance:** Basis of **Garstang’s Paedomorphosis theory** for vertebrate origin from ascidian tadpole.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'u3-migration',
+      title: '4. Migration in Birds',
+      examTags: ['Long Answer - 15M', 'Short Note - 5M'],
+      summary:
+        'Regular seasonal two-way movement of birds between breeding and wintering grounds, navigation cues, and adaptive significance.',
+      pointers: [
+        {
+          id: 'u3-mig-types',
+          title: 'Types & Causes of Bird Migration',
+          points: [
+            {
+              text: '**Types:** **Latitudinal** (North–South, e.g., Arctic Tern *Sterna paradisaea* — 35,000+ km/yr, Siberian Crane to Bharatpur), **Altitudinal** (mountain slopes to valleys in winter), **Longitudinal** (East–West), and **Vagrant/Irregular**.',
+            },
+            {
+              text: '**Proximate Causes (Triggers):** **Photoperiod** (day-length changes detected by hypothalamus → **pituitary gonadotropins** → gonadal maturation + **premigratory fat deposition** / *Zugunruhe* restlessness).',
+            },
+            {
+              text: '**Ultimate Causes:** Scarcity of food, extreme cold, and reduced daylight hours for foraging in winter.',
+            },
+          ],
+        },
+        {
+          id: 'u3-mig-nav',
+          title: 'Navigation Mechanisms & Significance',
+          points: [
+            {
+              text: '**Navigation Cues:** **Sun compass** (diurnal migrants), **Star/Celestial compass** (nocturnal migrants), **Geomagnetic field** (cryptochrome/magnetite receptors), **Topographical landmarks** (rivers, coastlines), and **Olfactory cues**.',
+            },
+            {
+              text: '**Significance:** Ensures **continuous food supply**, **favourable breeding climate**, **longer daylight hours** for feeding chicks, and reduces interspecific competition.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'u3-dentition',
+      title: '5. Dentition in Mammals',
+      examTags: ['Long Answer - 15M', 'Short Note - 5M'],
+      summary:
+        'Attachment, succession, and crown specialization of mammalian teeth, plus standard dental formulas.',
+      pointers: [
+        {
+          id: 'u3-dent-types',
+          title: 'Classification of Mammalian Teeth',
+          points: [
+            {
+              text: '**Morphology:** **Heterodont** (4 distinct types: Incisors, Canines, Premolars, Molars) in most mammals; **Homodont** in toothed whales (*Delphinus*) & armadillos.',
+            },
+            {
+              text: '**Attachment:** **Thecodont** (roots firmly embedded in bony **alveolar sockets** of jawbones).',
+            },
+            {
+              text: '**Succession:** **Diphyodont** (two sets: deciduous/milk teeth replaced by permanent teeth); **Monophyodont** in marsupials/toothed whales; **Polyphyodont** in lower vertebrates.',
+            },
+            {
+              text: '**Cusp Patterns (Cheek Teeth):** **Bunodont** (rounded cusps — Human, Pig), **Secodont** (cutting carnassials — Dog, Cat), **Selenodont** (crescentic ridges — Cow, Deer), **Lophodont** (transverse ridges — Elephant, Horse).',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  mindMaps: [
+    {
+      id: 'mm-pisces',
+      tabLabel: 'Pisces',
+      title: 'Classification of Superclass Pisces',
+      root: {
+        id: 'p-root',
+        label: 'Superclass Pisces',
+        note: 'Aquatic, gills, fins, 2-chambered venous heart',
+        children: [
+          {
+            id: 'p-chon',
+            label: 'Class Chondrichthyes',
+            note: 'Cartilaginous, placoid scales, no operculum',
+            children: [
+              { id: 'p-sel', label: 'Order Selachii', note: 'Sharks (*Scoliodon*, *Sphyrna*)' },
+              { id: 'p-bat', label: 'Order Batoidei', note: 'Rays & Skates (*Torpedo*, *Trygon*)' },
+              { id: 'p-chi', label: 'Order Chimaeriformes', note: 'Ratfish (*Chimaera*)' },
+            ],
+          },
+          {
+            id: 'p-ost',
+            label: 'Class Osteichthyes',
+            note: 'Bony, operculum, swim bladder, cycloid/ctenoid scales',
+            children: [
+              { id: 'p-acip', label: 'Order Acipenseriformes', note: 'Sturgeon (*Acipenser*)' },
+              { id: 'p-cyp', label: 'Order Cypriniformes', note: 'Carps & Catfish (*Labeo*, *Clarias*)' },
+              { id: 'p-ang', label: 'Order Anguilliformes', note: 'Eels (*Anguilla*)' },
+              { id: 'p-syn', label: 'Order Syngnathiformes', note: 'Sea horse (*Hippocampus*)' },
+              { id: 'p-perc', label: 'Order Perciformes', note: 'Perches (*Anabas*, *Channa*)' },
+              { id: 'p-dip', label: 'Order Dipnoi', note: 'Lungfishes (*Protopterus*, *Neoceratodus*)' },
+            ],
+          },
+        ],
+      },
+    },
+    {
+      id: 'mm-amphibia',
+      tabLabel: 'Amphibia',
+      title: 'Classification of Class Amphibia',
+      root: {
+        id: 'a-root',
+        label: 'Class Amphibia (Lissamphibia)',
+        note: 'Moist glandular skin, 3-chambered heart, dicondylic skull',
+        children: [
+          { id: 'a-apo', label: 'Order Gymnophiona (Apoda)', note: 'Limbless burrowing (*Ichthyophis*)' },
+          { id: 'a-uro', label: 'Order Urodela (Caudata)', note: 'Tailed (*Salamandra*, *Ambystoma*, *Necturus*)' },
+          { id: 'a-anu', label: 'Order Anura (Salientia)', note: 'Tailless (*Rana*, *Bufo*, *Hyla*)' },
+        ],
+      },
+    },
+    {
+      id: 'mm-reptilia',
+      tabLabel: 'Reptilia',
+      title: 'Classification of Class Reptilia',
+      root: {
+        id: 'r-root',
+        label: 'Class Reptilia',
+        note: 'Epidermal scales, cleidoic egg, monocondylic skull',
+        children: [
+          { id: 'r-che', label: 'Order Chelonia', note: 'Carapace & Plastron (*Testudo*, *Chelone*)' },
+          { id: 'r-rhy', label: 'Order Rhynchocephalia', note: '3rd parietal eye (*Sphenodon*)' },
+          {
+            id: 'r-squ',
+            label: 'Order Squamata',
+            note: 'Movable quadrate, ecdysis',
+            children: [
+              { id: 'r-lac', label: 'Suborder Lacertilia', note: 'Lizards (*Calotes*, *Varanus*)' },
+              { id: 'r-oph', label: 'Suborder Ophidia', note: 'Snakes (*Naja*, *Vipera*, *Python*)' },
+            ],
+          },
+          { id: 'r-cro', label: 'Order Crocodilia', note: '4-chambered heart, thecodont (*Crocodylus*, *Gavialis*)' },
+        ],
+      },
+    },
+    {
+      id: 'mm-aves',
+      tabLabel: 'Aves',
+      title: 'Classification of Class Aves',
+      root: {
+        id: 'av-root',
+        label: 'Class Aves',
+        note: 'Feathers, pneumatic bones, 4-chambered heart, air sacs',
+        children: [
+          { id: 'av-rat', label: 'Palaeognathae (Ratitae)', note: 'Flightless, keel-less sternum (*Struthio*, *Apteryx*)' },
+          {
+            id: 'av-car',
+            label: 'Neognathae (Carinatae)',
+            note: 'Flying birds with keeled sternum',
+            children: [
+              { id: 'av-col', label: 'Columbiformes', note: '*Columba* (Pigeon)' },
+              { id: 'av-psi', label: 'Psittaciformes', note: '*Psittacula* (Parrot)' },
+              { id: 'av-gal', label: 'Galliformes', note: '*Pavo* (Peacock)' },
+              { id: 'av-pas', label: 'Passeriformes', note: '*Passer*, *Corvus*' },
+            ],
+          },
+        ],
+      },
+    },
+    {
+      id: 'mm-mammalia',
+      tabLabel: 'Mammalia',
+      title: 'Classification of Class Mammalia',
+      root: {
+        id: 'm-root',
+        label: 'Class Mammalia',
+        note: 'Hair, mammary glands, diaphragm, enucleated RBCs',
+        children: [
+          { id: 'm-pro', label: 'Prototheria (Monotremata)', note: 'Egg-laying (*Ornithorhynchus*, *Tachyglossus*)' },
+          { id: 'm-met', label: 'Metatheria (Marsupialia)', note: 'Pouched (*Macropus*, *Didelphis*)' },
+          {
+            id: 'm-eut',
+            label: 'Eutheria (Placentalia)',
+            note: 'True chorioallantoic placenta',
+            children: [
+              { id: 'm-chi', label: 'Chiroptera', note: 'Bats (*Pteropus*)' },
+              { id: 'm-rod', label: 'Rodentia & Lagomorpha', note: '*Rattus*, *Oryctolagus*' },
+              { id: 'm-car', label: 'Carnivora', note: '*Panthera*, *Canis*' },
+              { id: 'm-ung', label: 'Perissodactyla & Artiodactyla', note: '*Equus*, *Bos*' },
+              { id: 'm-pri', label: 'Primates & Proboscidea', note: '*Homo*, *Elephas*' },
+            ],
+          },
+        ],
+      },
+    },
+  ],
+  walkthroughs: [
+    {
+      id: 'wt-snake-bite',
+      title: 'Step-by-Step: Biting Mechanism of a Poisonous Snake (Viper)',
+      subtitle: 'Kinetic streptostylic skull mechanics & muscular venom injection',
+      steps: [
+        {
+          shortLabel: 'Mouth Opening',
+          title: 'Contraction of Digastric Muscle',
+          badge: 'Step 1 · Initiation',
+          visualNote: 'The **digastric muscle** contracts, pulling the posterior end of the lower jaw up and dropping the anterior mandible downward to open the mouth widely.',
+          points: [
+            'Lower jaw rotates downward around the **quadrate-articular joint**.',
+            'Prepares the upper jaw kinetic chain for forward rotation.',
+          ],
+        },
+        {
+          shortLabel: 'Fang Erection',
+          title: 'Protractor Pterygoidei Pushes Palatal Chain Forward',
+          badge: 'Step 2 · Skull Kinetics',
+          visualNote: 'The **quadrate** swings forward, pushing the **pterygoid**, **ectopterygoid**, and **palatine** anteriorly; this rotates the **maxilla** by 90°!',
+          points: [
+            'In **Solenoglyphous** vipers, the horizontally folded **fangs snap upright (erect)** perpendicular to the upper jaw.',
+            'Simultaneously, the **supratemporal** and **squamosal** provide flexible cranial kinesis.',
+          ],
+        },
+        {
+          shortLabel: 'Strike & Penetration',
+          title: 'Forward Lunge & Fang Piercing',
+          badge: 'Step 3 · Strike',
+          visualNote: 'Snake lunges forward with jaws wide open (~180°); **erect hollow fangs** pierce deep into the prey’s tissue.',
+          points: [
+            'Backward-curved palatine/pterygoid teeth help grip the prey.',
+          ],
+        },
+        {
+          shortLabel: 'Venom Injection',
+          title: 'Temporal & Masseter Muscles Squeeze Venom Gland',
+          badge: 'Step 4 · Envenomation',
+          visualNote: 'Contraction of **anterior temporalis / masseter muscles** (compressor glandulae) squeezes the **poison gland**, forcing venom through the **venom duct** and out the **fang tip**.',
+          points: [
+            'Works like a **hypodermic syringe** injecting neurotoxic or hemotoxic venom.',
+          ],
+        },
+        {
+          shortLabel: 'Retraction',
+          title: 'Jaw Closure & Fang Folding',
+          badge: 'Step 5 · Reset',
+          visualNote: '**Retractor pterygoidei** and **temporalis** pull the pterygoid-maxilla chain backward, folding the fangs back into the **gingival sheath** as the mouth closes.',
+          points: [
+            'Prey is released (vipers) or held until paralyzed, then swallowed whole.',
+          ],
+        },
+      ],
+    },
+  ],
+  mnemonics: [
+    {
+      id: 'mn-u3-reptilia',
+      title: '4 Living Orders of Reptilia',
+      trick: '**C**rocodiles **R**emain **S**caly **C**reatures',
+      explanation: 'Four living reptilian orders:',
+      breakdown: [
+        { key: 'C', value: '**Chelonia** (Turtles & Tortoises)' },
+        { key: 'R', value: '**Rhynchocephalia** (*Sphenodon* / Tuatara)' },
+        { key: 'S', value: '**Squamata** (Lizards & Snakes)' },
+        { key: 'C', value: '**Crocodilia** (Crocodiles, Gharial, Alligator)' },
+      ],
+    },
+    {
+      id: 'mn-u3-snakes',
+      title: 'Snake Scale Identification Hack',
+      trick: '**C**obra = **3**rd Supralabial; **K**rait = **4**th Infralabial + **H**exagonal Dorsals; **V**iper = **V**-mark + **T**riangular Head',
+      explanation: 'Fastest way to identify India’s Big Four venomous snakes in practicals & theory:',
+      breakdown: [
+        { key: 'Cobra', value: '**3rd supralabial** touches eye & nostril + **Hood**' },
+        { key: 'Krait', value: '**Hexagonal** mid-dorsal scales + **4th infralabial** largest' },
+        { key: 'Viper', value: '**Triangular** head with small scales + **Loreal pit** (pit vipers)' },
+      ],
+    },
+  ],
+  flashcards: [
+    {
+      id: 'u3-fc1',
+      tag: 'Snakes',
+      question: 'Which type of fangs are found in Vipers, and how do they differ from Cobra fangs?',
+      answer: 'Vipers have **Solenoglyphous** fangs (long, hollow, **foldable** on rotatable maxilla). Cobras have **Proteroglyphous** fangs (short, **permanently erect**, anterior).',
+    },
+    {
+      id: 'u3-fc2',
+      tag: 'Neoteny',
+      question: 'Which hormone induces metamorphosis in the Axolotl larva of *Ambystoma*?',
+      answer: '**Thyroxine (T4)** (or iodine supplementation) induces the Axolotl larva to lose its external gills and metamorphose into an adult salamander.',
+    },
+    {
+      id: 'u3-fc3',
+      tag: 'Reptilia',
+      question: 'Which living reptile has a 4-chambered heart and thecodont dentition?',
+      answer: 'Members of Order **Crocodilia** (*Crocodylus*, *Gavialis*, *Alligator*).',
+    },
+    {
+      id: 'u3-fc4',
+      tag: 'Dentition',
+      question: 'What is a diastema, and which mammal exhibits it prominently?',
+      answer: 'A **diastema** is a toothless gap between incisors and premolars due to the **absence of canines**, prominently seen in **Rabbit** (*Oryctolagus*, I 2/1, C 0/0, PM 3/2, M 3/3).',
+    },
+    {
+      id: 'u3-fc5',
+      tag: 'Bird Migration',
+      question: 'What is *Zugunruhe* in migratory birds?',
+      answer: 'Premigratory **nocturnal restlessness** triggered by **photoperiod-induced** hormonal changes and fat deposition prior to migration.',
+    },
+  ],
+};
+
+export default unit3;

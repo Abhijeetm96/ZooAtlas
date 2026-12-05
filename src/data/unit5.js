@@ -1,0 +1,345 @@
+export const unit5 = {
+  id: 'unit-5',
+  number: 5,
+  shortTitle: 'Comparative Digestive System',
+  title: 'UNIT V: Comparative Anatomy — Digestive System',
+  subtitle:
+    'Evolutionary trends in the vertebrate Alimentary Canal (buccal cavity, pharynx, oesophagus, bird & ruminant stomach modifications, intestine, cloaca), digestive glands & dentition.',
+  lectures: 8,
+  topics: [
+    {
+      id: 'u5-alimentary',
+      title: '1. Comparative Anatomy of the Alimentary Canal',
+      examTags: ['Long Answer - 15M', 'Diagram Important'],
+      summary:
+        'Regional specialization of the gut from fishes to mammals, highlighting adaptive stomach modifications in birds and ruminants.',
+      pointers: [
+        {
+          id: 'u5-buccal',
+          title: 'Buccal Cavity, Tongue & Pharynx',
+          points: [
+            {
+              text: '**Pisces:** Non-muscular, non-protrusible **primary tongue** supported by hyoid; pharynx perforated by **gill slits** (respiratory + feeding).',
+            },
+            {
+              text: '**Amphibia:** **Protrusible sticky tongue** attached anteriorly in frogs/toads for insect capture; **choanae** (internal nares) open into buccal roof.',
+            },
+            {
+              text: '**Reptilia:** Bifid sensory tongue in snakes/monitor lizards; **sticky projectile tongue** in *Chamaeleon*; **false palate** starts in crocodilians.',
+            },
+            {
+              text: '**Aves:** Toothless **horny beak (rhamphotheca)**; pointed horny tongue; **palatal folds**; pharynx short without gill slits.',
+            },
+            {
+              text: '**Mammalia:** **Secondary hard & soft palate** completely separates nasal passage from buccal cavity (allows **simultaneous chewing & breathing**); muscular mobile tongue with **taste papillae**.',
+            },
+          ],
+        },
+        {
+          id: 'u5-oesophagus-stomach',
+          title: 'Oesophagus & Stomach Modifications (Bird & Ruminant)',
+          tag: 'Long Answer - 15M',
+          points: [
+            {
+              text: '**Oesophagus:** Short & wide in fishes/amphibians; long & muscular in reptiles/birds/mammals. In **Aves** (grain-eating birds like pigeon), lower oesophagus dilates into a thin-walled **Crop** for **food storage, softening**, and secretion of **pigeon’s milk** (under **prolactin**).',
+            },
+            {
+              text: '**Bird Stomach (2-Chambered):**',
+              subpoints: [
+                '**1. Proventriculus (Glandular stomach):** Anterior, thick-walled; secretes **HCl & pepsin** (chemical digestion).',
+                '**2. Gizzard / Ventriculus (Muscular stomach):** Posterior, thick-walled with tough **koilin** lining & swallowed **grit/stones**; mechanically **grinds** seeds (replaces teeth!).',
+              ],
+            },
+            {
+              text: '**Ruminant Stomach (4-Chambered — Cow, Sheep, Deer):** Adapted for **cellulose fermentation**:',
+              subpoints: [
+                '**1. Rumen (Paunch):** Largest chamber; houses **symbiotic cellulolytic bacteria & ciliates**; food formed into **cud** for regurgitation & rumination.',
+                '**2. Reticulum (Honeycomb):** Smallest; inner wall has hexagonal honeycomb folds; traps foreign metal/stones and returns cud to mouth.',
+                '**3. Omasum (Psalterium):** Book-like muscular folds (**laminae**); absorbs **water & bicarbonates** (absent in camels/chevrotains — 3-chambered).',
+                '**4. Abomasum (True/Rennet Stomach):** Only **glandular** chamber; secretes **HCl, pepsin, rennin** for enzymatic digestion.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'u5-intestine-cloaca',
+          title: 'Intestine, Caecum & Cloaca / Rectum',
+          points: [
+            {
+              text: '**Pisces:** Short intestine; **Chondrichthyes** (*Scoliodon*) possess an internal **spiral valve (scroll valve)** to increase absorptive surface area; **pyloric caeca** in teleosts.',
+            },
+            {
+              text: '**Tetrapods:** Differentiated into **small intestine** (duodenum, jejunum, ileum — longest in herbivores) and **large intestine** (colon + rectum). **Ileocaecal caecum** is huge in **herbivores** (rabbit, horse) for cellulose fermentation; **paired rectal caeca** in birds.',
+            },
+            {
+              text: '**Cloaca:** Common chamber receiving gut, urinary, and genital ducts in **Chondrichthyes, Amphibia, Reptilia, Aves, and Prototheria** (absent in **Eutherian mammals**, which have separate **anus** and **urinogenital aperture**).',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'u5-glands-dentition',
+      title: '2. Associated Digestive Glands & Comparative Dentition',
+      examTags: ['Short Note - 5M'],
+      summary:
+        'Evolution of salivary glands, liver, pancreas, and tooth attachment/succession across vertebrate classes.',
+      pointers: [
+        {
+          id: 'u5-glands',
+          title: 'Salivary Glands, Liver & Pancreas',
+          points: [
+            {
+              text: '**Salivary (Oral) Glands:** **Absent in fishes** (mucous cells only); **intermaxillary gland** in frogs; **labial/poison glands** in snakes; well-developed **parotid, submandibular, sublingual** glands in **mammals** secreting **salivary amylase (ptyalin)**.',
+            },
+            {
+              text: '**Liver:** Largest digestive gland across all vertebrates; **2-lobed** in *Scoliodon*/birds, **3-lobed** in frog, **multilobed** in mammals. **Gall bladder** present in most, but **absent in Pigeon (*Columba*), Horse, Whale, and Rat**.',
+            },
+            {
+              text: '**Pancreas:** Dual exocrine (digestive enzymes) & endocrine (**Islets of Langerhans**); compact in higher vertebrates, diffuse in some teleosts.',
+            },
+          ],
+        },
+        {
+          id: 'u5-comp-dentition',
+          title: 'Comparative Dentition Across Vertebrates',
+          points: [
+            {
+              text: '**Pisces & Amphibia:** **Homodont, Polyphyodont, Acrodont** (attached to jaw rim); vomerine teeth in frog; absent in toads (*Bufo*) & sturgeons.',
+            },
+            {
+              text: '**Reptilia:** **Homodont, Polyphyodont**; **Acrodont** (*Calotes*), **Pleurodont** (attached to inner jaw shelf — lizards/snakes), or **Thecodont** (**Crocodiles**); absent in **Turtles** (horny beak).',
+            },
+            {
+              text: '**Aves:** **Absent in all modern birds** (present in extinct *Archaeopteryx* & *Hesperornis*); replaced functionally by **beak + gizzard**.',
+            },
+            {
+              text: '**Mammalia:** **Heterodont, Diphyodont, Thecodont** (specialized for herbivory, carnivory, or omnivory).',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  comparativeTables: [
+    {
+      id: 'u5-comp-digestive',
+      title: 'Comparative Digestive System Across Vertebrates',
+      subtitle: 'Key structural & glandular differences from Pisces to Mammalia',
+      columns: [
+        { key: 'pisces', label: 'Pisces' },
+        { key: 'amphibia', label: 'Amphibia' },
+        { key: 'reptilia', label: 'Reptilia' },
+        { key: 'aves', label: 'Aves' },
+        { key: 'mammalia', label: 'Mammalia' },
+      ],
+      rows: [
+        {
+          feature: 'Oral / Salivary Glands',
+          values: {
+            pisces: 'Absent (mucous cells only)',
+            amphibia: 'Intermaxillary mucous gland',
+            reptilia: 'Labial, sublingual; **venom gland** in snakes',
+            aves: 'Sublingual glands (mucus)',
+            mammalia: '**Parotid, Submandibular, Sublingual** (amylase)',
+          },
+        },
+        {
+          feature: 'Dentition',
+          values: {
+            pisces: 'Homodont, Acrodont, Polyphyodont',
+            amphibia: 'Homodont, Acrodont, Polyphyodont (absent in *Bufo*)',
+            reptilia: 'Acrodont / Pleurodont / **Thecodont** (Crocodiles); absent in turtles',
+            aves: '**Absent** (horny beak)',
+            mammalia: '**Heterodont, Thecodont, Diphyodont**',
+          },
+        },
+        {
+          feature: 'Stomach Specialization',
+          values: {
+            pisces: 'J-shaped / absent in some cyprinids',
+            amphibia: 'Simple tubular/saccular',
+            reptilia: 'Simple tubular; thick muscular in crocodiles',
+            aves: '**Proventriculus** (glandular) + **Gizzard** (grinding)',
+            mammalia: 'Simple (carnivores) or **4-chambered Ruminant**',
+          },
+        },
+        {
+          feature: 'Intestine & Caecum',
+          values: {
+            pisces: 'Short; **Spiral valve** in sharks; pyloric caeca in teleosts',
+            amphibia: 'Coiled; short rectum',
+            reptilia: 'Coiled; small caecum in herbivores',
+            aves: 'Coiled; **paired rectal caeca**',
+            mammalia: 'Long; large **ileocaecal caecum** in herbivores',
+          },
+        },
+        {
+          feature: 'Cloaca',
+          values: {
+            pisces: 'Present in Chondrichthyes; absent in Teleosts',
+            amphibia: 'Present',
+            reptilia: 'Present',
+            aves: 'Present (3-chambered)',
+            mammalia: 'Present in Prototheria; **Absent in Eutheria** (separate anus)',
+          },
+        },
+      ],
+    },
+  ],
+  diagrams: [
+    {
+      id: 'diag-bird-ruminant',
+      title: 'Bird Digestive Tract vs. Ruminant 4-Chambered Stomach',
+      tabLabel: 'Bird vs. Ruminant Gut',
+      subtitle: 'Click pins 1–7 to inspect specialized chambers for mechanical grinding & cellulose fermentation',
+      viewBox: '0 0 820 350',
+      svgElements: [
+        // Divider
+        { tag: 'line', x1: '400', y1: '20', x2: '400', y2: '330', stroke: '#CBD5E1', strokeWidth: '2', strokeDasharray: '6 4' },
+        { tag: 'text', x: '200', y: '34', textAnchor: 'middle', fill: '#0F766E', fontSize: '14', fontWeight: 'bold', children: 'AVIAN DIGESTIVE TRACT (PIGEON)' },
+        { tag: 'text', x: '610', y: '34', textAnchor: 'middle', fill: '#B45309', fontSize: '14', fontWeight: 'bold', children: 'RUMINANT STOMACH (COW)' },
+        // Bird: Oesophagus -> Crop -> Proventriculus -> Gizzard -> Intestine
+        { tag: 'path', d: 'M 190 55 L 190 140', stroke: '#64748B', strokeWidth: '14', strokeLinecap: 'round' },
+        { tag: 'ellipse', cx: '145', cy: '115', rx: '42', ry: '30', fill: '#FDE68A', stroke: '#D97706', strokeWidth: '2.5' },
+        { tag: 'ellipse', cx: '195', cy: '175', rx: '22', ry: '28', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2.5' },
+        { tag: 'ellipse', cx: '200', cy: '240', rx: '38', ry: '32', fill: '#FCA5A5', stroke: '#B91C1C', strokeWidth: '3' },
+        { tag: 'path', d: 'M 225 260 Q 280 285 250 315', fill: 'none', stroke: '#0F766E', strokeWidth: '10', strokeLinecap: 'round' },
+        // Ruminant: Oesophagus -> Rumen -> Reticulum -> Omasum -> Abomasum
+        { tag: 'path', d: 'M 470 75 L 545 105', stroke: '#64748B', strokeWidth: '12', strokeLinecap: 'round' },
+        // Rumen
+        { tag: 'ellipse', cx: '620', cy: '130', rx: '95', ry: '65', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2.5' },
+        // Reticulum
+        { tag: 'ellipse', cx: '520', cy: '175', rx: '36', ry: '32', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2.5' },
+        // Omasum
+        { tag: 'ellipse', cx: '585', cy: '235', rx: '38', ry: '30', fill: '#BAE6FD', stroke: '#0369A1', strokeWidth: '2.5' },
+        // Abomasum
+        { tag: 'path', d: 'M 620 245 Q 695 230 715 280 Q 675 315 625 285 Z', fill: '#FECDD3', stroke: '#BE123C', strokeWidth: '2.5' },
+      ],
+      hotspots: [
+        {
+          id: 'br-crop',
+          x: 145,
+          y: 115,
+          label: 'Bird Crop',
+          structure: 'Crop (Oesophageal Dilatation)',
+          functionText: 'Stores and softens swallowed grains; in pigeons, secretes nutritive **pigeon’s milk** under **prolactin** control.',
+          examRelevance: 'Adaptation for rapid feeding & chick nourishment.',
+        },
+        {
+          id: 'br-proven',
+          x: 195,
+          y: 175,
+          label: 'Proventriculus',
+          structure: 'Proventriculus (Glandular Stomach)',
+          functionText: 'Anterior stomach chamber secreting **gastric juice (HCl + pepsin)** for chemical digestion.',
+          examRelevance: 'Distinguish from mechanical gizzard.',
+        },
+        {
+          id: 'br-gizzard',
+          x: 200,
+          y: 240,
+          label: 'Gizzard',
+          structure: 'Gizzard / Ventriculus (Muscular Stomach)',
+          functionText: 'Thick muscular walls lined by tough **koilin**; uses swallowed **grit/pebbles** to crush seeds.',
+          examRelevance: 'Functionally **replaces teeth** in birds.',
+        },
+        {
+          id: 'ru-rumen',
+          x: 625,
+          y: 125,
+          label: 'Rumen',
+          structure: 'Rumen (Paunch — Chamber 1)',
+          functionText: 'Largest fermentation vat containing **symbiotic bacteria & protozoa** that digest **cellulose** using cellulase.',
+          examRelevance: 'Site of cud formation.',
+        },
+        {
+          id: 'ru-reticulum',
+          x: 520,
+          y: 175,
+          label: 'Reticulum',
+          structure: 'Reticulum (Honeycomb — Chamber 2)',
+          functionText: 'Honeycomb-lined chamber that traps heavy foreign objects and **regurgitates cud** back to mouth.',
+          examRelevance: 'Known as "honeycomb stomach".',
+        },
+        {
+          id: 'ru-omasum',
+          x: 585,
+          y: 235,
+          label: 'Omasum',
+          structure: 'Omasum (Psalterium — Chamber 3)',
+          functionText: 'Contains leaf-like muscular **laminae**; absorbs **excess water** and volatile fatty acids.',
+          examRelevance: 'Absent in **camels** (3-chambered stomach).',
+        },
+        {
+          id: 'ru-abomasum',
+          x: 670,
+          y: 275,
+          label: 'Abomasum',
+          structure: 'Abomasum (True Stomach — Chamber 4)',
+          functionText: 'Only **glandular** chamber; secretes **HCl, pepsin, and rennin** to digest microbial protein & food.',
+          examRelevance: 'Homologous to the simple stomach of non-ruminants.',
+        },
+      ],
+    },
+  ],
+  mnemonics: [
+    {
+      id: 'mn-u5-ruminant',
+      title: '4 Chambers of Ruminant Stomach (In Order)',
+      trick: '**R**abbits **R**un **O**ver **A**nts',
+      explanation: 'Exact anatomical sequence from oesophagus to duodenum:',
+      breakdown: [
+        { key: 'R', value: '**Rumen** (largest; bacterial cellulose fermentation)' },
+        { key: 'R', value: '**Reticulum** (honeycomb; sends cud back to mouth)' },
+        { key: 'O', value: '**Omasum** (water absorption; absent in camel)' },
+        { key: 'A', value: '**Abomasum** (true glandular stomach)' },
+      ],
+    },
+    {
+      id: 'mn-u5-bird',
+      title: 'Bird Digestive Specializations',
+      trick: '**C**hicks **P**refer **G**rinding: **C**rop (stores) → **P**roventriculus (chemical) → **G**izzard (grinds)',
+      explanation: 'Remember the division of labour in the avian foregut:',
+      breakdown: [
+        { key: 'Crop', value: 'Oesophageal pouch — **storage** & **pigeon’s milk**' },
+        { key: 'Proventriculus', value: '**Glandular** stomach (HCl + enzymes)' },
+        { key: 'Gizzard', value: '**Muscular** grinder with **koilin** & grit' },
+      ],
+    },
+  ],
+  flashcards: [
+    {
+      id: 'u5-fc1',
+      tag: 'Stomach',
+      question: 'Which chamber of the ruminant stomach is the "true glandular stomach" and which is absent in camels?',
+      answer: '**Abomasum** is the true glandular stomach; **Omasum** is absent in camels.',
+    },
+    {
+      id: 'u5-fc2',
+      tag: 'Pisces',
+      question: 'What is the function of the Spiral (Scroll) Valve in *Scoliodon*?',
+      answer: 'Increases the **absorptive surface area** of the short intestine and slows food passage.',
+    },
+    {
+      id: 'u5-fc3',
+      tag: 'Aves',
+      question: 'What is "pigeon’s milk" and which hormone stimulates its secretion?',
+      answer: 'A cheesy, nutrient-rich secretion of the **crop** epithelium in pigeons/doves, stimulated by **Prolactin**.',
+    },
+    {
+      id: 'u5-fc4',
+      tag: 'Glands',
+      question: 'Name three vertebrates in which the Gall Bladder is naturally absent.',
+      answer: '**Pigeon (*Columba*)**, **Horse (*Equus*)**, and **Rat (*Rattus*)** (also Whale & Lamprey).',
+    },
+    {
+      id: 'u5-fc5',
+      tag: 'Dentition',
+      question: 'Differentiate between Acrodont, Pleurodont, and Thecodont teeth attachment.',
+      answer: '**Acrodont:** fused to jaw crest (fishes, *Calotes*). **Pleurodont:** attached to inner side of jaw (lizards, snakes). **Thecodont:** rooted in bony sockets (crocodiles, mammals).',
+    },
+  ],
+};
+
+export default unit5;

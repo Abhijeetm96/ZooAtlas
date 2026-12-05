@@ -1,0 +1,368 @@
+export const unit4 = {
+  id: 'unit-4',
+  number: 4,
+  shortTitle: 'Integumentary & Skeletal System',
+  title: 'UNIT IV: Comparative Anatomy — Integumentary & Skeletal System',
+  subtitle:
+    'Epidermal and dermal derivatives across vertebrates (scales, feathers, hair, horns, glands), Jaw Suspensorium types, and evolutionary fate of the 7 Visceral Arches.',
+  lectures: 8,
+  topics: [
+    {
+      id: 'u4-integument',
+      title: '1. Comparative Anatomy of the Integumentary System',
+      examTags: ['Long Answer - 15M', 'Short Note - 5M'],
+      summary:
+        'Structure of vertebrate skin (ectodermal epidermis + mesodermal dermis) and evolutionary radiation of epidermal & dermal derivatives.',
+      pointers: [
+        {
+          id: 'u4-skin-basic',
+          title: 'General Plan & Functions of Vertebrate Skin',
+          points: [
+            {
+              text: '**Epidermis (Ectodermal):** Stratified epithelium; inner **stratum germinativum (Malpighian layer)** actively divides; outer **stratum corneum** (keratinized dead cells, thick in terrestrial tetrapods).',
+            },
+            {
+              text: '**Dermis (Mesodermal):** Thick connective tissue containing collagen/elastic fibres, blood vessels, nerves, **chromatophores** (pigment cells), smooth muscles, and fat.',
+            },
+            {
+              text: '**Functions:** Mechanical protection, **osmoregulation & waterproofing**, **thermoregulation** (sweat glands, hair, feathers), **cutaneous respiration** (Amphibia), and **sensory reception**.',
+            },
+          ],
+        },
+        {
+          id: 'u4-epidermal-deriv',
+          title: 'Epidermal Derivatives (Keratinized Structures & Glands)',
+          points: [
+            {
+              text: '**1. Epidermal Glands:** Unicellular **mucous glands** (fishes/amphibians); multicellular **poison/parotoid glands** (*Bufo*), **uropygial/preen gland** (birds, at tail base); **mammalian glands** — **sebaceous** (oil), **sudoriferous** (sweat), **mammary** (modified sweat/apocrine), **scent**.',
+            },
+            {
+              text: '**2. Epidermal Scales & Scutes:** Cornified **stratum corneum** thickenings in **Reptiles** (shed by ecdysis in snakes/lizards; scutes on turtle carapace & crocodile), **Birds** (on tarsometatarsus/feet), and **Mammals** (pangolin *Manis*, rat tail).',
+            },
+            {
+              text: '**3. Feathers (Aves):** Modified reptilian epidermal scales made of **β-keratin**; types: **Contour/Quill feathers** (flight), **Down feathers (Plumulae)** (insulation), **Filoplumes** (sensory).',
+            },
+            {
+              text: '**4. Hair (Mammalia):** Characteristic **α-keratin** filaments growing from epidermal **hair follicles** with **arrector pili** muscle.',
+            },
+            {
+              text: '**5. Claws, Nails & Hooves:** Digital tips — **Claws** (reptiles, birds, carnivores: dorsal unguis + ventral subunguis); **Nails** (primates: flat unguis, reduced subunguis); **Hooves** (ungulates: thick cylindrical unguis).',
+            },
+            {
+              text: '**6. Horns vs. Antlers:**',
+              subpoints: [
+                '**True Hollow Horns** (Cattle, Sheep, Goat): **Epidermal keratin sheath** over a permanent **dermal bone core**; unbranched, never shed.',
+                '**Antlers** (Deer, Stag): **Purely dermal bone** covered temporarily by vascular **velvet**; branched, **shed annually**, usually in males only.',
+                '**Rhino Horn:** Agglutinated **epidermal keratin fibres** (no bony core).',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'u4-dermal-deriv',
+          title: 'Dermal Derivatives (Mesodermal Bony Structures)',
+          points: [
+            {
+              text: '**Fish Scales (Dermal):** **Placoid** (Chondrichthyes — dentine + vitrodentine enamel, homologous to vertebrate teeth), **Cosmoid** (extinct/coelacanth), **Ganoid** (*Acipenser*), **Cycloid** (smooth edge, *Labeo*), **Ctenoid** (comb-like posterior edge, *Anabas*).',
+            },
+            {
+              text: '**Dermal Plates / Osteoderms:** Bony plates beneath epidermal scutes in **Crocodiles**, **Turtles** (carapace/plastron), **Armadillo** (*Dasypus*), and **Caecilians** (*Ichthyophis*).',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'u4-skeletal',
+      title: '2. Skeletal System: Jaw Suspensorium & Visceral Arches',
+      examTags: ['Long Answer - 15M', 'Diagram Important'],
+      summary:
+        'Overview of axial/appendicular skeleton, types of jaw suspension from fishes to mammals, and the evolutionary transformation of the 7 visceral arches.',
+      pointers: [
+        {
+          id: 'u4-skel-overview',
+          title: 'Axial & Appendicular Skeleton Overview',
+          points: [
+            {
+              text: '**Axial Skeleton:** **Skull** (neurocranium + dermatocranium + splanchnocranium), **Vertebral column** (amphicoelous in fishes → procoelous/heterocoelous in birds → acoelous/amphiplatyan in mammals), **Ribs & Sternum** (absent in fishes/snakes; **keeled sternum** in birds).',
+            },
+            {
+              text: '**Appendicular Skeleton:** **Pectoral & Pelvic girdles** + paired fins/pentadactyl limbs.',
+            },
+          ],
+        },
+        {
+          id: 'u4-jaw-susp',
+          title: 'Jaw Suspensorium (5 Evolutionary Types)',
+          tag: 'Long Answer - 15M',
+          points: [
+            {
+              text: '**Definition:** Mode of attachment of the **upper jaw** (palatoquadrate) and **lower jaw** (Meckel’s cartilage) to the **cranium (skull)**.',
+            },
+            {
+              text: '**1. Autodiastylic:** Primitive embryonic/acanthodian condition; upper jaw attached to cranium by anterior & posterior ligaments; **hyoid arch free** (does not support jaws).',
+            },
+            {
+              text: '**2. Amphistylic:** Upper jaw attached to cranium **directly** by ligaments AND supported posteriorly by **hyomandibula** (double suspension — e.g., primitive sharks *Heptanchus*, *Hexanchus*).',
+            },
+            {
+              text: '**3. Hyostylic:** Upper jaw has **no direct fusion** with cranium; suspended **solely via hyomandibula** (gives wide gape — e.g., most **Elasmobranchs** like *Scoliodon*, and **Teleosts**).',
+            },
+            {
+              text: '**4. Autostylic:** Upper jaw (**quadrate**) fuses **directly** with cranium; **hyomandibula** is freed from jaw support and transforms into **columella auris (stapes)** for hearing! Seen in **Dipnoi, Amphibia, Reptilia, Aves**.',
+              subpoints: [
+                'Subtypes: **Monimostylic** (quadrate immovable — *Sphenodon*, turtles, crocodiles) vs. **Streptostylic** (quadrate movable — snakes, lizards, birds).',
+              ],
+            },
+            {
+              text: '**5. Craniostylic:** Characteristic of **Mammals**! Lower jaw is formed solely by **dentary bone** articulating directly with **squamosal** of cranium; **quadrate → incus** and **articular → malleus** enter the middle ear.',
+            },
+          ],
+        },
+        {
+          id: 'u4-visceral-arches',
+          title: 'Visceral Arches (Splanchnocranium) & Their Evolutionary Fate',
+          tag: 'Long Answer - 15M',
+          points: [
+            {
+              text: '**Ancestral Plan (7 Pairs):** Cartilaginous rings supporting pharynx between gill slits: **Arch I (Mandibular)**, **Arch II (Hyoid)**, and **Arches III–VII (Branchial arches 1–5)**.',
+            },
+            {
+              text: '**Arch I (Mandibular Arch):**',
+              subpoints: [
+                '**Fishes:** Upper **Palatoquadrate** + Lower **Meckel’s cartilage** (form functional jaws).',
+                '**Amphibia/Reptilia/Aves:** Posterior palatoquadrate → **Quadrate**; posterior Meckel’s → **Articular** (jaw joint).',
+                '**Mammals:** **Quadrate → Incus** (middle ear); **Articular → Malleus** (middle ear); **Alisphenoid** from epipterygoid.',
+              ],
+            },
+            {
+              id: 'u4-arch2',
+              text: '**Arch II (Hyoid Arch):**',
+              subpoints: [
+                '**Fishes:** **Hyomandibula** (suspends jaws in hyostylic fishes) + **Ceratohyal & Basihyal** (support tongue/gill floor).',
+                '**Amphibia/Reptilia/Aves:** **Hyomandibula → Columella auris** (single ear ossicle); rest forms **hyoid apparatus**.',
+                '**Mammals:** **Hyomandibula → Stapes** (middle ear); **Styloid process**, **anterior hyoid horns**.',
+              ],
+            },
+            {
+              text: '**Arches III–VII (Branchial Arches 1–5):**',
+              subpoints: [
+                '**Fishes:** Support gills (pharyngo-, epi-, cerato-, hypo-, basibranchials).',
+                '**Tetrapods:** Contribute to **hyoid apparatus** (Arch III) and **laryngeal cartilages** — **Thyroid cartilage** (Arches IV–V) & **Cricoid/Arytenoid cartilages** (Arches VI–VII).',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  comparativeTables: [
+    {
+      id: 'u4-comp-integument',
+      title: 'Comparative Integumentary Derivatives Across Vertebrates',
+      subtitle: 'Pisces → Amphibia → Reptilia → Aves → Mammalia',
+      columns: [
+        { key: 'pisces', label: 'Pisces' },
+        { key: 'amphibia', label: 'Amphibia' },
+        { key: 'reptilia', label: 'Reptilia' },
+        { key: 'aves', label: 'Aves' },
+        { key: 'mammalia', label: 'Mammalia' },
+      ],
+      rows: [
+        {
+          feature: 'Epidermis',
+          values: {
+            pisces: 'Thin, non-keratinized, living cells',
+            amphibia: 'Thin, slightly keratinized (shed periodically)',
+            reptilia: 'Thick, heavily keratinized **stratum corneum**',
+            aves: 'Thin, dry, keratinized on legs/beak',
+            mammalia: 'Thick stratified keratinized (thickest on palms/soles)',
+          },
+        },
+        {
+          feature: 'Scales / Exoskeleton',
+          values: {
+            pisces: '**Dermal scales** (Placoid, Ganoid, Cycloid, Ctenoid)',
+            amphibia: 'Absent (except dermal scales in *Ichthyophis*)',
+            reptilia: '**Epidermal scales & scutes** (+ dermal osteoderms in Crocodilia/Chelonia)',
+            aves: '**Feathers** (body) + epidermal scales on feet',
+            mammalia: '**Hair** (epidermal); scales only in pangolin/rat tail',
+          },
+        },
+        {
+          feature: 'Skin Glands',
+          values: {
+            pisces: 'Abundant **unicellular mucous glands**; photophores',
+            amphibia: 'Multicellular **mucous** & **poison (parotoid) glands**',
+            reptilia: 'Mostly **glandless** (few femoral/scent glands)',
+            aves: 'Glandless except **Uropygial (preen) gland** at tail base',
+            mammalia: '**Sebaceous, Sweat (sudoriferous), Mammary, Scent** glands',
+          },
+        },
+        {
+          feature: 'Digital & Head Derivatives',
+          values: {
+            pisces: 'Fin rays (lepidotrichia/ceratotrichia)',
+            amphibia: 'Absent (rarely horny tips in *Xenopus*)',
+            reptilia: 'True **claws**, horny beak (turtles)',
+            aves: '**Claws** on toes + **horny beak (rhamphotheca)**',
+            mammalia: '**Claws, Nails, Hooves**, **True Horns** & **Antlers**',
+          },
+        },
+      ],
+    },
+  ],
+  diagrams: [
+    {
+      id: 'diag-visceral-arches',
+      title: 'Evolution of Visceral Arches (Fish → Tetrapod → Mammal)',
+      tabLabel: '7 Visceral Arches Fate',
+      subtitle: 'Click pins 1–6 to trace how gill-arch cartilages transform into jaws, ear ossicles & larynx',
+      viewBox: '0 0 820 340',
+      svgElements: [
+        // Cranium box
+        { tag: 'path', d: 'M 80 60 L 420 60 L 460 110 L 80 110 Z', fill: '#E2E8F0', stroke: '#475569', strokeWidth: '2.5' },
+        { tag: 'text', x: '250', y: '90', textAnchor: 'middle', fill: '#334155', fontSize: '14', fontWeight: 'bold', children: 'NEUROCRANIUM (SKULL)' },
+        // Arch I: Palatoquadrate + Meckel's
+        { tag: 'path', d: 'M 110 135 L 250 135 L 265 160 L 110 155 Z', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2.5' },
+        { tag: 'path', d: 'M 110 185 L 265 170 L 250 198 L 110 205 Z', fill: '#FCD34D', stroke: '#B45309', strokeWidth: '2.5' },
+        // Arch II: Hyomandibula + Ceratohyal
+        { tag: 'rect', x: '290', y: '115', width: '24', height: '55', rx: '5', fill: '#FDBA74', stroke: '#C2410C', strokeWidth: '2.5' },
+        { tag: 'rect', x: '290', y: '178', width: '24', height: '62', rx: '5', fill: '#FED7AA', stroke: '#C2410C', strokeWidth: '2' },
+        // Arches III - VII (Branchial 1-5)
+        { tag: 'rect', x: '345', y: '130', width: '16', height: '105', rx: '6', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2' },
+        { tag: 'rect', x: '378', y: '130', width: '16', height: '105', rx: '6', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2' },
+        { tag: 'rect', x: '411', y: '130', width: '16', height: '105', rx: '6', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2' },
+        { tag: 'rect', x: '444', y: '130', width: '16', height: '105', rx: '6', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2' },
+        { tag: 'rect', x: '477', y: '130', width: '16', height: '105', rx: '6', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2' },
+        // Arrow to Mammalian Ear Ossicles box
+        { tag: 'path', d: 'M 525 170 L 575 170', stroke: '#0F766E', strokeWidth: '3', strokeLinecap: 'round' },
+        { tag: 'polygon', points: '575,163 590,170 575,177', fill: '#0F766E' },
+        // Mammalian fate box
+        { tag: 'rect', x: '600', y: '65', width: '190', height: '215', rx: '14', fill: '#F0FDFA', stroke: '#0F766E', strokeWidth: '2.5' },
+        { tag: 'text', x: '695', y: '92', textAnchor: 'middle', fill: '#0F766E', fontSize: '13', fontWeight: 'bold', children: 'MAMMALIAN FATE' },
+        { tag: 'text', x: '695', y: '125', textAnchor: 'middle', fill: '#334155', fontSize: '12', fontWeight: '600', children: 'Quadrate → Incus' },
+        { tag: 'text', x: '695', y: '155', textAnchor: 'middle', fill: '#334155', fontSize: '12', fontWeight: '600', children: 'Articular → Malleus' },
+        { tag: 'text', x: '695', y: '185', textAnchor: 'middle', fill: '#334155', fontSize: '12', fontWeight: '600', children: 'Hyomandibula → Stapes' },
+        { tag: 'text', x: '695', y: '220', textAnchor: 'middle', fill: '#334155', fontSize: '12', fontWeight: '600', children: 'Arch III → Hyoid' },
+        { tag: 'text', x: '695', y: '248', textAnchor: 'middle', fill: '#334155', fontSize: '12', fontWeight: '600', children: 'Arches IV–VII → Larynx' },
+      ],
+      hotspots: [
+        {
+          id: 'va-palato',
+          x: 185,
+          y: 145,
+          label: 'Palatoquadrate (I)',
+          structure: 'Arch I (Dorsal): Palatoquadrate → Quadrate → Incus',
+          functionText: 'Forms **upper jaw** in sharks; posterior part becomes **quadrate** in non-mammalian tetrapods, and **Incus** (anvil) in mammals.',
+          examRelevance: 'Classic 15M Visceral Arch homology question!',
+        },
+        {
+          id: 'va-meckels',
+          x: 185,
+          y: 192,
+          label: 'Meckel’s Cartilage (I)',
+          structure: 'Arch I (Ventral): Meckel’s → Articular → Malleus',
+          functionText: 'Forms **lower jaw** in fishes; posterior part becomes **articular** in reptiles/birds, and **Malleus** (hammer) in mammals.',
+          examRelevance: 'Mammalian lower jaw is formed solely by **dentary**.',
+        },
+        {
+          id: 'va-hyomandibula',
+          x: 302,
+          y: 140,
+          label: 'Hyomandibula (II)',
+          structure: 'Arch II (Dorsal): Hyomandibula → Columella → Stapes',
+          functionText: 'Suspends jaws in **hyostylic fishes**; freed in tetrapods to become **Columella auris** (amphibians/reptiles/birds) and **Stapes** (mammals).',
+          examRelevance: 'First visceral element to enter the middle ear.',
+        },
+        {
+          id: 'va-ceratohyal',
+          x: 302,
+          y: 208,
+          label: 'Hyoid Body (II)',
+          structure: 'Arch II (Ventral): Ceratohyal & Basihyal',
+          functionText: 'Supports gill floor in fishes; forms **anterior horn of hyoid** and **styloid process** in mammals.',
+          examRelevance: 'Supports tongue musculature in tetrapods.',
+        },
+        {
+          id: 'va-arch3',
+          x: 353,
+          y: 182,
+          label: 'Arch III (Branchial 1)',
+          structure: 'Visceral Arch III (1st Branchial Arch)',
+          functionText: 'Supports 1st gill in fishes; forms **posterior cornua (horns) of hyoid apparatus** in tetrapods.',
+          examRelevance: 'Transition from aquatic gill support to terrestrial tongue support.',
+        },
+        {
+          id: 'va-arch47',
+          x: 448,
+          y: 182,
+          label: 'Arches IV–VII',
+          structure: 'Visceral Arches IV–VII (Branchial 2–5)',
+          functionText: 'Support gills in fishes; in mammals **IV & V form Thyroid cartilage**, while **VI & VII form Cricoid & Arytenoid cartilages** of the larynx.',
+          examRelevance: 'Key respiratory-skeletal modification in terrestrial vertebrates.',
+        },
+      ],
+    },
+  ],
+  mnemonics: [
+    {
+      id: 'mn-u4-ear',
+      title: 'Ear Ossicles Evolution (Reichert’s Theory)',
+      trick: '**Q**ueen **A**nna **I**s **M**ad; **H**enry **C**an **S**wim',
+      explanation: 'Never mix up which jaw bone becomes which mammalian middle ear ossicle:',
+      breakdown: [
+        { key: 'Q → I', value: '**Quadrate** (upper jaw) → **Incus**' },
+        { key: 'A → M', value: '**Articular** (lower jaw) → **Malleus**' },
+        { key: 'H → C → S', value: '**Hyomandibula** → **Columella auris** → **Stapes**' },
+      ],
+    },
+    {
+      id: 'mn-u4-jaw',
+      title: '5 Types of Jaw Suspensorium',
+      trick: '**A**ll **A**nimals **H**ave **A**mazing **C**rania',
+      explanation: 'Evolutionary order from primitive jawless-link to mammals:',
+      breakdown: [
+        { key: 'A', value: '**Autodiastylic** (embryonic/primitive)' },
+        { key: 'A', value: '**Amphistylic** (primitive sharks — double support)' },
+        { key: 'H', value: '**Hyostylic** (most sharks & teleosts — hyomandibula only)' },
+        { key: 'A', value: '**Autostylic** (Dipnoi, Amphibia, Reptilia, Aves — quadrate fused)' },
+        { key: 'C', value: '**Craniostylic** (Mammalia — dentary-squamosal)' },
+      ],
+    },
+  ],
+  flashcards: [
+    {
+      id: 'u4-fc1',
+      tag: 'Integument',
+      question: 'How do true hollow horns (cattle) differ from antlers (deer)?',
+      answer: '**True horns** have an **epidermal keratin sheath** over a permanent dermal bone core and are **never shed**. **Antlers** are **purely dermal bone**, branched, covered temporarily by velvet, and **shed annually**.',
+    },
+    {
+      id: 'u4-fc2',
+      tag: 'Scales',
+      question: 'Which fish scale is purely mesodermal/ectomesodermal and homologous to vertebrate teeth?',
+      answer: '**Placoid scale** of Chondrichthyes (composed of dentine pulp cavity capped by vitrodentine enamel).',
+    },
+    {
+      id: 'u4-fc3',
+      tag: 'Jaw Suspensorium',
+      question: 'Which type of jaw suspensorium is found in Mammals, and which bones form the jaw joint?',
+      answer: '**Craniostylic** suspensorium; the **dentary** (lower jaw) articulates directly with the **squamosal** (temporal bone of cranium).',
+    },
+    {
+      id: 'u4-fc4',
+      tag: 'Visceral Arches',
+      question: 'Which visceral arches give rise to the Thyroid and Cricoid cartilages of the mammalian larynx?',
+      answer: 'Arches **IV & V** form the **Thyroid cartilage**; Arches **VI & VII** form the **Cricoid and Arytenoid cartilages**.',
+    },
+    {
+      id: 'u4-fc5',
+      tag: 'Glands',
+      question: 'What is the only cutaneous gland present in birds, and where is it located?',
+      answer: 'The **Uropygial (Preen) gland**, located dorsally at the **base of the tail** (secretes oil for waterproofing feathers).',
+    },
+  ],
+};
+
+export default unit4;

@@ -1,0 +1,545 @@
+export const unit1 = {
+  id: 'unit-1',
+  number: 1,
+  shortTitle: 'Origin of Chordates & Hemichordata',
+  title: 'UNIT I: Origin of Chordates & Hemichordata',
+  subtitle:
+    'Fundamental chordate characters, evolutionary theories, Phylum Chordata classification up to classes, and detailed study of *Balanoglossus* & Tornaria larva.',
+  lectures: 6,
+  topics: [
+    {
+      id: 'u1-origin',
+      title: '1. Origin of Chordates & Fundamental Characters',
+      examTags: ['Long Answer - 15M', 'Short Note - 5M'],
+      summary:
+        'Four diagnostic chordate features present at some stage of life, and major evolutionary hypotheses explaining chordate ancestry from non-chordate invertebrates.',
+      pointers: [
+        {
+          id: 'u1-origin-chars',
+          title: 'Four Fundamental Chordate Characters (Diagnostic Trio + Tail)',
+          tag: 'Short Note - 5M',
+          points: [
+            {
+              text: '**1. Notochord (Chorda dorsalis):** Solid, unsegmented, elastic, rod-like **mesodermal** supporting structure lying mid-dorsally between the nerve cord and alimentary canal.',
+              subpoints: [
+                'Composed of large **vacuolated chordal cells** enclosed in a fibrous and elastic **notochordal sheath**.',
+                'Persists throughout life in **Cephalochordates** (*Branchiostoma*) and **Cyclostomes** (*Petromyzon*); restricted to larval tail in **Urochordates**; replaced by **vertebral column** in higher vertebrates.',
+              ],
+            },
+            {
+              text: '**2. Dorsal Tubular (Hollow) Nerve Cord:** Single, hollow, non-ganglionated **ectodermal** tube lying dorsal to the notochord.',
+              subpoints: [
+                'Encloses a fluid-filled **neurocoel**; formed by **neurulation** (infolding of neural plate).',
+                'Differentiates anteriorly into **brain** and posteriorly into **spinal cord** in vertebrates (contrasts with ventral, solid, ganglionated nerve cord of non-chordates).',
+              ],
+            },
+            {
+              text: '**3. Pharyngeal Gill Slits (Visceral Clefts):** Paired lateral perforations in the pharyngeal wall connecting pharynx to exterior (or atrium).',
+              subpoints: [
+                'Primitively used for **filter feeding** (Protochordates) and **aquatic respiration** (Fishes, larval Amphibians).',
+                'In terrestrial amniotes, present only in embryonic life and modified into **Eustachian tube**, **middle ear cavity**, **tonsils**, etc.',
+              ],
+            },
+            {
+              text: '**4. Post-Anal Tail:** Muscular, skeletal posterior extension of the body behind the **anus**, lacking viscera/coelom.',
+              subpoints: [
+                'Contains **notochord/vertebrae**, **myotomes**, and **nerve cord**; primarily aids in **aquatic propulsion** and balance.',
+                'Reduced or vestigial in adult **frogs, apes, and humans** (coccyx).',
+              ],
+            },
+            {
+              text: '**Additional Chordate Features:** **Ventral myogenic heart** with closed circulation, **hepatic portal system**, **endostyle/thyroid gland**, and **bilateral symmetry** with **deuterostome** development.',
+            },
+          ],
+        },
+        {
+          id: 'u1-origin-theories',
+          title: 'Theories of Origin of Chordates',
+          tag: 'Long Answer - 15M',
+          points: [
+            {
+              text: '**1. Echinoderm–Hemichordate Theory (Bateson, 1884; Müller):** Most widely accepted **Deuterostome** ancestry hypothesis.',
+              subpoints: [
+                '**Embryological Evidences:** Both echinoderms and chordates show **radial, indeterminate cleavage**, **enterocoelic coelom**, and **blastopore forming the anus** (Deuterostomia).',
+                '**Larval Resemblance:** **Tornaria larva** of *Balanoglossus* (Hemichordata) closely resembles **Bipinnaria / Auricularia larva** of echinoderms (ciliated bands, apical plate, enterocoel).',
+                '**Biochemical Evidence:** Both echinoderms and protochordates possess **creatine phosphate** and **arginine phosphate** in muscles (phosphagens).',
+              ],
+            },
+            {
+              text: '**2. Urochordate / Garstang’s Paedomorphosis Theory (Walter Garstang, 1928):** Explains origin of free-swimming vertebrates from sessile tunicate-like ancestors.',
+              subpoints: [
+                'Ancestral chordates were **sessile filter-feeding tunicates** with a free-swimming **Ascidian tadpole larva** (possessing notochord, dorsal nerve cord, tail).',
+                'Through **Neoteny / Paedomorphosis** (sexual maturation of the larva + suppression of adult metamorphosis), the motile larva gave rise to **Cephalochordates** and **early Vertebrates**.',
+              ],
+            },
+            {
+              text: '**3. Hemichordate Theory (Bateson):** Proposed that **stomochord** of *Balanoglossus* is homologous to chordate **notochord** (now considered a buccal diverticulum, not true notochord, though gill slits & dorsal nerve cord show true affinity).',
+            },
+            {
+              text: '**4. Older Rejected Theories (Brief Exam Contrast):** **Annelid theory** (Dohrn/Semper — requires dorso-ventral inversion; fails on cleavage/coelom) and **Arachnid/Arthropod theory** (Patten/Gaskell — exoskeleton & compound eye incompatibilities).',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'u1-classification',
+      title: '2. Classification of Phylum Chordata (Up to Class Level)',
+      examTags: ['Long Answer - 15M', 'Diagram Important'],
+      summary:
+        'Outline classification of Phylum Chordata into Acrania (Protochordata) and Craniata (Vertebrata) with diagnostic features and classic examples.',
+      pointers: [
+        {
+          id: 'u1-class-proto',
+          title: 'Group A: Acrania (Protochordata) — No Cranium, Jaws, or Vertebral Column',
+          points: [
+            {
+              text: '**Subphylum 1. Urochordata (Tunicata):** Marine, sessile/pelagic; body enclosed in **cellulosic tunic/test** (*tunicin*); notochord **only in larval tail**.',
+              subpoints: [
+                '**Class Ascidiacea:** Sessile, solitary or colonial; numerous gill slits (e.g., *Herdmania*, *Ciona*, *Ascidia*).',
+                '**Class Thaliacea:** Pelagic, barrel-shaped, circular muscle bands (e.g., *Salpa*, *Doliolum*, *Pyrosoma*).',
+                '**Class Larvacea (Appendicularia):** Tiny pelagic forms retaining **larval tail & notochord** throughout life (**neoteny**), e.g., *Oikopleura*.',
+              ],
+            },
+            {
+              text: '**Subphylum 2. Cephalochordata:** Marine, burrowing, fish-like; notochord extends from **rostrum to tail** throughout life; **solenocytes** for excretion.',
+              subpoints: [
+                '**Class Leptocardii:** Single class with *Branchiostoma* (*Amphioxus* / Lancelet) and *Asymmetron*.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'u1-class-vert',
+          title: 'Group B: Craniata (Vertebrata) — Brain Box (Cranium) & Vertebral Column Present',
+          points: [
+            {
+              text: '**Division 1. Agnatha (Jawless Vertebrates):** True jaws & paired appendages absent; single median nostril.',
+              subpoints: [
+                '**Class Ostracodermi (Extinct):** Earliest armoured fishes of Ordovician–Devonian (e.g., *Cephalaspis*, *Pteraspis*).',
+                '**Class Cyclostomata:** Circular suctorial mouth, eel-like scaleless body, **Ammocoetes larva** in lamprey (e.g., *Petromyzon* [Lamprey], *Myxine* [Hagfish]).',
+              ],
+            },
+            {
+              text: '**Division 2. Gnathostomata (Jawed Vertebrates):** True jaws & paired fins/limbs present; paired nostrils.',
+              subpoints: [
+                '**Superclass Pisces:** Aquatic, gills, fins, 2-chambered venous heart. Classes: **Placodermi** (extinct armoured, e.g., *Climatius*), **Chondrichthyes** (cartilaginous, placoid scales, e.g., *Scoliodon*, *Torpedo*), **Osteichthyes** (bony, operculum, cycloid/ctenoid scales, e.g., *Labeo*, *Hippocampus*, *Protopterus*).',
+                '**Superclass Tetrapoda:** Pentadactyl limbs, lungs. Classes: **Amphibia** (moist glandular skin, 3-chambered heart, e.g., *Rana*, *Ambystoma*), **Reptilia** (dry epidermal scales, cleidoic egg, e.g., *Calotes*, *Naja*, *Crocodylus*), **Aves** (feathers, pneumatic bones, 4-chambered heart, e.g., *Columba*, *Struthio*), **Mammalia** (hair, mammary glands, diaphragm, enucleated RBCs, e.g., *Ornithorhynchus*, *Macropus*, *Homo*).',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'u1-hemichordata',
+      title: '3. Hemichordata & Detailed Study of Balanoglossus',
+      examTags: ['Long Answer - 15M', 'Diagram Important'],
+      summary:
+        'Characteristics of Phylum Hemichordata (now treated as an independent invertebrate phylum closely allied to Chordata) and complete biology of *Balanoglossus* (Acorn worm).',
+      pointers: [
+        {
+          id: 'u1-hemi-gen',
+          title: 'Hemichordata: General Characters & Classification',
+          points: [
+            {
+              text: '**Status:** Exclusively marine, solitary or colonial, **triploblastic, enterocoelomate** deuterostomes; body divided into **Proboscis, Collar, and Trunk**.',
+            },
+            {
+              text: '**Key Features:** **Stomochord** (buccal diverticulum in proboscis, formerly mistaken for notochord), **dorsal & ventral nerve cords** (collar cord hollow in some), **U-shaped pharyngeal gill slits**, open circulation with **dorsal heart vesicle**.',
+            },
+            {
+              text: '**Class 1. Enteropneusta (Acorn Worms):** Solitary, burrowing, worm-like, numerous gill slits, straight gut (e.g., *Balanoglossus*, *Saccoglossus*, *Ptychodera*).',
+            },
+            {
+              text: '**Class 2. Pterobranchia:** Colonial, tubicolous, U-shaped gut, lophophore with ciliated tentacles, 0–1 pair gill slits (e.g., *Cephalodiscus*, *Rhabdopleura*).',
+            },
+            {
+              text: '**Class 3. Planctosphaeroidea:** Known only from large transparent pelagic larva (*Planctosphaera pelagica*) with branched ciliary bands.',
+            },
+          ],
+        },
+        {
+          id: 'u1-balano-morph',
+          title: 'Balanoglossus: Habit, Habitat & External Morphology',
+          points: [
+            {
+              text: '**Habit & Habitat:** Marine, **fossorial** (lives in **U-shaped burrows** in intertidal sand/mud); **ciliary/mucous detritus feeder**; emits **iodoform-like** foul odour.',
+            },
+            {
+              text: '**1. Proboscis (Protosome):** Anterior, conical, muscular organ used for burrowing; opens externally via **proboscis pore**; continuous posteriorly via narrow **proboscis stalk**.',
+            },
+            {
+              text: '**2. Collar (Mesosome):** Short, muscular middle ring overlapping the proboscis stalk (**collarette**); bears **ventral mouth** anteriorly.',
+            },
+            {
+              text: '**3. Trunk (Metasome):** Longest posterior region, subdivided into:',
+              subpoints: [
+                '**Branchiogenital region:** Anteriorly bears two rows of **gill pores** and lateral **genital wings** (containing gonads).',
+                '**Hepatic region:** Middle part with paired dorsal **hepatic caeca** (dark greenish-brown outpocketings).',
+                '**Abdominal (Post-hepatic) region:** Tapering posterior part ending in terminal **anus**.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'u1-balano-anat',
+          title: 'Balanoglossus: Internal Anatomy & Physiology',
+          points: [
+            {
+              text: '**Body Wall:** Single-layered **ciliated epidermis** with abundant **mucous glands** (no cuticle), underlying **nerve plexus**, basement membrane, and smooth musculature (circular + longitudinal).',
+            },
+            {
+              text: '**Coelom (Enterocoelic):** Tripartite — unpaired **Protocoel** (proboscis coelom), paired **Mesocoels** (collar coeloms), and paired **Metacoels** (trunk coeloms).',
+            },
+            {
+              text: '**Digestive System:** Complete, straight tube — Mouth → Buccal cavity (gives off **Stomochord** into proboscis) → Pharynx (dorsal **branchial** + ventral **digestive** part) → Oesophagus → Intestine (with hepatic caeca) → Anus.',
+            },
+            {
+              text: '**Respiratory System:** **Branchial apparatus** in pharynx with **U-shaped gill slits** supported by **chitinous gill bars** (primary & tongue bars); water enters mouth, passes through gill slits into **branchial sacs**, and exits via **gill pores**.',
+            },
+            {
+              text: '**Circulatory System:** Open/lacunar type; colourless blood without corpuscles; **central sinus** + pulsating **heart vesicle** above stomochord; **dorsal** (anterior flow) and **ventral** (posterior flow) longitudinal vessels.',
+            },
+            {
+              text: '**Excretory System:** **Proboscis gland (Glomerulus)** — vascularized folds of peritoneum lying in front of central sinus; excretes nitrogenous wastes into protocoel → out via **proboscis pore**.',
+            },
+            {
+              text: '**Nervous System:** Primitive intra-epidermal **nerve plexus** thickened into **mid-dorsal** and **mid-ventral nerve cords**; **collar cord** is hollow (**neurocoel**) in some species (chordate affinity!).',
+            },
+          ],
+        },
+        {
+          id: 'u1-balano-dev',
+          title: 'Development & Tornaria Larva (Affinities)',
+          tag: 'Short Note - 5M',
+          points: [
+            {
+              text: '**Fertilization & Cleavage:** Sexes separate (dioecious); external fertilization; **holoblastic, radial, equal** cleavage; **enterocoelic** coelom.',
+            },
+            {
+              text: '**Tornaria Larva (Müller, 1850):** Free-swimming, transparent, oval pelagic larva in indirect development (e.g., *B. clavigerus*).',
+              subpoints: [
+                '**Apical plate** at anterior pole with **apical tuft of cilia** and **eye spots**.',
+                'Two ciliated bands: **Circumoral band** (longitudinal/sinuous, for feeding) and **Telotroch** (posterior circular ring, for locomotion).',
+                'Complete gut (mouth, oesophagus, stomach, intestine, posterior anus) and **hydrocoel/protocoel** opening via **hydropore**.',
+              ],
+            },
+            {
+              text: '**Affinities of *Balanoglossus*:** Shares **Deuterostome** traits & **Tornaria–Bipinnaria** similarity with **Echinoderms**; shares **gill slits, hollow collar nerve cord** with **Chordates** — hence placed as an **independent phylum Hemichordata** linking invertebrates & chordates.',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  mindMaps: [
+    {
+      id: 'mm-chordata',
+      title: 'Classification of Phylum Chordata (Up to Classes)',
+      root: {
+        id: 'chordata',
+        label: 'Phylum Chordata',
+        note: 'Notochord, Dorsal tubular nerve cord, Pharyngeal gill slits, Post-anal tail',
+        children: [
+          {
+            id: 'acrania',
+            label: 'Group A: Acrania (Protochordata)',
+            note: 'Marine, no cranium, no jaws, no vertebral column',
+            children: [
+              {
+                id: 'urochordata',
+                label: 'Subphylum Urochordata (Tunicata)',
+                note: 'Notochord only in larval tail; cellulosic test',
+                children: [
+                  { id: 'ascidiacea', label: 'Class Ascidiacea', note: 'Sessile (*Herdmania*, *Ciona*)' },
+                  { id: 'thaliacea', label: 'Class Thaliacea', note: 'Pelagic (*Salpa*, *Doliolum*)' },
+                  { id: 'larvacea', label: 'Class Larvacea', note: 'Neotenic (*Oikopleura*)' },
+                ],
+              },
+              {
+                id: 'cephalochordata',
+                label: 'Subphylum Cephalochordata',
+                note: 'Notochord head-to-tail throughout life; solenocytes',
+                children: [
+                  { id: 'leptocardii', label: 'Class Leptocardii', note: '*Branchiostoma* (*Amphioxus*)' },
+                ],
+              },
+            ],
+          },
+          {
+            id: 'craniata',
+            label: 'Group B: Craniata (Vertebrata)',
+            note: 'Cranium (brain box) & vertebral column present',
+            children: [
+              {
+                id: 'agnatha',
+                label: 'Division Agnatha (Jawless)',
+                note: 'No true jaws, no paired fins',
+                children: [
+                  { id: 'ostracodermi', label: 'Class Ostracodermi (Extinct)', note: '*Cephalaspis*' },
+                  { id: 'cyclostomata', label: 'Class Cyclostomata', note: '*Petromyzon*, *Myxine*' },
+                ],
+              },
+              {
+                id: 'gnathostomata',
+                label: 'Division Gnathostomata (Jawed)',
+                note: 'True jaws & paired appendages',
+                children: [
+                  {
+                    id: 'pisces',
+                    label: 'Superclass Pisces',
+                    note: 'Fins, gills, 2-chambered heart',
+                    children: [
+                      { id: 'placodermi', label: 'Class Placodermi (Extinct)', note: '*Climatius*' },
+                      { id: 'chondrichthyes', label: 'Class Chondrichthyes', note: 'Cartilaginous (*Scoliodon*)' },
+                      { id: 'osteichthyes', label: 'Class Osteichthyes', note: 'Bony (*Labeo*, *Protopterus*)' },
+                    ],
+                  },
+                  {
+                    id: 'tetrapoda',
+                    label: 'Superclass Tetrapoda',
+                    note: 'Pentadactyl limbs, lungs',
+                    children: [
+                      { id: 'amphibia', label: 'Class Amphibia', note: '*Rana*, *Ambystoma*' },
+                      { id: 'reptilia', label: 'Class Reptilia', note: '*Calotes*, *Naja*, *Crocodylus*' },
+                      { id: 'aves', label: 'Class Aves', note: '*Columba*, *Struthio*' },
+                      { id: 'mammalia', label: 'Class Mammalia', note: '*Ornithorhynchus*, *Homo*' },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    },
+  ],
+  diagrams: [
+    {
+      id: 'diag-balanoglossus',
+      title: '*Balanoglossus* — External Morphology',
+      tabLabel: 'Balanoglossus External',
+      subtitle: 'Click pins 1–6 to inspect the three body divisions and key external landmarks',
+      viewBox: '0 0 800 320',
+      svgElements: [
+        // Proboscis
+        { tag: 'path', d: 'M 70 160 C 70 115, 145 110, 175 135 L 175 185 C 145 210, 70 205, 70 160 Z', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2.5' },
+        // Proboscis stalk
+        { tag: 'rect', x: '172', y: '146', width: '16', height: '28', fill: '#FCD34D', stroke: '#B45309', strokeWidth: '2' },
+        // Collar
+        { tag: 'path', d: 'M 188 128 C 205 122, 235 122, 250 132 L 250 188 C 235 198, 205 198, 188 192 Z', fill: '#FDBA74', stroke: '#C2410C', strokeWidth: '2.5' },
+        // Branchiogenital trunk + genital wings
+        { tag: 'path', d: 'M 250 136 C 310 105, 385 108, 430 136 L 430 184 C 385 212, 310 215, 250 184 Z', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2.5' },
+        // Gill pores row
+        { tag: 'circle', cx: '275', cy: '148', r: '3.5', fill: '#0F766E' },
+        { tag: 'circle', cx: '290', cy: '148', r: '3.5', fill: '#0F766E' },
+        { tag: 'circle', cx: '305', cy: '148', r: '3.5', fill: '#0F766E' },
+        { tag: 'circle', cx: '320', cy: '148', r: '3.5', fill: '#0F766E' },
+        { tag: 'circle', cx: '335', cy: '148', r: '3.5', fill: '#0F766E' },
+        // Hepatic region
+        { tag: 'rect', x: '430', y: '136', width: '140', height: '48', rx: '6', fill: '#86EFAC', stroke: '#15803D', strokeWidth: '2.5' },
+        // Hepatic caeca bumps
+        { tag: 'path', d: 'M 445 136 Q 455 122 465 136 Q 475 122 485 136 Q 495 122 505 136 Q 515 122 525 136 Q 535 122 545 136', fill: '#4ADE80', stroke: '#15803D', strokeWidth: '2' },
+        // Abdominal region
+        { tag: 'path', d: 'M 570 138 L 720 148 C 735 150, 735 170, 720 172 L 570 182 Z', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2.5' },
+        // Anus
+        { tag: 'circle', cx: '730', cy: '160', r: '4', fill: '#334155' },
+      ],
+      hotspots: [
+        {
+          id: 'bg-proboscis',
+          x: 118,
+          y: 160,
+          label: 'Proboscis',
+          structure: 'Proboscis (Protosome)',
+          functionText: 'Conical, muscular burrowing organ containing the **stomochord**, **protocoel**, and **proboscis gland (glomerulus)**.',
+          examRelevance: 'Frequently asked in 5M short notes on *Balanoglossus* burrowing & excretory organ.',
+        },
+        {
+          id: 'bg-collar',
+          x: 218,
+          y: 160,
+          label: 'Collar',
+          structure: 'Collar (Mesosome)',
+          functionText: 'Short muscular ring; bears **ventral mouth** anteriorly and encloses the **hollow collar nerve cord**.',
+          examRelevance: 'Hollow collar nerve cord is a key chordate affinity.',
+        },
+        {
+          id: 'bg-gillpores',
+          x: 305,
+          y: 136,
+          label: 'Gill Pores',
+          structure: 'Branchial Region & Gill Pores',
+          functionText: 'Paired dorsal openings of the **U-shaped pharyngeal gill slits** for respiratory water exit.',
+          examRelevance: 'Pharyngeal gill slits are a primary chordate character.',
+        },
+        {
+          id: 'bg-genital',
+          x: 365,
+          y: 192,
+          label: 'Genital Wings',
+          structure: 'Genital Wings',
+          functionText: 'Lateral flap-like extensions of the branchiogenital region housing **gonads** (ovaries/testes).',
+          examRelevance: 'Key external landmark of the trunk.',
+        },
+        {
+          id: 'bg-hepatic',
+          x: 495,
+          y: 130,
+          label: 'Hepatic Caeca',
+          structure: 'Hepatic Region (Hepatic Caeca)',
+          functionText: 'Dark greenish-brown dorsal sacculations of the intestine secreting digestive enzymes.',
+          examRelevance: 'Characteristic middle region of *Balanoglossus* trunk.',
+        },
+        {
+          id: 'bg-anus',
+          x: 726,
+          y: 160,
+          label: 'Anus',
+          structure: 'Abdominal Region & Terminal Anus',
+          functionText: 'Tapering posterior trunk ending in terminal **anus**; no post-anal tail in adult.',
+          examRelevance: 'Complete straight alimentary canal.',
+        },
+      ],
+    },
+    {
+      id: 'diag-tornaria',
+      title: 'Tornaria Larva of *Balanoglossus*',
+      tabLabel: 'Tornaria Larva',
+      subtitle: 'Pelagic larva showing Echinoderm affinities (Bipinnaria/Auricularia resemblance)',
+      viewBox: '0 0 800 340',
+      svgElements: [
+        // Outer body
+        { tag: 'ellipse', cx: '400', cy: '170', rx: '125', ry: '135', fill: '#E0F2FE', stroke: '#0284C7', strokeWidth: '2.5' },
+        // Apical plate & cilia
+        { tag: 'rect', x: '382', y: '34', width: '36', height: '10', rx: '4', fill: '#F59E0B', stroke: '#B45309', strokeWidth: '1.5' },
+        { tag: 'line', x1: '392', y1: '34', x2: '386', y2: '14', stroke: '#B45309', strokeWidth: '2' },
+        { tag: 'line', x1: '400', y1: '34', x2: '400', y2: '10', stroke: '#B45309', strokeWidth: '2' },
+        { tag: 'line', x1: '408', y1: '34', x2: '414', y2: '14', stroke: '#B45309', strokeWidth: '2' },
+        // Gut: Mouth -> Stomach -> Intestine -> Anus
+        { tag: 'path', d: 'M 335 160 L 375 160 Q 400 135 425 160 Q 435 190 400 205 L 400 295', fill: 'none', stroke: '#0F766E', strokeWidth: '14', strokeLinecap: 'round' },
+        { tag: 'ellipse', cx: '400', cy: '165', rx: '26', ry: '22', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2' },
+        // Circumoral ciliated band
+        { tag: 'path', d: 'M 320 110 Q 360 135 400 105 Q 440 135 480 110', fill: 'none', stroke: '#EC4899', strokeWidth: '3', strokeDasharray: '4 3' },
+        // Telotroch
+        { tag: 'ellipse', cx: '400', cy: '252', rx: '96', ry: '14', fill: 'none', stroke: '#7C3AED', strokeWidth: '3.5', strokeDasharray: '6 4' },
+        // Protocoel
+        { tag: 'ellipse', cx: '400', cy: '86', rx: '14', ry: '18', fill: '#FDE68A', stroke: '#D97706', strokeWidth: '2' },
+      ],
+      hotspots: [
+        {
+          id: 'tl-apical',
+          x: 400,
+          y: 38,
+          label: 'Apical Plate',
+          structure: 'Apical Plate with Ciliary Tuft & Eye Spots',
+          functionText: 'Sensory thickening at anterior pole bearing photoreceptive **eye spots** and **apical tuft**.',
+          examRelevance: 'Identical to apical organ of Echinoderm Bipinnaria larva.',
+        },
+        {
+          id: 'tl-protocoel',
+          x: 400,
+          y: 86,
+          label: 'Protocoel',
+          structure: 'Protocoel (Hydrocoel) & Hydropore',
+          functionText: 'Anterior coelomic sac opening dorsally via **hydropore**; develops into proboscis coelom.',
+          examRelevance: 'Key embryological link to Echinoderm water vascular system.',
+        },
+        {
+          id: 'tl-circumoral',
+          x: 340,
+          y: 120,
+          label: 'Circumoral Band',
+          structure: 'Circumoral Ciliated Band',
+          functionText: 'Sinuous pre-oral/post-oral ciliary band creating feeding currents to sweep plankton into the **mouth**.',
+          examRelevance: 'Major diagnostic feature of Tornaria larva.',
+        },
+        {
+          id: 'tl-stomach',
+          x: 400,
+          y: 165,
+          label: 'Stomach',
+          structure: 'Alimentary Canal (Mouth → Stomach → Anus)',
+          functionText: 'Complete, curved digestive tract with ventral mouth and posterior terminal **anus**.',
+          examRelevance: 'Shows **Deuterostome** gut plan.',
+        },
+        {
+          id: 'tl-telotroch',
+          x: 465,
+          y: 252,
+          label: 'Telotroch',
+          structure: 'Telotroch (Posterior Ciliated Ring)',
+          functionText: 'Circular band of strong cilia near the posterior end; primary organ of **swimming locomotion**.',
+          examRelevance: 'Distinguishes Tornaria from Bipinnaria (which lacks telotroch).',
+        },
+      ],
+    },
+  ],
+  mnemonics: [
+    {
+      id: 'mn-u1-chars',
+      title: '4 Fundamental Chordate Characters',
+      trick: '**N**ew **D**octors **P**ractice **P**hysiology',
+      explanation: 'Always remember the 4 diagnostic hallmarks present in every chordate at some life stage:',
+      breakdown: [
+        { key: 'N', value: '**Notochord** (solid, elastic, mesodermal rod)' },
+        { key: 'D', value: '**Dorsal** tubular (hollow) nerve cord' },
+        { key: 'P', value: '**Pharyngeal** gill slits (paired clefts)' },
+        { key: 'P', value: '**Post-anal** muscular tail' },
+      ],
+    },
+    {
+      id: 'mn-u1-classes',
+      title: 'Chordata Subphyla & Vertebrate Classes',
+      trick: '**U**nder **C**lear **V**ision: **O**ld **C**yclists **P**edal **C**arefully **O**ver **A**ll **R**oads, **A**lways **M**oving',
+      explanation: 'Sequence from Protochordates through Agnatha & Pisces to Tetrapods:',
+      breakdown: [
+        { key: 'U · C · V', value: '**Urochordata**, **Cephalochordata**, **Vertebrata**' },
+        { key: 'O · C', value: '**Ostracodermi** (extinct), **Cyclostomata** (Agnatha)' },
+        { key: 'P · C · O', value: '**Placodermi**, **Chondrichthyes**, **Osteichthyes** (Pisces)' },
+        { key: 'A · R · A · M', value: '**Amphibia**, **Reptilia**, **Aves**, **Mammalia** (Tetrapoda)' },
+      ],
+    },
+  ],
+  flashcards: [
+    {
+      id: 'u1-fc1',
+      tag: 'Fundamental',
+      question: 'What is the embryonic germ-layer origin of the Notochord and Dorsal Nerve Cord?',
+      answer: '**Notochord** is **mesodermal** in origin, whereas the **Dorsal tubular nerve cord** is **ectodermal** in origin.',
+    },
+    {
+      id: 'u1-fc2',
+      tag: 'Origin Theory',
+      question: 'Who proposed the Paedomorphosis (Neoteny) theory of chordate origin, and from which larva?',
+      answer: '**Walter Garstang (1928)** proposed that vertebrates evolved via **paedomorphosis/neoteny** from the **Ascidian tadpole larva** of sessile tunicates.',
+    },
+    {
+      id: 'u1-fc3',
+      tag: 'Hemichordata',
+      question: 'Why was the stomochord of *Balanoglossus* removed from true notochord status?',
+      answer: 'The **stomochord** is an **endodermal** buccal diverticulum lacking a notochordal sheath and vacuolated chordal cells, unlike a true mesodermal notochord.',
+    },
+    {
+      id: 'u1-fc4',
+      tag: 'Excretion',
+      question: 'Name the excretory organ of *Balanoglossus* and where it is located.',
+      answer: 'The **Proboscis gland (Glomerulus)**, located in the **proboscis (protocoel)** in front of the central sinus.',
+    },
+    {
+      id: 'u1-fc5',
+      tag: 'Larva',
+      question: 'Which ciliated band in Tornaria larva is responsible for locomotion and absent in Bipinnaria?',
+      answer: 'The **Telotroch** (posterior circular ciliated ring) drives swimming locomotion in Tornaria.',
+    },
+    {
+      id: 'u1-fc6',
+      tag: 'Classification',
+      question: 'Give one example each of Class Thaliacea and Class Larvacea.',
+      answer: '**Thaliacea:** *Salpa* / *Doliolum* / *Pyrosoma*. **Larvacea:** *Oikopleura*.',
+    },
+  ],
+};
+
+export default unit1;
