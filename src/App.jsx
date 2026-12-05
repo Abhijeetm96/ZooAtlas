@@ -145,7 +145,11 @@ export function App() {
         onSelectUnit={handleSelectUnit}
         onSelectTopic={handleSelectTopic}
         isOpen={sidebarOpen}
-        onCloseMobile={() => setSidebarOpen(false)}
+        onCloseMobile={() => {
+          if (window.innerWidth < 1024) {
+            setSidebarOpen(false);
+          }
+        }}
       />
 
       <div className="flex-1 min-w-0 flex flex-col">
