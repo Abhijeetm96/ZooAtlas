@@ -426,36 +426,13 @@ export const unit1 = {
       title: '*Balanoglossus* — External Morphology',
       tabLabel: 'Balanoglossus External',
       subtitle: 'Click pins 1–6 to inspect the three body divisions and key external landmarks',
-      viewBox: '0 0 800 320',
-      svgElements: [
-        // Proboscis
-        { tag: 'path', d: 'M 70 160 C 70 115, 145 110, 175 135 L 175 185 C 145 210, 70 205, 70 160 Z', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2.5' },
-        // Proboscis stalk
-        { tag: 'rect', x: '172', y: '146', width: '16', height: '28', fill: '#FCD34D', stroke: '#B45309', strokeWidth: '2' },
-        // Collar
-        { tag: 'path', d: 'M 188 128 C 205 122, 235 122, 250 132 L 250 188 C 235 198, 205 198, 188 192 Z', fill: '#FDBA74', stroke: '#C2410C', strokeWidth: '2.5' },
-        // Branchiogenital trunk + genital wings
-        { tag: 'path', d: 'M 250 136 C 310 105, 385 108, 430 136 L 430 184 C 385 212, 310 215, 250 184 Z', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2.5' },
-        // Gill pores row
-        { tag: 'circle', cx: '275', cy: '148', r: '3.5', fill: '#0F766E' },
-        { tag: 'circle', cx: '290', cy: '148', r: '3.5', fill: '#0F766E' },
-        { tag: 'circle', cx: '305', cy: '148', r: '3.5', fill: '#0F766E' },
-        { tag: 'circle', cx: '320', cy: '148', r: '3.5', fill: '#0F766E' },
-        { tag: 'circle', cx: '335', cy: '148', r: '3.5', fill: '#0F766E' },
-        // Hepatic region
-        { tag: 'rect', x: '430', y: '136', width: '140', height: '48', rx: '6', fill: '#86EFAC', stroke: '#15803D', strokeWidth: '2.5' },
-        // Hepatic caeca bumps
-        { tag: 'path', d: 'M 445 136 Q 455 122 465 136 Q 475 122 485 136 Q 495 122 505 136 Q 515 122 525 136 Q 535 122 545 136', fill: '#4ADE80', stroke: '#15803D', strokeWidth: '2' },
-        // Abdominal region
-        { tag: 'path', d: 'M 570 138 L 720 148 C 735 150, 735 170, 720 172 L 570 182 Z', fill: '#CBD5E1', stroke: '#475569', strokeWidth: '2.5' },
-        // Anus
-        { tag: 'circle', cx: '730', cy: '160', r: '4', fill: '#334155' },
-      ],
+      viewBox: '0 0 800 500',
+      imageUrl: './diagrams/balanoglossus-external.jpg',
       hotspots: [
         {
           id: 'bg-proboscis',
-          x: 118,
-          y: 160,
+          x: 88,
+          y: 250,
           label: 'Proboscis',
           structure: 'Proboscis (Protosome)',
           functionText: 'Conical, muscular burrowing organ containing the **stomochord**, **protocoel**, and **proboscis gland (glomerulus)**.',
@@ -463,8 +440,8 @@ export const unit1 = {
         },
         {
           id: 'bg-collar',
-          x: 218,
-          y: 160,
+          x: 158,
+          y: 250,
           label: 'Collar',
           structure: 'Collar (Mesosome)',
           functionText: 'Short muscular ring; bears **ventral mouth** anteriorly and encloses the **hollow collar nerve cord**.',
@@ -472,8 +449,8 @@ export const unit1 = {
         },
         {
           id: 'bg-gillpores',
-          x: 305,
-          y: 136,
+          x: 268,
+          y: 235,
           label: 'Gill Pores',
           structure: 'Branchial Region & Gill Pores',
           functionText: 'Paired dorsal openings of the **U-shaped pharyngeal gill slits** for respiratory water exit.',
@@ -481,8 +458,8 @@ export const unit1 = {
         },
         {
           id: 'bg-genital',
-          x: 365,
-          y: 192,
+          x: 275,
+          y: 310,
           label: 'Genital Wings',
           structure: 'Genital Wings',
           functionText: 'Lateral flap-like extensions of the branchiogenital region housing **gonads** (ovaries/testes).',
@@ -490,8 +467,8 @@ export const unit1 = {
         },
         {
           id: 'bg-hepatic',
-          x: 495,
-          y: 130,
+          x: 425,
+          y: 225,
           label: 'Hepatic Caeca',
           structure: 'Hepatic Region (Hepatic Caeca)',
           functionText: 'Dark greenish-brown dorsal sacculations of the intestine secreting digestive enzymes.',
@@ -499,8 +476,8 @@ export const unit1 = {
         },
         {
           id: 'bg-anus',
-          x: 726,
-          y: 160,
+          x: 760,
+          y: 250,
           label: 'Anus',
           structure: 'Abdominal Region & Terminal Anus',
           functionText: 'Tapering posterior trunk ending in terminal **anus**; no post-anal tail in adult.',
@@ -513,30 +490,13 @@ export const unit1 = {
       title: 'Tornaria Larva of *Balanoglossus*',
       tabLabel: 'Tornaria Larva',
       subtitle: 'Pelagic larva showing Echinoderm affinities (Bipinnaria/Auricularia resemblance)',
-      viewBox: '0 0 800 340',
-      svgElements: [
-        // Outer body
-        { tag: 'ellipse', cx: '400', cy: '170', rx: '125', ry: '135', fill: '#E0F2FE', stroke: '#0284C7', strokeWidth: '2.5' },
-        // Apical plate & cilia
-        { tag: 'rect', x: '382', y: '34', width: '36', height: '10', rx: '4', fill: '#F59E0B', stroke: '#B45309', strokeWidth: '1.5' },
-        { tag: 'line', x1: '392', y1: '34', x2: '386', y2: '14', stroke: '#B45309', strokeWidth: '2' },
-        { tag: 'line', x1: '400', y1: '34', x2: '400', y2: '10', stroke: '#B45309', strokeWidth: '2' },
-        { tag: 'line', x1: '408', y1: '34', x2: '414', y2: '14', stroke: '#B45309', strokeWidth: '2' },
-        // Gut: Mouth -> Stomach -> Intestine -> Anus
-        { tag: 'path', d: 'M 335 160 L 375 160 Q 400 135 425 160 Q 435 190 400 205 L 400 295', fill: 'none', stroke: '#0F766E', strokeWidth: '14', strokeLinecap: 'round' },
-        { tag: 'ellipse', cx: '400', cy: '165', rx: '26', ry: '22', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2' },
-        // Circumoral ciliated band
-        { tag: 'path', d: 'M 320 110 Q 360 135 400 105 Q 440 135 480 110', fill: 'none', stroke: '#EC4899', strokeWidth: '3', strokeDasharray: '4 3' },
-        // Telotroch
-        { tag: 'ellipse', cx: '400', cy: '252', rx: '96', ry: '14', fill: 'none', stroke: '#7C3AED', strokeWidth: '3.5', strokeDasharray: '6 4' },
-        // Protocoel
-        { tag: 'ellipse', cx: '400', cy: '86', rx: '14', ry: '18', fill: '#FDE68A', stroke: '#D97706', strokeWidth: '2' },
-      ],
+      viewBox: '0 0 800 500',
+      imageUrl: './diagrams/tornaria-larva.jpg',
       hotspots: [
         {
           id: 'tl-apical',
           x: 400,
-          y: 38,
+          y: 65,
           label: 'Apical Plate',
           structure: 'Apical Plate with Ciliary Tuft & Eye Spots',
           functionText: 'Sensory thickening at anterior pole bearing photoreceptive **eye spots** and **apical tuft**.',
@@ -545,7 +505,7 @@ export const unit1 = {
         {
           id: 'tl-protocoel',
           x: 400,
-          y: 86,
+          y: 118,
           label: 'Protocoel',
           structure: 'Protocoel (Hydrocoel) & Hydropore',
           functionText: 'Anterior coelomic sac opening dorsally via **hydropore**; develops into proboscis coelom.',
@@ -553,8 +513,8 @@ export const unit1 = {
         },
         {
           id: 'tl-circumoral',
-          x: 340,
-          y: 120,
+          x: 335,
+          y: 155,
           label: 'Circumoral Band',
           structure: 'Circumoral Ciliated Band',
           functionText: 'Sinuous pre-oral/post-oral ciliary band creating feeding currents to sweep plankton into the **mouth**.',
@@ -562,8 +522,8 @@ export const unit1 = {
         },
         {
           id: 'tl-stomach',
-          x: 400,
-          y: 165,
+          x: 418,
+          y: 295,
           label: 'Stomach',
           structure: 'Alimentary Canal (Mouth → Stomach → Anus)',
           functionText: 'Complete, curved digestive tract with ventral mouth and posterior terminal **anus**.',
@@ -571,8 +531,8 @@ export const unit1 = {
         },
         {
           id: 'tl-telotroch',
-          x: 465,
-          y: 252,
+          x: 472,
+          y: 385,
           label: 'Telotroch',
           structure: 'Telotroch (Posterior Ciliated Ring)',
           functionText: 'Circular band of strong cilia near the posterior end; primary organ of **swimming locomotion**.',

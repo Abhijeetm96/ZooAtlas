@@ -193,15 +193,26 @@ export function InteractiveDiagram({ diagrams = [] }) {
         {/* SVG Canvas */}
         <div className="lg:col-span-2 p-4 sm:p-6 bg-slate-50/50 dark:bg-slate-950/50 flex items-center justify-center overflow-auto">
           <svg
-            viewBox={diagram.viewBox || '0 0 800 380'}
+            viewBox={diagram.viewBox || '0 0 800 500'}
             style={{ transform: `scale(${zoom})`, transformOrigin: 'center' }}
-            className="w-full h-auto max-h-[420px] select-none transition-transform duration-150"
+            className="w-full h-auto max-h-[440px] select-none transition-transform duration-150 bg-white rounded-xl"
             role="img"
             aria-label={diagram.title}
           >
-            {(diagram.svgElements || []).map((el, i) => (
-              <SvgPrimitive key={i} el={el} />
-            ))}
+            {diagram.imageUrl ? (
+              <image
+                href={diagram.imageUrl}
+                x="0"
+                y="0"
+                width="800"
+                height="500"
+                preserveAspectRatio="xMidYMid meet"
+              />
+            ) : (
+              (diagram.svgElements || []).map((el, i) => (
+                <SvgPrimitive key={i} el={el} />
+              ))
+            )}
 
             {hotspots.map((hs, idx) => {
               const isSelected = !quizMode && selectedHotspot?.id === hs.id;
