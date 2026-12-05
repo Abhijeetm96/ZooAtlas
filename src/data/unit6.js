@@ -196,62 +196,34 @@ export const unit6 = {
   diagrams: [
     {
       id: 'diag-avian-airsacs',
-      title: 'Avian Lungs & 9 Air Sacs (Unidirectional Airflow)',
+      title: 'Avian Lungs & Air Sacs (Unidirectional Airflow)',
       tabLabel: 'Avian Lungs & Air Sacs',
-      subtitle: 'Click pins 1–5 to inspect the trachea, syrinx, parabronchial lung, and anterior/posterior air sacs',
-      viewBox: '0 0 800 330',
-      svgElements: [
-        // Trachea
-        { tag: 'rect', x: '70', y: '140', width: '170', height: '24', rx: '6', fill: '#E2E8F0', stroke: '#475569', strokeWidth: '2.5' },
-        // Syrinx
-        { tag: 'ellipse', cx: '250', cy: '152', rx: '18', ry: '20', fill: '#FDE68A', stroke: '#D97706', strokeWidth: '2.5' },
-        // Anterior Air Sacs
-        { tag: 'ellipse', cx: '350', cy: '95', rx: '55', ry: '34', fill: '#BAE6FD', stroke: '#0284C7', strokeWidth: '2.5' },
-        { tag: 'ellipse', cx: '335', cy: '215', rx: '48', ry: '30', fill: '#BAE6FD', stroke: '#0284C7', strokeWidth: '2.5' },
-        // Compact Parabronchial Lung
-        { tag: 'rect', x: '420', y: '115', width: '125', height: '75', rx: '16', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2.5' },
-        // Parabronchi lines inside lung
-        { tag: 'line', x1: '435', y1: '135', x2: '530', y2: '135', stroke: '#9F1239', strokeWidth: '2', strokeDasharray: '4 3' },
-        { tag: 'line', x1: '435', y1: '152', x2: '530', y2: '152', stroke: '#9F1239', strokeWidth: '2', strokeDasharray: '4 3' },
-        { tag: 'line', x1: '435', y1: '170', x2: '530', y2: '170', stroke: '#9F1239', strokeWidth: '2', strokeDasharray: '4 3' },
-        // Mesobronchus tube to posterior sacs
-        { tag: 'path', d: 'M 268 152 L 590 152', stroke: '#0F766E', strokeWidth: '6', strokeLinecap: 'round' },
-        // Posterior Air Sacs (Posterior Thoracic + Abdominal)
-        { tag: 'ellipse', cx: '630', cy: '115', rx: '52', ry: '36', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2.5' },
-        { tag: 'ellipse', cx: '655', cy: '215', rx: '72', ry: '44', fill: '#99F6E4', stroke: '#0F766E', strokeWidth: '2.5' },
-      ],
+      subtitle: 'Click pins 1–4 to inspect the trachea, parabronchial lung, and anterior/posterior air sacs',
+      viewBox: '0 0 800 500',
+      imageUrl: './diagrams/avian-lungs.jpg',
       hotspots: [
         {
           id: 'av-trachea',
-          x: 150,
-          y: 152,
-          label: 'Trachea',
-          structure: 'Trachea (Complete Cartilaginous Rings)',
-          functionText: 'Long windpipe supported by **complete bony/cartilaginous rings** (unlike C-shaped rings in mammals).',
-          examRelevance: 'Conducts air to and from the syrinx.',
-        },
-        {
-          id: 'av-syrinx',
-          x: 250,
-          y: 152,
-          label: 'Syrinx',
-          structure: 'Syrinx (Avian Voice Box)',
-          functionText: 'Located at the **bifurcation of trachea into bronchi**; contains vibratory tympaniform membranes.',
-          examRelevance: 'Unique sound-producing organ of birds (larynx has no vocal cords).',
+          x: 145,
+          y: 355,
+          label: 'Trachea & Bronchi',
+          structure: 'Trachea, Syrinx & Primary Bronchi',
+          functionText: 'Long windpipe supported by **complete cartilaginous rings**; **syrinx** sits at bronchial bifurcation.',
+          examRelevance: 'Conducts air to and from posterior air sacs.',
         },
         {
           id: 'av-ant-sacs',
-          x: 350,
-          y: 95,
+          x: 190,
+          y: 225,
           label: 'Anterior Air Sacs',
-          structure: 'Anterior Air Sacs (4–5: Cervical, Interclavicular, Ant. Thoracic)',
-          functionText: 'Thin-walled, avascular bellows that receive **stale air** from the lungs during Inspiration 2 and expel it during Expiration 2.',
+          structure: 'Anterior Air Sacs (Cervical, Interclavicular, Ant. Thoracic)',
+          functionText: 'Thin-walled, avascular bellows receiving **stale air** from lungs during Inspiration 2 and expelling it during Expiration 2.',
           examRelevance: 'Air sacs do NOT perform gas exchange themselves.',
         },
         {
           id: 'av-lung',
-          x: 482,
-          y: 152,
+          x: 455,
+          y: 155,
           label: 'Parabronchial Lung',
           structure: 'Compact Inelastic Lung (Parabronchi)',
           functionText: 'Lacks blind alveoli; composed of open-ended **parabronchi** & **air capillaries** where **cross-current gas exchange** occurs.',
@@ -259,8 +231,8 @@ export const unit6 = {
         },
         {
           id: 'av-post-sacs',
-          x: 655,
-          y: 215,
+          x: 615,
+          y: 345,
           label: 'Posterior Air Sacs',
           structure: 'Posterior Air Sacs (Post. Thoracic & Abdominal)',
           functionText: 'Receive **fresh O₂-rich air** on Inspiration 1 and push it forward through the lungs on Expiration 1.',

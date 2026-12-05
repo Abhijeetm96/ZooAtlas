@@ -337,23 +337,13 @@ export const unit5 = {
       title: 'L.S. of a Typical Mammalian Tooth (Crown, Neck & Root)',
       tabLabel: 'Mammalian Tooth L.S.',
       subtitle: 'Click pins 1–5 to inspect Enamel, Dentine, Pulp Cavity, Cementum & Gingiva',
-      viewBox: '0 0 800 300',
-      svgElements: [
-        // Alveolar bone & gum
-        { tag: 'rect', x: '220', y: '145', width: '360', height: '125', rx: '12', fill: '#E2E8F0', stroke: '#64748B', strokeWidth: '2' },
-        { tag: 'rect', x: '220', y: '128', width: '360', height: '24', rx: '8', fill: '#FDA4AF', stroke: '#BE123C', strokeWidth: '2' },
-        // Enamel cap
-        { tag: 'path', d: 'M 335 128 C 335 45, 465 45, 465 128 Z', fill: '#FFFFFF', stroke: '#0F766E', strokeWidth: '3' },
-        // Dentine
-        { tag: 'path', d: 'M 350 128 C 350 65, 450 65, 450 128 L 435 245 L 415 245 L 400 185 L 385 245 L 365 245 Z', fill: '#FEF3C7', stroke: '#D97706', strokeWidth: '2' },
-        // Pulp cavity
-        { tag: 'path', d: 'M 378 128 C 378 95, 422 95, 422 128 L 415 235 L 400 175 L 385 235 Z', fill: '#FECDD3', stroke: '#E11D48', strokeWidth: '2' },
-      ],
+      viewBox: '0 0 800 500',
+      imageUrl: './diagrams/tooth-anatomy.svg',
       hotspots: [
         {
           id: 'tl-enamel',
           x: 400,
-          y: 66,
+          y: 85,
           label: 'Enamel',
           structure: 'Enamel (Ectodermal — Ameloblasts)',
           functionText: '**Hardest biological substance** (~96% hydroxyapatite); covers the **crown**; non-living and avascular.',
@@ -361,8 +351,8 @@ export const unit5 = {
         },
         {
           id: 'tl-dentine',
-          x: 365,
-          y: 112,
+          x: 355,
+          y: 165,
           label: 'Dentine',
           structure: 'Dentine (Mesodermal — Odontoblasts)',
           functionText: 'Ivory-like calcified matrix forming bulk of tooth; traversed by **odontoblast processes**.',
@@ -371,7 +361,7 @@ export const unit5 = {
         {
           id: 'tl-pulp',
           x: 400,
-          y: 135,
+          y: 215,
           label: 'Pulp Cavity',
           structure: 'Pulp Cavity & Root Canal',
           functionText: 'Central soft connective tissue containing **blood vessels, nerves, and odontoblasts** entering via **apical foramen**.',
@@ -379,8 +369,8 @@ export const unit5 = {
         },
         {
           id: 'tl-gum',
-          x: 280,
-          y: 140,
+          x: 310,
+          y: 235,
           label: 'Gingiva (Gum)',
           structure: 'Gingiva & Neck of Tooth',
           functionText: 'Vascular oral mucosa surrounding the **neck** (junction of crown and root).',
@@ -389,7 +379,7 @@ export const unit5 = {
         {
           id: 'tl-cementum',
           x: 365,
-          y: 215,
+          y: 355,
           label: 'Cementum & Socket',
           structure: 'Cementum & Alveolar Socket',
           functionText: 'Bone-like **cementum** coats the root and anchors **periodontal ligament** fibres into jawbone.',

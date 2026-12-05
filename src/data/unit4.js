@@ -339,28 +339,13 @@ export const unit4 = {
       title: 'V.S. of Mammalian Skin (Epidermis, Dermis & Derivatives)',
       tabLabel: 'Mammalian Skin V.S.',
       subtitle: 'Click pins 1–5 to inspect skin layers, hair follicle, sebaceous & sweat glands',
-      viewBox: '0 0 800 320',
-      svgElements: [
-        // Epidermis
-        { tag: 'rect', x: '80', y: '60', width: '640', height: '42', fill: '#FDE68A', stroke: '#B45309', strokeWidth: '2' },
-        // Dermis
-        { tag: 'rect', x: '80', y: '102', width: '640', height: '140', fill: '#FECDD3', stroke: '#BE123C', strokeWidth: '2' },
-        // Subcutaneous fat
-        { tag: 'rect', x: '80', y: '242', width: '640', height: '38', fill: '#FEF3C7', stroke: '#D97706', strokeWidth: '1.5' },
-        // Hair shaft & follicle
-        { tag: 'path', d: 'M 290 220 L 340 25', stroke: '#334155', strokeWidth: '8', strokeLinecap: 'round' },
-        { tag: 'ellipse', cx: '290', cy: '220', rx: '16', ry: '20', fill: '#94A3B8', stroke: '#334155', strokeWidth: '2' },
-        // Sebaceous gland
-        { tag: 'ellipse', cx: '335', cy: '145', rx: '22', ry: '14', fill: '#FCD34D', stroke: '#B45309', strokeWidth: '2' },
-        // Sweat gland (coiled)
-        { tag: 'circle', cx: '530', cy: '200', r: '22', fill: '#BAE6FD', stroke: '#0284C7', strokeWidth: '2.5' },
-        { tag: 'path', d: 'M 530 178 L 530 60', stroke: '#0284C7', strokeWidth: '4' },
-      ],
+      viewBox: '0 0 800 500',
+      imageUrl: './diagrams/mammalian-skin.jpg',
       hotspots: [
         {
           id: 'sk-epidermis',
-          x: 180,
-          y: 80,
+          x: 655,
+          y: 140,
           label: 'Epidermis',
           structure: 'Epidermis (Stratum Corneum & Germinativum)',
           functionText: '**Ectodermal** outer layer; dead keratinized **stratum corneum** prevents desiccation; basal **Malpighian layer** divides.',
@@ -368,8 +353,8 @@ export const unit4 = {
         },
         {
           id: 'sk-dermis',
-          x: 180,
-          y: 170,
+          x: 655,
+          y: 265,
           label: 'Dermis (Corium)',
           structure: 'Dermis (Mesodermal Connective Tissue)',
           functionText: 'Contains collagen fibres, blood capillaries, nerve endings, and **chromatophores**.',
@@ -377,8 +362,8 @@ export const unit4 = {
         },
         {
           id: 'sk-hair',
-          x: 315,
-          y: 120,
+          x: 385,
+          y: 225,
           label: 'Hair Follicle',
           structure: 'Hair Shaft & Follicle (α-Keratin)',
           functionText: 'Epidermal invagination into dermis; **arrector pili** smooth muscle erects hair for insulation.',
@@ -386,8 +371,8 @@ export const unit4 = {
         },
         {
           id: 'sk-sebaceous',
-          x: 335,
-          y: 145,
+          x: 325,
+          y: 185,
           label: 'Sebaceous Gland',
           structure: 'Sebaceous (Oil) Gland',
           functionText: '**Holocrine** gland opening into hair follicle; secretes oily **sebum** to lubricate hair & skin.',
@@ -395,8 +380,8 @@ export const unit4 = {
         },
         {
           id: 'sk-sweat',
-          x: 530,
-          y: 200,
+          x: 525,
+          y: 305,
           label: 'Sweat Gland',
           structure: 'Sudoriferous (Sweat) Gland',
           functionText: 'Coiled tubular **eccrine/apocrine** gland in dermis; regulates body temperature via **evaporative cooling**.',
@@ -483,27 +468,13 @@ export const unit4 = {
       title: 'Structure of a Typical Quill / Contour Feather (Aves)',
       tabLabel: 'Feather Structure',
       subtitle: 'Click pins 1–4 to inspect Calamus, Rachis, Vane (Barbs & Barbules), and Aftershaft',
-      viewBox: '0 0 800 260',
-      svgElements: [
-        // Vane
-        { tag: 'ellipse', cx: '470', cy: '130', rx: '230', ry: '72', fill: '#CCFBF1', stroke: '#0F766E', strokeWidth: '2.5' },
-        // Shaft (Calamus + Rachis)
-        { tag: 'line', x1: '85', y1: '130', x2: '700', y2: '130', stroke: '#B45309', strokeWidth: '8', strokeLinecap: 'round' },
-        // Superior & Inferior umbilicus
-        { tag: 'circle', cx: '105', cy: '130', r: '5', fill: '#0F172A' },
-        { tag: 'circle', cx: '238', cy: '130', r: '5', fill: '#0F172A' },
-        // Barb lines
-        { tag: 'line', x1: '300', y1: '130', x2: '340', y2: '78', stroke: '#0F766E', strokeWidth: '1.5' },
-        { tag: 'line', x1: '360', y1: '130', x2: '400', y2: '68', stroke: '#0F766E', strokeWidth: '1.5' },
-        { tag: 'line', x1: '420', y1: '130', x2: '460', y2: '62', stroke: '#0F766E', strokeWidth: '1.5' },
-        { tag: 'line', x1: '300', y1: '130', x2: '340', y2: '182', stroke: '#0F766E', strokeWidth: '1.5' },
-        { tag: 'line', x1: '360', y1: '130', x2: '400', y2: '192', stroke: '#0F766E', strokeWidth: '1.5' },
-      ],
+      viewBox: '0 0 800 500',
+      imageUrl: './diagrams/feather-structure.png',
       hotspots: [
         {
           id: 'ft-calamus',
-          x: 165,
-          y: 130,
+          x: 300,
+          y: 445,
           label: 'Calamus (Quill)',
           structure: 'Calamus (Hollow Quill)',
           functionText: 'Basal hollow, semi-transparent tube anchored in **feather follicle**; bears **inferior & superior umbilicus**.',
@@ -511,8 +482,8 @@ export const unit4 = {
         },
         {
           id: 'ft-rachis',
-          x: 450,
-          y: 130,
+          x: 300,
+          y: 295,
           label: 'Rachis',
           structure: 'Rachis (Solid Shaft)',
           functionText: 'Distal solid, pith-filled axis supporting the **vane (vexillum)**.',
@@ -520,8 +491,8 @@ export const unit4 = {
         },
         {
           id: 'ft-vane',
-          x: 380,
-          y: 90,
+          x: 530,
+          y: 350,
           label: 'Vane & Barbules',
           structure: 'Vane (Barbs + Interlocking Barbules)',
           functionText: 'Parallel **barbs** carry **proximal & distal barbules** interlocked by microscopic **hooklets (hamuli / barbicels)**.',
@@ -529,9 +500,9 @@ export const unit4 = {
         },
         {
           id: 'ft-aftershaft',
-          x: 238,
-          y: 130,
-          label: 'Superior Umbilicus',
+          x: 345,
+          y: 410,
+          label: 'Aftershaft',
           structure: 'Superior Umbilicus & Aftershaft (Hyporachis)',
           functionText: 'Small tuft of downy **aftershaft** arises near superior umbilicus for thermal **insulation**.',
           examRelevance: 'Well-developed in game birds & emus.',
