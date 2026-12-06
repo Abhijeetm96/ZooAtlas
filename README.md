@@ -15,7 +15,7 @@ An interactive B.Sc. Zoology (Semester V, Course **B050502T: Diversity of Chorda
 - **Reading Depth & Accessibility**: Switch between *Detailed Study*, *Quick Revision*, and *Advanced Understanding*, plus adjustable reading font sizes (`A- / A / A+`), light/dark themes, focus mode, and `Ctrl+K` / `⌘K` global search.
 - **Explore, Practice & Revision Workspaces**:
   - Interactive diagrams, simulations, mind maps, and comparative anatomy tables
-  - **Interactive Model Library (Phase 1)**: 20 models across all eight syllabus units, combining layered anatomy schematics, cross-sections, process/timeline controls, comparative explorers, and existing simulations. 3D models are deferred until appropriately licensed assets are available.
+  - **Interactive Model Library (Phase 1)**: 20 models across all eight syllabus units, combining source-backed scientific illustrations, interactive lesson diagrams, process/timeline controls, comparative explorers, and existing simulations. Conceptual controls are identified separately from anatomical figures; 3D models are deferred until appropriately licensed assets are available.
   - Conventional B.Sc. Taxonomy (up to Orders) vs. Modern Phylogenomic Clades (*Ambulacraria*, *Olfactores*, *Amniota*, *Sauropsida*)
   - Alphabetical Scientific Glossary (`35` entries) and Exam Diagram Drawing Drills
   - Active-recall flashcards (`40` cards) and CBT practice MCQs (`27` questions)

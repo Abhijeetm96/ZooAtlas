@@ -5,9 +5,24 @@ export const PHASE_ONE_MODELS = [
     topicId: 'u1-origin',
     title: 'Chordate body plan',
     category: 'Anatomy',
-    summary: 'Explore how the diagnostic chordate features vary across representative groups.',
+    summary: 'Inspect a source-backed chordate figure and explore its diagnostic structures.',
     objective: 'Identify the notochord, dorsal hollow nerve cord, pharyngeal slits and post-anal tail.',
-    native: { type: 'simulation', id: 'chordate-fate' },
+    illustrationId: 'diag-chordate-plan',
+    mode: 'anatomy',
+    systems: [
+      {
+        id: 'hallmarks',
+        label: 'Chordate characters',
+        color: '#0f766e',
+        structures: [
+          { id: 'notochord', label: 'Notochord', detail: 'A flexible axial support rod positioned ventral to the dorsal hollow nerve cord.' },
+          { id: 'nerve-cord', label: 'Dorsal hollow nerve cord', detail: 'A hollow nerve cord lies dorsal to the notochord; in vertebrates its anterior region develops into the brain.' },
+          { id: 'pharyngeal-slits', label: 'Pharyngeal slits', detail: 'Pharyngeal openings are present in chordates at some life stage; their function varies across groups.' },
+          { id: 'post-anal-tail', label: 'Post-anal tail', detail: 'A tail extends beyond the anus during at least one stage of chordate development.' },
+        ],
+      },
+    ],
+    note: 'The illustration is a generalized plan, not a scale drawing or a single species. The number and function of pharyngeal slits vary among chordates.',
   },
   {
     id: 'balanoglossus-anatomy',
@@ -15,10 +30,11 @@ export const PHASE_ONE_MODELS = [
     topicId: 'u1-hemichordata',
     title: 'Balanoglossus internal anatomy',
     category: 'Anatomy',
-    summary: 'Toggle organ-system layers in a schematic of the acorn worm.',
+    summary: 'Explore organ systems alongside a source-backed acorn worm anatomy figure.',
     objective: 'Relate the proboscis, collar and trunk to the digestive, circulatory and nervous systems.',
     mode: 'anatomy',
-    shape: 'acorn',
+    illustrationId: 'diag-acorn-worm-wikimedia',
+    note: 'The source figure shows a generalized enteropneust, not a species-specific Balanoglossus specimen.',
     systems: [
       {
         id: 'regions',
@@ -70,6 +86,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Step through the transition from a planktonic tornaria larva to a young acorn worm.',
     objective: 'Distinguish larval features from the body regions that form during metamorphosis.',
     mode: 'timeline',
+    illustrationId: 'diag-tornaria-wikimedia',
     stages: [
       { title: 'Tornaria larva', detail: 'A free-swimming, ciliated larval stage with a conspicuous band of locomotory cilia.', features: ['Planktonic movement', 'Ciliated bands', 'Bilateral larval organization'] },
       { title: 'Metamorphic transition', detail: 'Larval organization is reorganized as the juvenile body plan develops.', features: ['Larval structures regress or are remodeled', 'Adult body regions become distinguishable'] },
@@ -83,10 +100,10 @@ export const PHASE_ONE_MODELS = [
     topicId: 'u2-cephalochordata',
     title: 'Amphioxus complete anatomy',
     category: 'Anatomy',
-    summary: 'Isolate anatomical layers and inspect structures in a simplified lancelet schematic.',
+    summary: 'Explore key structures alongside a source-backed Amphioxus anatomy plate.',
     objective: 'Connect chordate features with the pharyngeal, digestive and circulatory systems.',
     mode: 'anatomy',
-    shape: 'lancelet',
+    illustrationId: 'diag-amphioxus',
     systems: [
       {
         id: 'axial',
@@ -135,16 +152,16 @@ export const PHASE_ONE_MODELS = [
     topicId: 'u2-cephalochordata',
     title: 'Amphioxus transverse section',
     category: 'Anatomy',
-    summary: 'Move an adjustable section from the pharynx through the trunk to the tail.',
+    summary: 'Compare the pharyngeal, gonadal and intestinal sections shown in the source plate.',
     objective: 'Compare the structures present at different anteroposterior levels.',
     mode: 'section',
+    illustrationId: 'diag-amphioxus-ts',
     sections: [
-      { title: 'Oral region', detail: 'The anterior section is associated with the oral hood and buccal structures.', structures: ['Buccal cavity', 'Notochord', 'Dorsal nerve cord'] },
       { title: 'Pharyngeal region', detail: 'The pharynx dominates this level; gill slits open into the surrounding atrium.', structures: ['Notochord', 'Dorsal nerve cord', 'Pharynx', 'Gill bars', 'Atrium'] },
-      { title: 'Intestinal region', detail: 'The pharynx has ended and the digestive tract occupies the central region.', structures: ['Notochord', 'Dorsal nerve cord', 'Intestine', 'Myomeres'] },
-      { title: 'Caudal region', detail: 'The posterior trunk is dominated by axial support and segmented musculature.', structures: ['Notochord', 'Dorsal nerve cord', 'Myomeres'] },
+      { title: 'Gonadal region', detail: 'The body wall surrounds the coelomic spaces and gonads at this level.', structures: ['Notochord', 'Dorsal nerve cord', 'Gonads', 'Atrium'] },
+      { title: 'Intestinal region', detail: 'The digestive tract is visible within the surrounding body and atrial space.', structures: ['Notochord', 'Dorsal nerve cord', 'Intestine', 'Atrium'] },
     ],
-    note: 'Cross-sections are schematic and not to scale.',
+    note: 'The historical plate shows three selected levels, not a continuous scan. The selector changes the description and does not generate a new tissue slice.',
   },
   {
     id: 'amphioxus-filter-feeding',
@@ -155,6 +172,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Follow water and food through the pharyngeal filter-feeding pathway.',
     objective: 'Trace water flow separately from the movement of trapped food particles.',
     mode: 'process',
+    illustrationId: 'diag-amphioxus-pharynx-cs',
     steps: [
       { title: 'Water enters', detail: 'Cilia draw water through the oral hood into the pharynx.', route: 'Oral hood → pharynx' },
       { title: 'Food is trapped', detail: 'Mucus produced by the endostyle traps suspended food particles.', route: 'Endostyle mucus → food-bearing mucus' },
@@ -169,10 +187,11 @@ export const PHASE_ONE_MODELS = [
     topicId: 'u2-urochordata',
     title: 'Herdmania internal anatomy',
     category: 'Anatomy',
-    summary: 'Toggle the major organ systems in a schematic of an adult ascidian.',
+    summary: 'Explore organ systems alongside the curriculum diagram of an adult ascidian.',
     objective: 'Relate the branchial basket, atrial cavity, digestive loop and siphons.',
     mode: 'anatomy',
-    shape: 'ascidian',
+    diagramId: 'diag-herdmania',
+    note: 'This is the curriculum teaching diagram, not a source-verified species-specific plate; the organ-system guide below is textual.',
     systems: [
       {
         id: 'body',
@@ -220,7 +239,8 @@ export const PHASE_ONE_MODELS = [
       { title: 'Attachment and change', detail: 'After attachment, the larval tail and associated chordate structures are resorbed.', features: ['Settlement', 'Tail resorption', 'Reorganization'] },
       { title: 'Sessile adult', detail: 'The adult is adapted for filter feeding and no longer retains the larval tail notochord.', features: ['Branchial basket', 'Incurrent and excurrent siphons', 'Sessile habit'] },
     ],
-    note: 'The sequence is a teaching schematic; it does not depict a species-specific anatomical plate.',
+    diagramId: 'diag-ascidian-tadpole',
+    note: 'The stage selector is a teaching sequence; the lesson diagram shows the Herdmania tadpole larva rather than a full adult comparison.',
   },
   {
     id: 'vertebrate-classification',
@@ -238,10 +258,10 @@ export const PHASE_ONE_MODELS = [
     topicId: 'u3-snakes',
     title: 'Snake dentition and skull comparison',
     category: 'Comparative anatomy',
-    summary: 'Compare the four conventional fang arrangements using selectable schematic profiles.',
+    summary: 'Compare the conventional fang arrangements alongside a source-backed comparative figure.',
     objective: 'Distinguish fang position and mobility in aglyphous, opisthoglyphous, proteroglyphous and solenoglyphous conditions.',
     mode: 'comparison',
-    visual: 'fang',
+    illustrationId: 'diag-snake-fangs',
     items: [
       { title: 'Aglyphous', detail: 'Teeth are not differentiated into specialized front or rear venom-conducting fangs.', traits: ['No specialized grooved or hollow fang', 'Teeth are generally similar in form'] },
       { title: 'Opisthoglyphous', detail: 'Enlarged grooved teeth are positioned toward the rear of the maxilla.', traits: ['Rear-positioned fang', 'Groove aids venom delivery'] },
@@ -269,7 +289,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Compare axial and appendicular support across representative vertebrate groups.',
     objective: 'Identify shared skeletal regions while distinguishing taxon-specific specializations.',
     mode: 'comparison',
-    visual: 'skeleton',
+    illustrationId: 'diag-comparative-skeleton-1936',
     items: [
       { title: 'Fish', shape: 'fish', detail: 'The axial skeleton supports the trunk; paired fins provide appendicular support in jawed fishes.', traits: ['Skull and vertebral column', 'Paired fins in jawed fishes', 'Fin rays or supporting elements vary among groups'] },
       { title: 'Amphibian', shape: 'tetrapod', detail: 'Tetrapod limbs and girdles support movement on land, while many species retain adaptations for aquatic movement.', traits: ['Forelimb and hindlimb', 'Pectoral and pelvic girdles', 'Vertebral regions vary among living groups'] },
@@ -288,6 +308,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Explore jaw-support relationships and the evolutionary transformation toward the mammalian middle ear.',
     objective: 'Compare jaw suspension patterns and the changing roles of ancestral skeletal elements.',
     native: { type: 'simulation', id: 'jaw-ear' },
+    illustrationId: 'diag-autodiastyly',
   },
   {
     id: 'ruminant-digestion',
@@ -298,6 +319,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Follow ingesta through the four stomach compartments and rumination cycle.',
     objective: 'Distinguish the roles of the rumen, reticulum, omasum and abomasum.',
     native: { type: 'simulation', id: 'ruminant-gut' },
+    illustrationId: 'diag-ruminant-mammal-stomachs',
   },
   {
     id: 'countercurrent-exchange',
@@ -308,6 +330,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Compare opposing and same-direction water and blood flow at the fish gill.',
     objective: 'Explain how opposing flow maintains a diffusion gradient along the exchange surface.',
     native: { type: 'simulation', id: 'gill-exchange' },
+    diagramId: 'diag-gill-types',
   },
   {
     id: 'avian-respiration',
@@ -318,6 +341,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Move an air parcel through the avian respiratory system over two breathing cycles.',
     objective: 'Trace airflow through air sacs and parabronchi and identify where gas exchange occurs.',
     mode: 'process',
+    diagramId: 'diag-avian-airsacs',
     steps: [
       { title: 'First inhalation', detail: 'Fresh air moves through the trachea and primary bronchus, with much of it entering posterior air sacs.', route: 'Trachea → posterior air sacs' },
       { title: 'First exhalation', detail: 'Air from posterior air sacs is driven through the lungs and parabronchi, where gas exchange occurs.', route: 'Posterior air sacs → parabronchi' },
@@ -335,6 +359,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Compare heart organization and circulation across major vertebrate groups.',
     objective: 'Relate chamber organization to the path of blood through pulmonary or branchial and systemic circuits.',
     native: { type: 'simulation', id: 'heart-mixing' },
+    diagramId: 'diag-heart-evol',
   },
   {
     id: 'aortic-arches',
@@ -355,6 +380,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Explore pronephric, mesonephric, opisthonephric and metanephric organization.',
     objective: 'Compare the position and developmental significance of vertebrate kidney forms.',
     mode: 'timeline',
+    illustrationId: 'diag-embryo-pronephros-metanephros',
     stages: [
       { title: 'Pronephros', detail: 'An anterior, early kidney form; it is transient in amniote development and functional in some larval vertebrates.', features: ['Anterior position', 'Early developmental form', 'Function depends on lineage'] },
       { title: 'Mesonephros', detail: 'A more posterior kidney form that functions in embryos of amniotes and in some adult anamniotes.', features: ['Intermediate developmental form', 'Tubules associated with a nephric duct', 'Adult role varies among groups'] },
@@ -372,6 +398,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Compare dorsal brain regions across fish, frog, reptile, bird and mammal.',
     objective: 'Recognize conserved brain divisions and class-specific differences in relative development.',
     native: { type: 'explorer', id: 'brain' },
+    illustrationId: 'diag-encephalon',
   },
 ];
 
