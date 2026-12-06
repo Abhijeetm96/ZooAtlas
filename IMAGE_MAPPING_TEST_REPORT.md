@@ -8,30 +8,30 @@ Executed `resolveConceptResources()` across all **94** normalized concepts.
 
 | Unit | Concept ID | Expected IDs | Resolved IDs | Cross-Unit | Status |
 |---|---|---|---|---|---|
-| unit-1 | `u1-c01-chordate-body-plan` | diag-chordate-plan, diag-ch1-provided-01 | diag-chordate-plan, diag-ch1-provided-01 | — | PASS |
+| unit-1 | `u1-c01-chordate-body-plan` | diag-ch1-provided-01, diag-chordate-plan | diag-ch1-provided-01, diag-chordate-plan | — | PASS |
 | unit-1 | `u1-c02-phylogenetic-tree` | diag-ch1-provided-02 | diag-ch1-provided-02 | — | PASS |
 | unit-1 | `u1-c03-embryology-pax` | diag-ch1-provided-03 | diag-ch1-provided-03 | — | PASS |
-| unit-1 | `u1-c04-historical-theories` | diag-ascidians-balano-1905, diag-ch1-provided-04 | diag-ascidians-balano-1905, diag-ch1-provided-04 | — | PASS |
-| unit-1 | `u1-c05-paedomorphosis-fossils` | diag-pikaia-fossil, diag-ch1-provided-05 | diag-pikaia-fossil, diag-ch1-provided-05 | — | PASS |
-| unit-1 | `u1-c06-protochordates-overview` | diag-ascidians-balano-1905, diag-ch1-provided-06 | diag-ascidians-balano-1905, diag-ch1-provided-06 | — | PASS |
+| unit-1 | `u1-c04-historical-theories` | diag-ch1-provided-04, diag-ascidians-balano-1905 | diag-ch1-provided-04, diag-ascidians-balano-1905 | — | PASS |
+| unit-1 | `u1-c05-paedomorphosis-fossils` | diag-ch1-provided-05, diag-pikaia-fossil | diag-ch1-provided-05, diag-pikaia-fossil | — | PASS |
+| unit-1 | `u1-c06-protochordates-overview` | diag-ch1-provided-06, diag-ascidians-balano-1905 | diag-ch1-provided-06, diag-ascidians-balano-1905 | — | PASS |
 | unit-1 | `u1-c07-vertebrate-classes` | diag-ch1-provided-07 | diag-ch1-provided-07 | — | PASS |
-| unit-1 | `u1-c08-hemichordata-status` | diag-acorn-worm-wikimedia, diag-ch1-provided-08 | diag-acorn-worm-wikimedia, diag-ch1-provided-08 | — | PASS |
-| unit-1 | `u1-c09-enteropneusta-pterobranchia` | diag-acorn-worm-wikimedia, diag-ch1-provided-09 | diag-acorn-worm-wikimedia, diag-ch1-provided-09 | — | PASS |
-| unit-1 | `u1-c10-stomochord-vs-notochord` | diag-balano-ls, diag-ch1-provided-10 | diag-balano-ls, diag-ch1-provided-10 | — | PASS |
-| unit-1 | `u1-c11-balano-habitat-morphology` | diag-acorn-worm-wikimedia, diag-ch1-provided-11 | diag-acorn-worm-wikimedia, diag-ch1-provided-11 | — | PASS |
+| unit-1 | `u1-c08-hemichordata-status` | diag-ch1-provided-08, diag-acorn-worm-wikimedia | diag-ch1-provided-08, diag-acorn-worm-wikimedia | — | PASS |
+| unit-1 | `u1-c09-enteropneusta-pterobranchia` | diag-ch1-provided-09, diag-acorn-worm-wikimedia | diag-ch1-provided-09, diag-acorn-worm-wikimedia | — | PASS |
+| unit-1 | `u1-c10-stomochord-vs-notochord` | diag-ch1-provided-10, diag-balano-ls | diag-ch1-provided-10, diag-balano-ls | — | PASS |
+| unit-1 | `u1-c11-balano-habitat-morphology` | diag-ch1-provided-11, diag-acorn-worm-wikimedia | diag-ch1-provided-11, diag-acorn-worm-wikimedia | — | PASS |
 | unit-1 | `u1-c12-balano-coelom` | diag-ch1-provided-12 | diag-ch1-provided-12 | — | PASS |
-| unit-1 | `u1-c13-balano-anterior-complex` | diag-balano-ls, diag-ch1-provided-13 | diag-balano-ls, diag-ch1-provided-13 | — | PASS |
-| unit-1 | `u1-c14-balano-digestive` | diag-balano-ls, diag-ch1-provided-14 | diag-balano-ls, diag-ch1-provided-14 | — | PASS |
-| unit-1 | `u1-c15-balano-feeding` | diag-balano-ls, diag-ch1-provided-15 | diag-balano-ls, diag-ch1-provided-15 | — | PASS |
-| unit-1 | `u1-c16-balano-branchial` | diag-balano-ts, diag-ch1-provided-16 | diag-balano-ts, diag-ch1-provided-16 | — | PASS |
-| unit-1 | `u1-c17-balano-circulation` | diag-balano-ls, diag-ch1-provided-17 | diag-balano-ls, diag-ch1-provided-17 | — | PASS |
-| unit-1 | `u1-c18-balano-excretion` | diag-balano-ls, diag-ch1-provided-18 | diag-balano-ls, diag-ch1-provided-18 | — | PASS |
-| unit-1 | `u1-c19-balano-nervous` | diag-balano-ts, diag-ch1-provided-19 | diag-balano-ts, diag-ch1-provided-19 | — | PASS |
-| unit-1 | `u1-c20-balano-reproduction` | diag-acorn-worm-wikimedia, diag-ch1-provided-20 | diag-acorn-worm-wikimedia, diag-ch1-provided-20 | — | PASS |
-| unit-1 | `u1-c21-tornaria-anatomy` | diag-tornaria-wikimedia, diag-ch1-provided-21 | diag-tornaria-wikimedia, diag-ch1-provided-21 | — | PASS |
-| unit-1 | `u1-c22-tornaria-metamorphosis` | diag-tornaria-wikimedia, diag-ch1-provided-22 | diag-tornaria-wikimedia, diag-ch1-provided-22 | — | PASS |
-| unit-1 | `u1-c23-balano-affinities` | diag-ascidians-balano-1905, diag-ch1-provided-23 | diag-ascidians-balano-1905, diag-ch1-provided-23 | — | PASS |
-| unit-1 | `u1-c24-chordate-vs-nonchordate` | diag-chordate-plan, diag-ch1-provided-24 | diag-chordate-plan, diag-ch1-provided-24 | — | PASS |
+| unit-1 | `u1-c13-balano-anterior-complex` | diag-ch1-provided-13, diag-balano-ls | diag-ch1-provided-13, diag-balano-ls | — | PASS |
+| unit-1 | `u1-c14-balano-digestive` | diag-ch1-provided-14, diag-balano-ls | diag-ch1-provided-14, diag-balano-ls | — | PASS |
+| unit-1 | `u1-c15-balano-feeding` | diag-ch1-provided-15, diag-balano-ls | diag-ch1-provided-15, diag-balano-ls | — | PASS |
+| unit-1 | `u1-c16-balano-branchial` | diag-ch1-provided-16, diag-balano-ts | diag-ch1-provided-16, diag-balano-ts | — | PASS |
+| unit-1 | `u1-c17-balano-circulation` | diag-ch1-provided-17, diag-balano-ls | diag-ch1-provided-17, diag-balano-ls | — | PASS |
+| unit-1 | `u1-c18-balano-excretion` | diag-ch1-provided-18, diag-balano-ls | diag-ch1-provided-18, diag-balano-ls | — | PASS |
+| unit-1 | `u1-c19-balano-nervous` | diag-ch1-provided-19, diag-balano-ts | diag-ch1-provided-19, diag-balano-ts | — | PASS |
+| unit-1 | `u1-c20-balano-reproduction` | diag-ch1-provided-20, diag-acorn-worm-wikimedia | diag-ch1-provided-20, diag-acorn-worm-wikimedia | — | PASS |
+| unit-1 | `u1-c21-tornaria-anatomy` | diag-ch1-provided-21, diag-tornaria-wikimedia | diag-ch1-provided-21, diag-tornaria-wikimedia | — | PASS |
+| unit-1 | `u1-c22-tornaria-metamorphosis` | diag-ch1-provided-22, diag-tornaria-wikimedia | diag-ch1-provided-22, diag-tornaria-wikimedia | — | PASS |
+| unit-1 | `u1-c23-balano-affinities` | diag-ch1-provided-23, diag-ascidians-balano-1905 | diag-ch1-provided-23, diag-ascidians-balano-1905 | — | PASS |
+| unit-1 | `u1-c24-chordate-vs-nonchordate` | diag-ch1-provided-24, diag-chordate-plan | diag-ch1-provided-24, diag-chordate-plan | — | PASS |
 | unit-2 | `u2-c01-ceph-general` | diag-amphioxus-external | diag-amphioxus-external | — | PASS |
 | unit-2 | `u2-c02-amphioxus-habitat-morph` | diag-amphioxus, diag-amphioxus-external | diag-amphioxus, diag-amphioxus-external | — | PASS |
 | unit-2 | `u2-c03-amphioxus-axial-myotomes` | diag-amphioxus-external, diag-amphioxus-dorsal-cs | diag-amphioxus-external, diag-amphioxus-dorsal-cs | — | PASS |

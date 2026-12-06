@@ -63,3 +63,24 @@ test('all supplied Chapter 1 diagrams exist and are linked to their matching con
     assert.match(diagram.attribution, /license were not supplied and remain unverified/);
   });
 });
+
+test('all supplied figures are available from the Chapter 1 topic routes', () => {
+  const topicFigureIds = {
+    'u1-origin': [1, 2, 3, 4, 5, 24],
+    'u1-classification': [6, 7],
+    'u1-hemichordata': Array.from({ length: 16 }, (_, index) => index + 8),
+  };
+
+  for (const [topicId, figureNumbers] of Object.entries(topicFigureIds)) {
+    const diagrams = resolveConceptResources(unit1, undefined, topicId).diagrams;
+    const resolvedIds = new Set(diagrams.map((diagram) => diagram.id));
+
+    for (const figureNumber of figureNumbers) {
+      const id = `diag-ch1-provided-${String(figureNumber).padStart(2, '0')}`;
+      assert.ok(resolvedIds.has(id), `${id} should appear on the ${topicId} route`);
+    }
+  }
+
+  const firstOriginFigure = resolveConceptResources(unit1, undefined, 'u1-origin').diagrams[0];
+  assert.equal(firstOriginFigure.id, 'diag-ch1-provided-01');
+});
