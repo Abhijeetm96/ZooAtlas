@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { lazy, Suspense, useState, useMemo } from 'react';
 import {
   Eye,
   Microscope,
@@ -9,6 +9,7 @@ import {
   Clock,
   ArrowRight,
   GitBranch,
+  Layers,
 } from 'lucide-react';
 import { InteractiveDiagram } from '../Interactive/InteractiveDiagram';
 import { InteractiveSimulation } from '../Interactive/InteractiveSimulation';
@@ -24,9 +25,12 @@ import { FormattedText } from '../common/FormattedText';
 import { TOPIC_MAPPINGS } from '../../data/conceptMap';
 import scientificIllustrations from '../../data/scientificIllustrations.json' with { type: 'json' };
 
+const InteractiveModelLibrary = lazy(() => import('./InteractiveModelLibrary'));
+
 const SUB_TABS = [
   { id: 'anatomy', label: 'Anatomy & Diagrams', icon: Eye },
   { id: 'simulations', label: 'Simulations & Explorers', icon: Microscope },
+  { id: 'models', label: 'Interactive Models', icon: Layers },
   { id: 'mind-maps', label: 'Mind Maps', icon: Network },
   { id: 'comparisons', label: 'Comparative Anatomy', icon: Table2 },
   { id: 'classification', label: 'Classification Tree', icon: GitBranch },
@@ -372,6 +376,11 @@ export function ExploreWorkspace({
       )}
 
       {subTab === 'mind-maps' && <MindMapWorkspace units={units} />}
+      {subTab === 'models' && (
+        <Suspense fallback={<div role="status" className="p-6 text-sm text-[var(--za-muted)]">Loading interactive models…</div>}>
+          <InteractiveModelLibrary units={units} onSelectTopic={onSelectTopic} />
+        </Suspense>
+      )}
       {subTab === 'comparisons' && <ComparisonWorkspace units={units} />}
       {subTab === 'classification' && <ClassificationExplorer />}
     </div>

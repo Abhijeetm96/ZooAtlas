@@ -38,6 +38,9 @@ function parseHashRoute() {
   if (first === 'explore' || first === 'visual-lab') {
     return { tab: 'explore', subview: 'anatomy', unitId: UNITS[0].id, topicId: null, sectionId: null };
   }
+  if (first === 'interactive-models' || first === 'models') {
+    return { tab: 'explore', subview: 'models', unitId: UNITS[0].id, topicId: null, sectionId: null };
+  }
   if (first === 'mind-maps') {
     return { tab: 'explore', subview: 'mind-maps', unitId: UNITS[0].id, topicId: null, sectionId: null };
   }
