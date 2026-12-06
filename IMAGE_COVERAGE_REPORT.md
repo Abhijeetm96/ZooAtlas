@@ -4,7 +4,7 @@ Generated directly from `resolveConceptResources()`, `src/data/scientificIllustr
 
 | Unit | Concepts | With Curated Plate | Legacy Schematic Only | Missing Figure | Curated Assets in Unit | Anatomy Checked | Metadata-Verified |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Unit 1 | 24 | 18 | 2 | 4 | 6 | 3 | 3 |
+| Unit 1 | 24 | 18 | 6 | 0 | 6 | 3 | 3 |
 | Unit 2 | 20 | 13 | 5 | 2 | 8 | 7 | 1 |
 | Unit 3 | 12 | 11 | 1 | 0 | 7 | 5 | 2 |
 | Unit 4 | 8 | 4 | 4 | 0 | 4 | 1 | 3 |
@@ -17,10 +17,6 @@ Generated directly from `resolveConceptResources()`, `src/data/scientificIllustr
 
 | Unit | Concept ID | Concept Title | Status |
 |---|---|---|---|
-| unit-1 | `u1-c02-phylogenetic-tree` | Reading the Phylogenetic Tree: Olfactores vs. Ambulacraria | Dedicated open-licensed figure pending |
-| unit-1 | `u1-c03-embryology-pax` | Embryology & Developmental Evidence (Pax1/9 & Enterocoely) | Dedicated open-licensed figure pending |
-| unit-1 | `u1-c07-vertebrate-classes` | Vertebrate & Tetrapod Classes Overview | Dedicated open-licensed figure pending |
-| unit-1 | `u1-c12-balano-coelom` | Balanoglossus: Tripartite Enterocoelic Coelom | Dedicated open-licensed figure pending |
 | unit-2 | `u2-c17-herdmania-circulation` | Herdmania: Open/Lacunar Circulation & Heartbeat Reversal | Dedicated open-licensed figure pending |
 | unit-2 | `u2-c18-herdmania-neural-complex` | Herdmania: Neural Complex, Dorsal Tubercle & Excretory Uncertainty | Dedicated open-licensed figure pending |
 | unit-5 | `u5-c07-pancreas-zymogens-hormones` | Biliary System, Pancreatic Zymogen Activation & Gut Hormones | Dedicated open-licensed figure pending |

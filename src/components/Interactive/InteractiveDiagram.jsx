@@ -200,6 +200,8 @@ export function InteractiveDiagram({
           <div className="text-[10px] font-bold uppercase tracking-wider text-[#40976D]">
             {hotspots.length > 0
               ? 'Interactive Anatomy'
+              : diagram.imageType === 'user-provided-diagram'
+              ? 'User-Provided Diagram'
               : diagram.imageType === 'specimen-photograph'
               ? 'Specimen Photograph'
               : diagram.imageType === 'conceptual-schematic' || (!diagram.imageUrl && hotspots.length === 0)

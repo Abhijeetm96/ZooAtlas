@@ -3,17 +3,13 @@
 Tracked **103** independent anatomical visual requirements across **94** concepts.
 
 - **Curated plate assigned:** 59
-- **Legacy schematic only:** 22
-- **Pending dedicated open-licensed figure:** 22
+- **Legacy schematic only:** 26
+- **Pending dedicated open-licensed figure:** 18
 
 ## Independent Anatomical Subjects Pending Open-Licensed Plates
 
 | Requirement ID | Concept ID | Anatomical Subject | Taxonomic Group | Relevance Status |
 |---|---|---|---|---|
-| `req-u1-c02-phylogenetic-tree-1` | `u1-c02-phylogenetic-tree` | Deuterostome phylogenetic tree (Ambulacraria vs. Olfactores) | Deuterostomia | missing-dedicated-figure |
-| `req-u1-c03-embryology-pax-1` | `u1-c03-embryology-pax` | Radial cleavage, enterocoely & pharyngeal Pax1/9 expression | Deuterostomia | missing-dedicated-figure |
-| `req-u1-c07-vertebrate-classes-1` | `u1-c07-vertebrate-classes` | Vertebrate & Tetrapod Classes Overview | unit-1 | missing-dedicated-figure |
-| `req-u1-c12-balano-coelom-1` | `u1-c12-balano-coelom` | Tripartite coelom (protocoel, mesocoel, metacoel) sections | Balanoglossus | missing-dedicated-figure |
 | `req-u2-c17-herdmania-circulation-1` | `u2-c17-herdmania-circulation` | Herdmania tubular heart & advisceral/abvisceral circulation | Herdmania pallida | missing-dedicated-figure |
 | `req-u2-c18-herdmania-neural-complex-1` | `u2-c18-herdmania-neural-complex` | Herdmania cerebral ganglion, neural gland & dorsal tubercle | Herdmania pallida | missing-dedicated-figure |
 | `req-u3-c01-agnatha-cyclostomata-2` | `u3-c01-agnatha-cyclostomata` | Hagfish (Myxine) anatomy & slime glands | Myxiniformes | missing-dedicated-figure |

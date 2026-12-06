@@ -1,0 +1,40 @@
+const SOURCE_NOTE = 'User-provided image; source and reuse license were not supplied and remain unverified.';
+
+const chapter1ImageDetails = [
+  ['Generalized Chordate Body Plan', '01_Generalized_Chordate_Body_Plan.png'],
+  ['Deuterostome Phylogenetic Tree', '02_Deuterostome_Phylogenetic_Tree.png'],
+  ['Embryology and Developmental Evidence', '03_Embryology_and_Developmental_Evidence.png'],
+  ['Historical Theories of Chordate Origin', '04_Historical_Theories_of_Chordate_Origin.png'],
+  ['Paedomorphosis and *Pikaia gracilens*', '05_Paedomorphosis_and_Pikaia_gracilens.png'],
+  ['Comparative Anatomy of Tunicates and Cephalochordates', '06_Comparative_Anatomy_of_Tunicates_and_Cephalochordates.png'],
+  ['Classification of Vertebrates and Tetrapods', '07_Classification_of_Vertebrates_and_Tetrapods.png'],
+  ['General Characteristics of Hemichordata', '08_General_Characteristics_of_Hemichordata.png'],
+  ['Enteropneusta vs. Pterobranchia', '09_Enteropneusta_vs_Pterobranchia.png'],
+  ['Stomochord vs. Notochord', '10_Stomochord_vs_Notochord.png'],
+  ['*Balanoglossus*: Habitat and External Morphology', '11_Balanoglossus_Habitat_and_External_Morphology.png'],
+  ['*Balanoglossus*: Tripartite Coelom', '12_Balanoglossus_Tripartite_Coelom.png'],
+  ['*Balanoglossus*: Proboscis Skeleton and Anterior Complex', '13_Balanoglossus_Proboscis_Skeleton_and_Anterior_Complex.png'],
+  ['*Balanoglossus*: Digestive System', '14_Balanoglossus_Digestive_System.png'],
+  ['*Balanoglossus*: Ciliary and Deposit Feeding Mechanism', '15_Balanoglossus_Ciliary_and_Deposit_Feeding_Mechanism.png'],
+  ['*Balanoglossus*: Branchial Apparatus and Respiration', '16_Balanoglossus_Branchial_Apparatus_and_Respiration.png'],
+  ['*Balanoglossus*: Blood Vascular System', '17_Balanoglossus_Blood_Vascular_System.png'],
+  ['*Balanoglossus*: Glomerulus and Excretory Mechanism', '18_Balanoglossus_Glomerulus_and_Excretory_Mechanism.png'],
+  ['*Balanoglossus*: Nervous System and Hollow Collar Cord', '19_Balanoglossus_Nervous_System_and_Hollow_Collar_Cord.png'],
+  ['*Balanoglossus*: Reproductive System and Early Embryology', '20_Balanoglossus_Reproductive_System_and_Early_Embryology.png'],
+  ['Tornaria Larva: External and Internal Anatomy', '21_Tornaria_Larva_External_and_Internal_Anatomy.png'],
+  ['Tornaria Larva: Six Developmental Stages and Metamorphosis', '22_Tornaria_Larva_Six_Developmental_Stages_and_Metamorphosis.png'],
+  ['Phylogenetic Affinities of *Balanoglossus*', '23_Phylogenetic_Affinities_of_Balanoglossus.png'],
+  ['Comparative Characteristics of Chordates and Non-Chordates', '24_Comparative_Characteristics_of_Chordates_and_Non-Chordates.png'],
+];
+
+export const chapter1Diagrams = chapter1ImageDetails.map(([title, filename], index) => ({
+  id: `diag-ch1-provided-${String(index + 1).padStart(2, '0')}`,
+  title,
+  tabLabel: `Chapter 1 Figure ${String(index + 1).padStart(2, '0')}`,
+  imageUrl: `./diagrams/chapter-1/${filename}`,
+  imageType: 'user-provided-diagram',
+  width: 1376,
+  height: 768,
+  author: 'Not supplied with upload',
+  attribution: SOURCE_NOTE,
+}));
