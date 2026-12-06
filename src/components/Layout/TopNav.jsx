@@ -59,7 +59,7 @@ export function TopNav({
               onClick={() => onSelectTab('learn')}
               className="font-heading text-xl font-extrabold tracking-tight text-[#123E33] dark:text-[#E8F0EC] cursor-pointer"
             >
-              zoolatlas<span className="text-[#40976D]">.</span>
+              ZooAtlas<span className="text-[#40976D]">.</span>
             </button>
           </div>
 
