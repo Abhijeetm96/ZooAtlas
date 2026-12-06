@@ -12,7 +12,7 @@ import { ALL_CONCEPTS } from '../src/data/concepts/index.js';
 import { FIGURE_MANIFEST } from '../src/data/figureManifest.js';
 import { SCIENTIFIC_REFERENCES } from '../src/data/references.js';
 import { GLOSSARY_ENTRIES } from '../src/data/glossary.js';
-import { TOPIC_MAPPINGS, SECTION_OVERRIDES } from '../src/data/conceptMap.js';
+import { TOPIC_MAPPINGS, SECTION_OVERRIDES, CONCEPT_OVERRIDES } from '../src/data/conceptMap.js';
 import { V5_TOPIC_MODULES } from '../src/data/v5Modules.js';
 import { MODERN_PHYLOGENETIC_CLADES, CONVENTIONAL_CLASSIFICATION } from '../src/data/classificationTree.js';
 
@@ -98,8 +98,8 @@ for (const cl of [...MODERN_PHYLOGENETIC_CLADES, ...CONVENTIONAL_CLASSIFICATION]
 }
 
 // Validate conceptMap mappings
-for (const [key, cfg] of [...Object.entries(TOPIC_MAPPINGS), ...Object.entries(SECTION_OVERRIDES)]) {
-  if (!topicIds.has(key) && !sectionIds.has(key)) errors.push(`conceptMap key not found in UNITS: ${key}`);
+for (const [key, cfg] of [...Object.entries(TOPIC_MAPPINGS), ...Object.entries(SECTION_OVERRIDES), ...Object.entries(CONCEPT_OVERRIDES)]) {
+  if (!topicIds.has(key) && !sectionIds.has(key) && !conceptIds.has(key)) errors.push(`conceptMap key not found in UNITS/CONCEPTS: ${key}`);
   for (const d of cfg.diagrams || []) if (!diagramIds.has(d)) errors.push(`conceptMap ${key} invalid diagram: ${d}`);
   for (const s of cfg.sims || []) if (!simIds.has(s)) errors.push(`conceptMap ${key} invalid sim: ${s}`);
   for (const w of cfg.walkthroughs || []) if (!walkthroughIds.has(w)) errors.push(`conceptMap ${key} invalid walkthrough: ${w}`);

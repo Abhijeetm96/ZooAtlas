@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { UNITS } from './data';
 import { UNIT_EXTRAS } from './data/quizAndSpecs';
 import { resolveConceptResources } from './data/conceptMap';
+import { ALL_CONCEPTS, CONCEPTS_BY_ID } from './data/concepts/index';
 import { TopNav } from './components/Layout/TopNav';
 import { ChapterSidebar } from './components/Layout/ChapterSidebar';
 import { CommandSearch } from './components/Layout/CommandSearch';
@@ -51,12 +52,14 @@ function parseHashRoute() {
   }
 
   const validUnit = UNITS.some((u) => u.id === first) ? first : UNITS[0].id;
+  const isConcept = third && Boolean(CONCEPTS_BY_ID[third]);
   return {
     tab: 'learn',
     subview: 'unit',
     unitId: validUnit,
     topicId: second || null,
-    sectionId: third || null,
+    sectionId: isConcept ? null : (third || null),
+    conceptId: isConcept ? third : null,
   };
 }
 
@@ -76,9 +79,11 @@ export function App() {
   const [activeUnitId, setActiveUnitId] = useState(initial.unitId);
   const [activeTopicId, setActiveTopicId] = useState(initial.topicId);
   const [activeSectionId, setActiveSectionId] = useState(initial.sectionId);
+  const [activeConceptId, setActiveConceptId] = useState(initial.conceptId || null);
   const [learningMode, setLearningMode] = useState('understand');
   const [fullChapterMode, setFullChapterMode] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [chapterDrawerOpen, setChapterDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -92,6 +97,20 @@ export function App() {
   const [savedDiagrams, setSavedDiagrams] = useState(() => loadJson(STORAGE_SAVED_DIAG_KEY, {}));
   const [recentDiagrams, setRecentDiagrams] = useState(() => loadJson(STORAGE_RECENT_DIAG_KEY, []));
   const [textSize, setTextSize] = useState(() => loadJson('zoo_atlas_text_size_v1', 'md'));
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const parsed = parseHashRoute();
+      setActiveTab(parsed.tab);
+      setSubview(parsed.subview);
+      setActiveUnitId(parsed.unitId);
+      setActiveTopicId(parsed.topicId);
+      setActiveSectionId(parsed.sectionId);
+      setActiveConceptId(parsed.conceptId || null);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     try {
@@ -204,6 +223,16 @@ export function App() {
     (item) => item.section.id === activeSectionId
   );
 
+  const activeConcept = useMemo(
+    () => (activeConceptId ? CONCEPTS_BY_ID[activeConceptId] || null : null),
+    [activeConceptId]
+  );
+
+  const activeConceptIndex = useMemo(
+    () => (activeConcept ? ALL_CONCEPTS.findIndex((c) => c.id === activeConcept.id) : -1),
+    [activeConcept]
+  );
+
   const activeTopicIndex = (activeUnit.topics || []).findIndex(
     (t) => t.id === activeTopicId
   );
@@ -227,6 +256,7 @@ export function App() {
     setActiveTab(tabId);
     setActiveTopicId(null);
     setActiveSectionId(null);
+    setActiveConceptId(null);
     setFullChapterMode(false);
     setFocusMode(false);
     if (tabId === 'learn') {
@@ -250,23 +280,26 @@ export function App() {
     setSubview('syllabus');
     setActiveTopicId(null);
     setActiveSectionId(null);
+    setActiveConceptId(null);
     setFocusMode(false);
     window.location.hash = '#/study-units';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const navigateUnit = (unitId, topicId = null, sectionId = null, mode = 'understand') => {
+  const navigateUnit = (unitId, topicId = null, targetId = null, mode = 'understand') => {
+    const isConcept = targetId && Boolean(CONCEPTS_BY_ID[targetId]);
     setActiveTab('learn');
     setSubview('unit');
     setActiveUnitId(unitId);
     setActiveTopicId(topicId);
-    setActiveSectionId(sectionId);
+    setActiveSectionId(isConcept ? null : targetId);
+    setActiveConceptId(isConcept ? targetId : null);
     setLearningMode(mode);
     setFullChapterMode(false);
-    if (topicId) recordConceptVisit(unitId, topicId, sectionId, mode);
+    if (topicId) recordConceptVisit(unitId, topicId, targetId, mode);
     const parts = [unitId];
     if (topicId) parts.push(topicId);
-    if (sectionId) parts.push(sectionId);
+    if (targetId) parts.push(targetId);
     window.location.hash = `#/${parts.join('/')}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -357,17 +390,29 @@ export function App() {
             unit={activeUnit}
             activeTopicId={activeTopicId}
             activeSectionId={activeSectionId}
+            activeConceptId={activeConceptId}
             revisedTopics={revisedTopics}
             onBackToSyllabus={openSyllabus}
             onSelectUnitOverview={(uId) => navigateUnit(uId)}
             onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
-            onSelectSection={(uId, tId, sId) => navigateUnit(uId, tId, sId)}
+            onSelectConcept={(uId, tId, cId) => navigateUnit(uId, tId, cId)}
             mobileOpen={chapterDrawerOpen}
             onCloseMobile={() => setChapterDrawerOpen(false)}
+            desktopCollapsed={sidebarCollapsed}
+            onToggleDesktopCollapse={() => setSidebarCollapsed((c) => !c)}
           />
         )}
 
         <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-7">
+          {inChapterContext && !focusMode && sidebarCollapsed && (
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed(false)}
+              className="no-print hidden lg:inline-flex items-center gap-1.5 mb-4 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D] cursor-pointer"
+            >
+              Show textbook index →
+            </button>
+          )}
           {activeTab === 'learn' && subview === 'home' && (
             <Dashboard
               units={UNITS}
@@ -420,17 +465,50 @@ export function App() {
             </div>
           )}
 
-          {inChapterContext && !fullChapterMode && activeSectionEntry && (
+          {inChapterContext && !fullChapterMode && activeConcept && activeTopic && (
+            <TopicPage
+              unit={activeUnit}
+              topic={activeTopic}
+              activeConcept={activeConcept}
+              conceptNumber={activeConceptIndex + 1}
+              visuals={resolveConceptResources(
+                activeUnit,
+                unitExtras,
+                activeTopic.id,
+                activeConcept.sectionId || null,
+                activeConcept.id
+              )}
+              unitExtras={unitExtras}
+              isRevised={Boolean(revisedTopics[activeConcept.id])}
+              isBookmarked={Boolean(bookmarks[activeConcept.id])}
+              onToggleRevised={() => toggleRevised(activeConcept.id)}
+              onToggleBookmark={() => toggleBookmark(activeConcept.id)}
+              savedDiagrams={savedDiagrams}
+              onSaveDiagram={toggleSaveDiagram}
+              onOpenDiagram={handleViewDiagram}
+              onBackToChapter={() => navigateUnit(activeUnit.id)}
+              onFullChapterPrint={() => setFullChapterMode(true)}
+              hasPrev={activeConceptIndex > 0}
+              hasNext={activeConceptIndex < ALL_CONCEPTS.length - 1}
+              prevLabel="Previous concept"
+              nextLabel="Next concept"
+              onPrev={() => {
+                const prev = ALL_CONCEPTS[activeConceptIndex - 1];
+                if (prev) navigateUnit(prev.unitId, prev.parentTopicId, prev.id);
+              }}
+              onNext={() => {
+                const next = ALL_CONCEPTS[activeConceptIndex + 1];
+                if (next) navigateUnit(next.unitId, next.parentTopicId, next.id);
+              }}
+            />
+          )}
+
+          {inChapterContext && !fullChapterMode && !activeConcept && activeSectionEntry && (
             <TopicPage
               unit={activeUnit}
               topic={activeSectionEntry.topic}
               activeSection={activeSectionEntry.section}
               conceptNumber={activeSectionIndex + 1}
-              initialMode={learningMode}
-              onModeChange={(m) => {
-                setLearningMode(m);
-                setLastPosition((prev) => (prev ? { ...prev, mode: m } : prev));
-              }}
               visuals={resolveConceptResources(
                 activeUnit,
                 unitExtras,
@@ -445,6 +523,7 @@ export function App() {
               savedDiagrams={savedDiagrams}
               onSaveDiagram={toggleSaveDiagram}
               onOpenDiagram={handleViewDiagram}
+              onBackToChapter={() => navigateUnit(activeUnit.id)}
               onFullChapterPrint={() => setFullChapterMode(true)}
               hasPrev={activeSectionIndex > 0}
               hasNext={activeSectionIndex < flatSections.length - 1}
@@ -461,16 +540,11 @@ export function App() {
             />
           )}
 
-          {inChapterContext && !fullChapterMode && !activeSectionEntry && activeTopic && (
+          {inChapterContext && !fullChapterMode && !activeConcept && !activeSectionEntry && activeTopic && (
             <TopicPage
               unit={activeUnit}
               topic={activeTopic}
               conceptNumber={activeTopicIndex + 1}
-              initialMode={learningMode}
-              onModeChange={(m) => {
-                setLearningMode(m);
-                setLastPosition((prev) => (prev ? { ...prev, mode: m } : prev));
-              }}
               visuals={resolveConceptResources(activeUnit, unitExtras, activeTopic.id, null)}
               unitExtras={unitExtras}
               isRevised={Boolean(revisedTopics[activeTopic.id])}
@@ -480,11 +554,12 @@ export function App() {
               savedDiagrams={savedDiagrams}
               onSaveDiagram={toggleSaveDiagram}
               onOpenDiagram={handleViewDiagram}
+              onBackToChapter={() => navigateUnit(activeUnit.id)}
               onFullChapterPrint={() => setFullChapterMode(true)}
               hasPrev={activeTopicIndex > 0}
               hasNext={activeTopicIndex < (activeUnit.topics?.length || 0) - 1}
-              prevLabel="Previous concept"
-              nextLabel="Next concept"
+              prevLabel="Previous topic"
+              nextLabel="Next topic"
               onPrev={() => {
                 const prev = activeUnit.topics[activeTopicIndex - 1];
                 if (prev) navigateUnit(activeUnit.id, prev.id);
@@ -496,13 +571,14 @@ export function App() {
             />
           )}
 
-          {inChapterContext && !fullChapterMode && !activeSectionEntry && !activeTopic && (
+          {inChapterContext && !fullChapterMode && !activeConcept && !activeSectionEntry && !activeTopic && (
             <UnitOverviewPage
               unit={activeUnit}
               unitExtras={unitExtras}
               revisedTopics={revisedTopics}
               onToggleRevised={toggleRevised}
               onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
+              onSelectConcept={(uId, tId, cId) => navigateUnit(uId, tId, cId)}
               onSelectSection={(uId, tId, sId) => navigateUnit(uId, tId, sId)}
             />
           )}

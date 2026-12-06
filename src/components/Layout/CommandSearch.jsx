@@ -181,7 +181,7 @@ export function CommandSearch({
           category: 'Concepts',
           unitId: c.unitId,
           topicId: c.parentTopicId,
-          sectionId: c.sectionId,
+          sectionId: c.id,
           title: c.title,
           subtitle: c.sourcePages ? `${c.unitId.toUpperCase()} · ${c.sourcePages}` : c.subtitle,
         });

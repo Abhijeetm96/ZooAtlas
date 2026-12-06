@@ -1,52 +1,37 @@
-import React, { useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   BookOpen,
-  Eye,
-  Network,
-  Table2,
-  RotateCcw,
-  Award,
   Clock,
   CheckCircle2,
   ArrowRight,
-  Compass,
+  Target,
+  Network,
+  Table2,
+  Sparkles,
+  Award,
 } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
 import { QuickSpecCard } from '../Interactive/QuickSpecCard';
-import { InteractiveDiagram } from '../Interactive/InteractiveDiagram';
-import { InteractiveSimulation } from '../Interactive/InteractiveSimulation';
-import { StepWalkthrough } from '../Interactive/StepWalkthrough';
 import { MindMapViewer } from '../Interactive/MindMapViewer';
 import { ComparativeTable } from '../Interactive/ComparativeTable';
 import { MnemonicCard } from '../Interactive/MnemonicCard';
 import { FlashcardDeck } from '../Interactive/FlashcardDeck';
 import { ExamQuizPanel } from '../Interactive/ExamQuizPanel';
-import { SnakeIdentificationKey } from '../Interactive/SnakeIdentificationKey';
-import { DentalFormulaExplorer } from '../Interactive/DentalFormulaExplorer';
-import { AorticArchesExplorer } from '../Interactive/AorticArchesExplorer';
-import { BrainComparisonViewer } from '../Interactive/BrainComparisonViewer';
-import { PointerAccordion } from '../Interactive/PointerAccordion';
 import { getV5TopicModule } from '../../data/v5Modules';
-
-const UNIT_TABS = [
-  { id: 'overview', label: 'Overview', icon: Compass },
-  { id: 'topics', label: 'Topics', icon: BookOpen },
-  { id: 'visuals', label: 'Visual learning', icon: Eye },
-  { id: 'mind-maps', label: 'Mind maps', icon: Network },
-  { id: 'comparisons', label: 'Comparisons', icon: Table2 },
-  { id: 'revision', label: 'Revision', icon: RotateCcw },
-  { id: 'exam', label: 'Exam practice', icon: Award },
-];
+import { ALL_CONCEPTS } from '../../data/concepts/index';
 
 export function UnitOverviewPage({
   unit,
   unitExtras = {},
-  revisedTopics,
-  onToggleRevised,
+  revisedTopics = {},
   onSelectTopic,
   onSelectSection,
+  onSelectConcept,
 }) {
-  const [tab, setTab] = useState('overview');
+  const unitConcepts = useMemo(
+    () => ALL_CONCEPTS.filter((c) => c.unitId === unit.id),
+    [unit.id]
+  );
 
   const doneCount = (unit.topics || []).filter((t) =>
     Boolean(revisedTopics[t.id])
@@ -54,10 +39,21 @@ export function UnitOverviewPage({
   const totalCount = unit.topics?.length || 0;
   const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
 
+  const chapterObjectives = useMemo(() => {
+    const list = [];
+    for (const t of unit.topics || []) {
+      const mod = getV5TopicModule(t.id);
+      if (mod?.learningObjectives) {
+        list.push(...mod.learningObjectives.slice(0, 2));
+      }
+    }
+    return list.slice(0, 5);
+  }, [unit.topics]);
+
   return (
-    <div className="space-y-6">
-      {/* Unit Header Card */}
-      <div className="rounded-2xl bg-[#123E33] text-white p-6 border border-[#1B5345]">
+    <div className="space-y-8 pb-12 max-w-5xl">
+      {/* Unit Header */}
+      <header className="rounded-2xl bg-[#123E33] text-white p-6 border border-[#1B5345]">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
           <span className="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#D8EDB9] text-[#123E33]">
             Unit {String(unit.number).padStart(2, '0')} · {unit.lectures} Lectures
@@ -65,7 +61,7 @@ export function UnitOverviewPage({
           <div className="flex items-center gap-4 text-xs font-medium text-[#D8EDB9]">
             <span className="inline-flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
-              {totalCount} Core Topics
+              {totalCount} Topics · {unitConcepts.length} Concepts
             </span>
             <span className="inline-flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -79,171 +75,163 @@ export function UnitOverviewPage({
         <p className="mt-2 text-sm text-[#D8EDB9]/90 leading-relaxed max-w-3xl">
           <FormattedText text={unit.subtitle} className="[&_em]:text-white" />
         </p>
-      </div>
+      </header>
 
-      {/* 7-Tab Unit Navigation */}
-      <div className="no-print flex flex-wrap gap-1.5 border-b border-[#E0E7E1] dark:border-[#20382F] pb-3">
-        {UNIT_TABS.map((t) => {
-          const Icon = t.icon;
-          const active = tab === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
-                active
-                  ? 'bg-[#123E33] text-white border-[#123E33]'
-                  : 'bg-white dark:bg-[#11211C] text-[#657C72] dark:text-[#9DB3A8] border-[#E0E7E1] dark:border-[#20382F] hover:border-[#40976D] hover:text-[#203B35] dark:hover:text-white'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              {t.label}
-            </button>
-          );
-        })}
-      </div>
+      {/* Chapter Learning Objectives */}
+      {chapterObjectives.length > 0 && (
+        <section className="rounded-2xl border border-[var(--za-border)] bg-[var(--za-card)] p-5 space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+            <Target className="w-4 h-4 text-[#40976D]" />
+            Chapter Learning Objectives
+          </div>
+          <ul className="space-y-1.5 text-sm text-[var(--za-text)]">
+            {chapterObjectives.map((obj, idx) => (
+              <li key={idx} className="flex items-start gap-2">
+                <span className="text-[#40976D] font-bold">•</span>
+                <span>{obj}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
-      {/* TAB: OVERVIEW */}
-      {tab === 'overview' && (
-        <div className="space-y-6">
-          {(unitExtras.specs?.length > 0 || unitExtras.videoQuery) && (
-            <QuickSpecCard
-              specs={unitExtras.specs}
-              title={unitExtras.specTitle}
-              videoQuery={unitExtras.videoQuery}
-            />
-          )}
+      {/* Quick-Spec Profile */}
+      {(unitExtras.specs?.length > 0 || unitExtras.videoQuery) && (
+        <QuickSpecCard
+          specs={unitExtras.specs}
+          title={unitExtras.specTitle}
+          videoQuery={unitExtras.videoQuery}
+        />
+      )}
 
-          {/* Distinct Topic Cards */}
-          <div className="space-y-3">
-            <h2 className="font-heading text-lg font-bold text-[#203B35] dark:text-white">
-              Topics &amp; Subtopics in Unit {unit.number}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {(unit.topics || []).map((topic) => {
-                const isRev = Boolean(revisedTopics[topic.id]);
-                const v5 = getV5TopicModule(topic.id);
-                return (
-                  <div
-                    key={topic.id}
-                    className="rounded-2xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] p-5 space-y-3 hover:border-[#40976D] transition-colors"
+      {/* Complete Chapter Contents: Topics & Normalized Concepts */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2">
+          <BookOpen className="w-4 h-4 text-[#40976D]" />
+          <h2 className="font-heading text-xl font-bold text-[var(--za-text)]">
+            Topics &amp; Concepts in Unit {unit.number}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {(unit.topics || []).map((topic) => {
+            const isRev = Boolean(revisedTopics[topic.id]);
+            const v5 = getV5TopicModule(topic.id);
+            const topicConcepts = unitConcepts.filter((c) => c.parentTopicId === topic.id);
+
+            return (
+              <div
+                key={topic.id}
+                className="rounded-2xl border border-[var(--za-border)] bg-[var(--za-card)] p-5 space-y-3 hover:border-[#40976D] transition-colors"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onSelectTopic(unit.id, topic.id)}
+                    className="text-left font-heading text-base font-bold text-[#123E33] dark:text-[#D8EDB9] hover:underline cursor-pointer"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onSelectTopic(unit.id, topic.id)}
-                        className="text-left font-heading text-base font-bold text-[#123E33] dark:text-[#D8EDB9] hover:underline cursor-pointer"
-                      >
-                        <FormattedText text={topic.title} />
-                      </button>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        {v5?.workedExamAnswers?.length > 0 && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--za-sage)] text-[#123E33] dark:text-[#D8EDB9]">
-                            {v5.workedExamAnswers.length} Worked Qs
-                          </span>
-                        )}
-                        {isRev && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D8EDB9] text-[#123E33]">
-                            Revised
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    {topic.summary && (
-                      <p className="text-xs text-[#657C72] dark:text-[#9DB3A8] leading-relaxed">
-                        <FormattedText text={topic.summary} />
-                      </p>
+                    <FormattedText text={topic.title} />
+                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {v5?.workedExamAnswers?.length > 0 && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--za-sage)] text-[#123E33] dark:text-[#D8EDB9]">
+                        {v5.workedExamAnswers.length} Worked Qs
+                      </span>
                     )}
-                    <div className="space-y-1 pt-2 border-t border-[#E0E7E1] dark:border-[#20382F]">
-                      {(topic.pointers || []).map((sec) => (
+                    {isRev && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D8EDB9] text-[#123E33]">
+                        Revised
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {topic.summary && (
+                  <p className="text-xs text-[var(--za-muted)] leading-relaxed">
+                    <FormattedText text={topic.summary} />
+                  </p>
+                )}
+
+                <div className="space-y-1 pt-2 border-t border-[var(--za-border)]">
+                  {topicConcepts.length > 0
+                    ? topicConcepts.map((c) => (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() =>
+                            onSelectConcept
+                              ? onSelectConcept(unit.id, topic.id, c.id)
+                              : onSelectSection(unit.id, topic.id, c.sectionId)
+                          }
+                          className="w-full text-left text-xs font-medium text-[var(--za-text)] hover:text-[#40976D] hover:bg-[var(--za-bg)] px-2 py-1 rounded-lg flex items-center justify-between gap-2 cursor-pointer"
+                        >
+                          <span className="flex items-start gap-1.5">
+                            <span className="text-[#40976D] font-bold">›</span>
+                            <span>{c.title}</span>
+                          </span>
+                          <ArrowRight className="w-3 h-3 opacity-50 shrink-0" />
+                        </button>
+                      ))
+                    : (topic.pointers || []).map((sec) => (
                         <button
                           key={sec.id}
                           type="button"
                           onClick={() => onSelectSection(unit.id, topic.id, sec.id)}
-                          className="w-full text-left text-xs font-medium text-[#203B35] dark:text-[#CBDAD2] hover:text-[#40976D] hover:bg-[#F5F7F5] dark:hover:bg-[#162B24] px-2 py-1 rounded-lg flex items-center justify-between gap-2 cursor-pointer"
+                          className="w-full text-left text-xs font-medium text-[var(--za-text)] hover:text-[#40976D] hover:bg-[var(--za-bg)] px-2 py-1 rounded-lg flex items-center justify-between gap-2 cursor-pointer"
                         >
                           <span className="flex items-start gap-1.5">
                             <span className="text-[#40976D] font-bold">›</span>
-                            <span><FormattedText text={sec.title} /></span>
+                            <span>
+                              <FormattedText text={sec.title} />
+                            </span>
                           </span>
                           <ArrowRight className="w-3 h-3 opacity-50 shrink-0" />
                         </button>
                       ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Chapter Mind Maps */}
+      {unit.mindMaps?.length > 0 && (
+        <section className="space-y-3 pt-4 border-t border-[var(--za-border)]">
+          <div className="flex items-center gap-2">
+            <Network className="w-4 h-4 text-[#40976D]" />
+            <h2 className="font-heading text-xl font-bold text-[var(--za-text)]">
+              Chapter Mind Maps
+            </h2>
           </div>
-        </div>
+          <MindMapViewer mindMaps={unit.mindMaps} />
+        </section>
       )}
 
-      {/* TAB: TOPICS (Full Pointer Notes for Print/Deep Reading) */}
-      {tab === 'topics' && (
-        <div className="space-y-5">
-          {(unit.topics || []).map((topic, idx) => (
-            <PointerAccordion
-              key={topic.id}
-              topic={topic}
-              isRevised={Boolean(revisedTopics[topic.id])}
-              onToggleRevised={onToggleRevised}
-              defaultOpen={idx === 0}
-            />
+      {/* Chapter Comparative Tables */}
+      {unit.comparativeTables?.length > 0 && (
+        <section className="space-y-4 pt-4 border-t border-[var(--za-border)]">
+          <div className="flex items-center gap-2">
+            <Table2 className="w-4 h-4 text-[#40976D]" />
+            <h2 className="font-heading text-xl font-bold text-[var(--za-text)]">
+              Comparative Summaries
+            </h2>
+          </div>
+          {unit.comparativeTables.map((tbl) => (
+            <ComparativeTable key={tbl.id} tableData={tbl} />
           ))}
-        </div>
+        </section>
       )}
 
-      {/* TAB: VISUAL LEARNING */}
-      {tab === 'visuals' && (
-        <div className="space-y-6">
-          {unit.diagrams?.length > 0 && (
-            <InteractiveDiagram diagrams={unit.diagrams} />
-          )}
-          {unit.simulations?.length > 0 && (
-            <InteractiveSimulation simulations={unit.simulations} />
-          )}
-          {(unit.walkthroughs || []).map((wt) => (
-            <StepWalkthrough key={wt.id} walkthrough={wt} />
-          ))}
-          {unit.hasSnakeKey && <SnakeIdentificationKey />}
-          {unit.hasDentalExplorer && <DentalFormulaExplorer />}
-          {unit.hasAorticExplorer && <AorticArchesExplorer />}
-          {unit.hasBrainViewer && <BrainComparisonViewer />}
-        </div>
-      )}
-
-      {/* TAB: MIND MAPS */}
-      {tab === 'mind-maps' && (
-        <div className="space-y-6">
-          {unit.mindMaps?.length > 0 ? (
-            <MindMapViewer mindMaps={unit.mindMaps} />
-          ) : (
-            <div className="rounded-2xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] p-6 text-sm text-[#657C72]">
-              No mind maps configured for this unit. Explore the Visual Learning tab for interactive diagrams.
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* TAB: COMPARISONS */}
-      {tab === 'comparisons' && (
-        <div className="space-y-6">
-          {unit.comparativeTables?.length > 0 ? (
-            unit.comparativeTables.map((tbl) => (
-              <ComparativeTable key={tbl.id} tableData={tbl} />
-            ))
-          ) : (
-            <div className="rounded-2xl border border-[#E0E7E1] dark:border-[#20382F] bg-white dark:bg-[#11211C] p-6 text-sm text-[#657C72]">
-              No standalone comparison tables in this unit. Visit the Comparative Anatomy workspace for all vertebrate matrices.
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* TAB: REVISION */}
-      {tab === 'revision' && (
-        <div className="space-y-6">
+      {/* Chapter Revision: Mnemonics & Flashcards */}
+      {(unit.mnemonics?.length > 0 || unit.flashcards?.length > 0) && (
+        <section className="space-y-4 pt-4 border-t border-[var(--za-border)]">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#40976D]" />
+            <h2 className="font-heading text-xl font-bold text-[var(--za-text)]">
+              Chapter Memory Shortcuts &amp; Flashcards
+            </h2>
+          </div>
           {unit.mnemonics?.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {unit.mnemonics.map((mn) => (
@@ -252,25 +240,26 @@ export function UnitOverviewPage({
             </div>
           )}
           {unit.flashcards?.length > 0 && (
-            <FlashcardDeck
-              flashcards={unit.flashcards}
-              unitTitle={`Unit ${unit.number}`}
-            />
+            <FlashcardDeck flashcards={unit.flashcards} unitTitle={`Unit ${unit.number}`} />
           )}
-        </div>
+        </section>
       )}
 
-      {/* TAB: EXAM PRACTICE */}
-      {tab === 'exam' && (
-        <div className="space-y-6">
-          {unitExtras.quiz?.length > 0 && (
-            <ExamQuizPanel
-              questions={unitExtras.quiz}
-              unitTitle={`Unit ${unit.number}`}
-              videoQuery={unitExtras.videoQuery}
-            />
-          )}
-        </div>
+      {/* Chapter Examination Practice */}
+      {unitExtras.quiz?.length > 0 && (
+        <section className="space-y-4 pt-4 border-t border-[var(--za-border)]">
+          <div className="flex items-center gap-2">
+            <Award className="w-4 h-4 text-[#40976D]" />
+            <h2 className="font-heading text-xl font-bold text-[var(--za-text)]">
+              Chapter Practice Quiz
+            </h2>
+          </div>
+          <ExamQuizPanel
+            questions={unitExtras.quiz}
+            unitTitle={`Unit ${unit.number}`}
+            videoQuery={unitExtras.videoQuery}
+          />
+        </section>
       )}
     </div>
   );
