@@ -1,8 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, FlaskConical, Search } from 'lucide-react';
-import { PHASE_ONE_MODELS, filterInteractiveModels } from '../../data/interactiveModels';
+import { MODEL_TYPES, PHASE_ONE_MODELS, filterInteractiveModels } from '../../data/interactiveModels';
 import scientificIllustrations from '../../data/scientificIllustrations.json' with { type: 'json' };
-import { InteractiveModelViewer } from '../Interactive/InteractiveModelViewer';
+import { AnatomicalOverlayViewer, InteractiveModelViewer } from '../Interactive/InteractiveModelViewer';
 import { InteractiveDiagram } from '../Interactive/InteractiveDiagram';
 import { InteractiveSimulation } from '../Interactive/InteractiveSimulation';
 import { AorticArchesExplorer } from '../Interactive/AorticArchesExplorer';
@@ -10,23 +10,101 @@ import { BrainComparisonViewer } from '../Interactive/BrainComparisonViewer';
 import { DentalFormulaExplorer } from '../Interactive/DentalFormulaExplorer';
 import { ClassificationExplorer } from '../Explore/ClassificationExplorer';
 
-function ModelFigure({ model, units }) {
-  const diagramId = model.illustrationId || model.diagramId;
-  if (!diagramId) return null;
+const MODEL_STATUS_LABELS = [
+  ['scientificReferenceIdentified', 'Scientific reference identified'],
+  ['staticIllustrationAvailable', 'Static illustration available'],
+  ['textInteractionAvailable', 'Text interaction available'],
+  ['verifiedVisualInteractionAvailable', 'Verified visual interaction available'],
+  ['scientificReviewPending', 'Scientific review pending'],
+  ['productionTested', 'Production tested'],
+];
 
-  const diagram =
-    scientificIllustrations.find((item) => item.id === diagramId) ||
-    units.flatMap((unit) => unit.diagrams || []).find((item) => item.id === diagramId);
+function ModelStatuses({ model }) {
+  return (
+    <ul className="flex flex-wrap gap-1.5" aria-label={`${model.title} implementation status`}>
+      {MODEL_STATUS_LABELS.map(([key, label]) => {
+        const available = model.statuses[key];
+        const statusLabel = key === 'verifiedVisualInteractionAvailable' && !available
+          ? 'Visual interaction verification pending'
+          : key === 'productionTested' && !available
+            ? 'Production testing pending'
+            : key === 'staticIllustrationAvailable' && !available
+              ? 'Static illustration pending'
+              : key === 'scientificReferenceIdentified' && !available
+                ? 'Scientific reference pending'
+                : key === 'textInteractionAvailable' && !available
+                  ? 'Text interaction pending'
+                  : label;
+        return (
+          <li
+            key={key}
+            className={`rounded-full border px-2 py-1 text-[10px] ${available ? 'border-[#a7d6b7] bg-[#e6f4ea] text-[#123E33]' : 'border-[var(--za-border)] text-[var(--za-muted)]'}`}
+          >
+            {statusLabel}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
-  if (!diagram) {
+function ModelFigures({ model, units }) {
+  const lessonDiagram = model.diagramId
+    ? units.flatMap((unit) => unit.diagrams || []).find((item) => item.id === model.diagramId)
+    : null;
+  const sourceIllustration = model.illustrationId
+    ? scientificIllustrations.find((item) => item.id === model.illustrationId)
+    : null;
+
+  if ((model.diagramId && !lessonDiagram) || (model.illustrationId && !sourceIllustration)) {
     return (
       <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-        The referenced figure is missing from the illustration and lesson data.
+        A figure referenced by this model is missing from the curriculum data.
       </div>
     );
   }
 
-  return <InteractiveDiagram diagrams={[diagram]} />;
+  return (
+    <div className="space-y-4">
+      {model.interactiveFigure && sourceIllustration && (
+        <section>
+          <p className="mb-2 text-xs font-semibold text-[var(--za-muted)]">
+            Click a numbered callout or use the 32-entry key. The overlay marks the illustration's original labels; it does not outline organ boundaries.
+          </p>
+          <AnatomicalOverlayViewer figure={sourceIllustration} />
+        </section>
+      )}
+      {lessonDiagram && (
+        model.interactiveFigure ? (
+          <details className="rounded-xl border border-[var(--za-border)] bg-[var(--za-card)] p-3">
+            <summary className="cursor-pointer text-xs font-semibold text-[var(--za-text)]">
+              Open curriculum schematic
+            </summary>
+            <div className="mt-3">
+              <InteractiveDiagram diagrams={[lessonDiagram]} preferRawDiagram />
+            </div>
+          </details>
+        ) : (
+          <section>
+            <p className="mb-2 text-xs font-semibold text-[var(--za-muted)]">
+              Interactive lesson diagram: click numbered structures or choose <strong>Identify</strong> to practise.
+            </p>
+            <InteractiveDiagram diagrams={[lessonDiagram]} preferRawDiagram />
+          </section>
+        )
+      )}
+      {sourceIllustration && !model.interactiveFigure && (
+        <details className="rounded-xl border border-[var(--za-border)] bg-[var(--za-card)] p-3">
+          <summary className="cursor-pointer text-xs font-semibold text-[var(--za-text)]">
+            Open source illustration and attribution
+          </summary>
+          <div className="mt-3">
+            <InteractiveDiagram diagrams={[sourceIllustration]} />
+          </div>
+        </details>
+      )}
+    </div>
+  );
 }
 
 function NativeModel({ model, units }) {
@@ -51,11 +129,15 @@ function NativeModel({ model, units }) {
   );
 }
 
-export function InteractiveModelLibrary({ units, onSelectTopic }) {
+export function InteractiveModelLibrary({ units, onSelectTopic, initialModelId = null }) {
   const [query, setQuery] = useState('');
   const [unitFilter, setUnitFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
-  const [activeModel, setActiveModel] = useState(null);
+  const [modelTypeFilter, setModelTypeFilter] = useState('all');
+  const [activeModel, setActiveModel] = useState(
+    () => PHASE_ONE_MODELS.find((model) => model.id === initialModelId) || null
+  );
+  const openedFromLibrary = useRef(false);
   const categories = useMemo(
     () => [...new Set(PHASE_ONE_MODELS.map((model) => model.category))],
     []
@@ -66,16 +148,37 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
         query,
         unit: unitFilter,
         category: categoryFilter,
+        modelType: modelTypeFilter,
       }),
-    [query, unitFilter, categoryFilter]
+    [query, unitFilter, categoryFilter, modelTypeFilter]
   );
+
+  useEffect(() => {
+    setActiveModel(PHASE_ONE_MODELS.find((model) => model.id === initialModelId) || null);
+  }, [initialModelId]);
+
+  const openModel = (model) => {
+    openedFromLibrary.current = true;
+    setActiveModel(model);
+    const modelRoute = `#/interactive-models/${model.id}`;
+    if (window.location.hash !== modelRoute) window.location.hash = modelRoute;
+  };
+
+  const closeModel = () => {
+    if (openedFromLibrary.current && window.history.length > 1) {
+      openedFromLibrary.current = false;
+      window.history.back();
+      return;
+    }
+    window.location.hash = '#/interactive-models';
+  };
 
   if (activeModel) {
     return (
       <div className="space-y-4">
         <button
           type="button"
-          onClick={() => setActiveModel(null)}
+          onClick={closeModel}
           className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--za-border)] bg-[var(--za-card)] px-3 py-2 text-xs font-semibold hover:border-[#40976D]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -85,7 +188,7 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#40976D]">
-                Unit {activeModel.unit} · {activeModel.category} · Phase 1
+                Unit {activeModel.unit} · {activeModel.category} · {activeModel.modelType} · Phase 1
               </div>
               <h2 className="mt-1 font-heading text-xl font-extrabold text-[var(--za-text)]">
                 {activeModel.title}
@@ -97,6 +200,9 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
           <div className="mt-4 rounded-xl bg-[var(--za-bg)] px-4 py-3 text-xs">
             <span className="font-bold">Learning objective: </span>
             {activeModel.objective}
+          </div>
+          <div className="mt-3">
+            <ModelStatuses model={activeModel} />
           </div>
           {activeModel.topicId && onSelectTopic && (
             <button
@@ -114,9 +220,9 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
             <p className="mt-3 text-xs leading-relaxed text-[var(--za-muted)]">{activeModel.note}</p>
           )}
         </article>
-        <ModelFigure model={activeModel} units={units} />
+        <ModelFigures model={activeModel} units={units} />
         {activeModel.native && <NativeModel model={activeModel} units={units} />}
-        {activeModel.mode && <InteractiveModelViewer model={activeModel} />}
+        {activeModel.mode && <InteractiveModelViewer model={activeModel} units={units} />}
       </div>
     );
   }
@@ -132,6 +238,9 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
         </h2>
         <p className="max-w-3xl text-sm text-[var(--za-muted)]">
           Phase 1 brings together 20 interactive models across all eight syllabus units. Source-backed figures are distinguished from conceptual process models and lesson diagrams; 3D assets are deferred until appropriately licensed models are available.
+        </p>
+        <p className="mt-2 text-xs font-semibold text-[var(--za-muted)]">
+          Genuine 3D models are planned; no scientifically vetted GLB/GLTF assets are currently registered.
         </p>
       </header>
 
@@ -167,6 +276,19 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
           <option value="all">All categories</option>
           {categories.map((category) => <option key={category} value={category}>{category}</option>)}
         </select>
+        <select
+          value={modelTypeFilter}
+          onChange={(event) => setModelTypeFilter(event.target.value)}
+          aria-label="Filter models by visualization type"
+          className="rounded-xl border border-[var(--za-border)] bg-[var(--za-bg)] px-3 py-2 text-xs text-[var(--za-text)]"
+        >
+          <option value="all">All model types</option>
+          {MODEL_TYPES.map((modelType) => (
+            <option key={modelType} value={modelType}>
+              {modelType}{modelType === 'Genuine 3D model' ? ' (planned)' : ''}
+            </option>
+          ))}
+        </select>
       </div>
 
       <p className="text-xs text-[var(--za-muted)]" aria-live="polite">
@@ -183,6 +305,8 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
                   <span aria-hidden="true">·</span>
                   <span>{model.category}</span>
                   <span aria-hidden="true">·</span>
+                  <span>{model.modelType}</span>
+                  <span aria-hidden="true">·</span>
                   <span>
                     {model.illustrationId
                       ? 'Source-backed figure'
@@ -197,10 +321,15 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
                 </div>
                 <h3 className="font-heading text-sm font-bold text-[var(--za-text)]">{model.title}</h3>
                 <p className="text-xs leading-relaxed text-[var(--za-muted)]">{model.summary}</p>
+                <p className="text-[10px] font-semibold text-[var(--za-muted)]">
+                  {model.statuses.verifiedVisualInteractionAvailable
+                    ? 'Verified visual interaction available'
+                    : 'Visual interaction verification pending'}
+                </p>
               </div>
               <button
                 type="button"
-                onClick={() => setActiveModel(model)}
+                onClick={() => openModel(model)}
                 className="w-full rounded-xl bg-[#123E33] py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#185243]"
               >
                 Explore model

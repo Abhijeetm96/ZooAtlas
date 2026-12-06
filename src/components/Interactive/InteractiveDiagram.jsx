@@ -27,6 +27,44 @@ const ILLUSTRATIONS_BY_ID = Object.fromEntries(
   scientificIllustrations.map((item) => [item.id, item])
 );
 
+const SYSTEM_LABELS = {
+  axial: 'Axial support',
+  'body-wall': 'Body form',
+  circulatory: 'Circulatory',
+  digestive: 'Digestive',
+  feeding: 'Feeding',
+  sensory: 'Sensory and nervous',
+};
+
+function getDiagramViewBox(diagram) {
+  if (diagram.viewBox) {
+    const values = diagram.viewBox.trim().split(/\s+/).map(Number);
+    if (values.length === 4 && values.every(Number.isFinite)) return values;
+  }
+  return [0, 0, Number(diagram.width) || 800, Number(diagram.height) || 500];
+}
+
+function getDiagramHotspots(diagram) {
+  if (diagram.hotspots?.length) return diagram.hotspots;
+  const positions = diagram.anatomicalKeyPositions || [];
+  const keyByNumber = new Map((diagram.anatomicalKey || []).map((entry) => [entry.number, entry]));
+  return positions.flatMap((position) => {
+    const entry = keyByNumber.get(position.number);
+    if (!entry || !Number.isFinite(position.x) || !Number.isFinite(position.y)) return [];
+    return [{
+      id: `anatomical-${position.number}`,
+      number: position.number,
+      x: position.x,
+      y: position.y,
+      systemId: position.systemId,
+      label: entry.structure,
+      structure: entry.structure,
+      functionText: entry.note,
+      showNumber: false,
+    }];
+  });
+}
+
 function SvgPrimitive({ el }) {
   const { tag, ...props } = el;
   switch (tag) {
@@ -56,6 +94,9 @@ export function InteractiveDiagram({
   savedDiagrams = {},
   onToggleSave,
   onView,
+  preferRawDiagram = false,
+  initialSelectedHotspotId = null,
+  initialSelectedKeyNumber = null,
 }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [selectedHotspotId, setSelectedHotspotId] = useState(null);
@@ -66,6 +107,7 @@ export function InteractiveDiagram({
   const [draggingPan, setDraggingPan] = useState(false);
   const [panStart, setPanStart] = useState({ x: 0, y: 0 });
   const [showPins, setShowPins] = useState(true);
+  const [systemFilter, setSystemFilter] = useState('all');
   const [fullscreen, setFullscreen] = useState(false);
   const [showCredits, setShowCredits] = useState(false);
 
@@ -75,11 +117,9 @@ export function InteractiveDiagram({
   const [quizScore, setQuizScore] = useState(0);
   const [quizFeedback, setQuizFeedback] = useState(null);
 
-  if (!diagrams.length) return null;
-
-  const rawDiagram = diagrams[activeIdx] || diagrams[0];
-  const manifestEntry = ILLUSTRATIONS_BY_ID[rawDiagram.id] || null;
-  const diagram = manifestEntry
+  const rawDiagram = diagrams[activeIdx] || diagrams[0] || null;
+  const manifestEntry = rawDiagram && !preferRawDiagram ? ILLUSTRATIONS_BY_ID[rawDiagram.id] || null : null;
+  const diagram = rawDiagram && manifestEntry
     ? {
         ...rawDiagram,
         ...manifestEntry,
@@ -87,29 +127,42 @@ export function InteractiveDiagram({
         hotspots: rawDiagram.hotspots?.length ? rawDiagram.hotspots : manifestEntry.hotspots || [],
       }
     : rawDiagram;
-
-  const hotspots = diagram.hotspots || [];
-  const anatomicalKey = diagram.anatomicalKey || [];
+  const hotspots = diagram ? getDiagramHotspots(diagram) : [];
+  const anatomicalKey = diagram?.anatomicalKey || [];
+  const systems = [...new Set(hotspots.map((hotspot) => hotspot.systemId).filter(Boolean))];
+  const visibleHotspots = systemFilter === 'all'
+    ? hotspots
+    : hotspots.filter((hotspot) => hotspot.systemId === systemFilter);
+  const visibleKey = systemFilter === 'all'
+    ? anatomicalKey
+    : anatomicalKey.filter((entry) =>
+        visibleHotspots.some((hotspot) => hotspot.number === entry.number)
+      );
   const selectedHotspot =
-    hotspots.find((h) => h.id === selectedHotspotId) || hotspots[0] || null;
+    visibleHotspots.find((h) => h.id === selectedHotspotId) || visibleHotspots[0] || null;
+  const viewBox = diagram ? getDiagramViewBox(diagram) : [0, 0, 800, 500];
   const attribution =
-    diagram.attribution || DIAGRAM_ATTRIBUTIONS[diagram.id] || 'Zoology Atlas Vector Plate';
-  const isSaved = Boolean(savedDiagrams[diagram.id]);
+    diagram?.attribution || DIAGRAM_ATTRIBUTIONS[diagram?.id] || 'Zoology Atlas Vector Plate';
+  const isSaved = Boolean(diagram && savedDiagrams[diagram.id]);
 
   useEffect(() => {
+    if (!diagram) return;
     setQuizMode(false);
     setQuizFeedback(null);
-    setSelectedHotspotId(null);
-    setSelectedKeyNumber(null);
+    setSelectedHotspotId(initialSelectedHotspotId);
+    setSelectedKeyNumber(initialSelectedKeyNumber);
     setKeyFilter('');
     setZoom(1);
     setPan({ x: 0, y: 0 });
+    setSystemFilter('all');
     setShowCredits(false);
     onView?.(diagram);
-  }, [activeIdx, diagram.id]);
+  }, [activeIdx, diagram?.id, initialSelectedHotspotId, initialSelectedKeyNumber]);
+
+  if (!diagram) return null;
 
   const startQuiz = () => {
-    const shuffled = [...hotspots].sort(() => Math.random() - 0.5);
+    const shuffled = [...visibleHotspots].sort(() => Math.random() - 0.5);
     setQuizQueue(shuffled);
     setQuizStep(0);
     setQuizScore(0);
@@ -124,6 +177,7 @@ export function InteractiveDiagram({
   const handlePinClick = (hs) => {
     if (!quizMode) {
       setSelectedHotspotId(hs.id);
+      if (hs.number) setSelectedKeyNumber(hs.number);
       return;
     }
     if (quizFinished || !currentTarget || quizFeedback) return;
@@ -167,7 +221,7 @@ export function InteractiveDiagram({
               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D] cursor-pointer"
             >
               {showPins ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-              <span>{showPins ? 'Hide' : 'Labels'}</span>
+              <span>              {showPins ? 'Hide hotspots' : 'Show hotspots'}</span>
             </button>
           )}
 
@@ -297,6 +351,43 @@ export function InteractiveDiagram({
         </div>
       )}
 
+      {systems.length > 1 && (
+        <div className="flex flex-wrap gap-1.5 border-b border-[var(--za-border)] bg-[var(--za-bg)] px-4 py-2.5" aria-label="Filter figure hotspots by system">
+          <button
+            type="button"
+            aria-pressed={systemFilter === 'all'}
+            onClick={() => {
+              setSystemFilter('all');
+              setSelectedHotspotId(null);
+              setSelectedKeyNumber(null);
+            }}
+            className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${systemFilter === 'all' ? 'border-[#16734b] bg-[#e6f4ea] dark:bg-[#123e33]' : 'border-[var(--za-border)]'}`}
+          >
+            All systems
+          </button>
+          {systems.map((system) => (
+            <button
+              key={system}
+              type="button"
+              aria-pressed={systemFilter === system}
+              onClick={() => {
+                setSystemFilter(system);
+                setSelectedHotspotId(null);
+                setSelectedKeyNumber(null);
+              }}
+              className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${systemFilter === system ? 'border-[#16734b] bg-[#e6f4ea] dark:bg-[#123e33]' : 'border-[var(--za-border)]'}`}
+            >
+              {SYSTEM_LABELS[system] || system}
+            </button>
+          ))}
+          {diagram.hotspotCoordinateSource && (
+            <span className="self-center text-[10px] text-[var(--za-muted)]">
+              Pins mark numbered callouts; they do not outline organs.
+            </span>
+          )}
+        </div>
+      )}
+
       {/* Canvas */}
       <div
         onMouseDown={(e) => {
@@ -329,7 +420,7 @@ export function InteractiveDiagram({
           />
         ) : (
           <svg
-            viewBox={diagram.viewBox || '0 0 800 500'}
+            viewBox={`${viewBox[0]} ${viewBox[1]} ${viewBox[2]} ${viewBox[3]}`}
             style={{
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
               transformOrigin: 'center',
@@ -341,10 +432,10 @@ export function InteractiveDiagram({
           {diagram.imageUrl ? (
             <image
               href={diagram.imageUrl}
-              x="0"
-              y="0"
-              width="800"
-              height="500"
+              x={viewBox[0]}
+              y={viewBox[1]}
+              width={viewBox[2]}
+              height={viewBox[3]}
               preserveAspectRatio="xMidYMid meet"
             />
           ) : (
@@ -353,40 +444,58 @@ export function InteractiveDiagram({
             ))
           )}
 
-          {showPins &&
-            hotspots.map((hs, idx) => {
+          {(showPins ? visibleHotspots : visibleHotspots.filter((hs) => hs.number === selectedKeyNumber))
+            .map((hs, idx) => {
               const isSelected = !quizMode && selectedHotspot?.id === hs.id;
               const isQuizReveal = quizMode && quizFeedback && currentTarget?.id === hs.id;
+              const x = diagram.hotspotCoordinateSpace === 'normalized'
+                ? viewBox[0] + hs.x * viewBox[2]
+                : hs.x;
+              const y = diagram.hotspotCoordinateSpace === 'normalized'
+                ? viewBox[1] + hs.y * viewBox[3]
+                : hs.y;
+              const calloutOnly = hs.showNumber === false;
 
               return (
                 <g
                   key={hs.id}
-                  transform={`translate(${hs.x}, ${hs.y})`}
+                  transform={`translate(${x}, ${y})`}
                   onClick={() => handlePinClick(hs)}
                   onMouseEnter={() => {
                     if (!quizMode) setSelectedHotspotId(hs.id);
                   }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Select ${hs.number ? `figure label ${hs.number}: ` : ''}${hs.label}`}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      handlePinClick(hs);
+                    }
+                  }}
                   className="cursor-pointer group"
                 >
                   {(isSelected || isQuizReveal) && (
-                    <circle r="17" fill="#40976D" opacity="0.25" />
+                    <circle r={calloutOnly ? 82 : 17} fill="#40976D" opacity="0.25" />
                   )}
                   <circle
-                    r="12"
-                    fill={isQuizReveal ? '#16A34A' : isSelected ? '#D97706' : '#123E33'}
-                    stroke="#FFFFFF"
-                    strokeWidth="2.5"
+                    r={calloutOnly ? 60 : 12}
+                    fill={calloutOnly ? 'transparent' : isQuizReveal ? '#16A34A' : isSelected ? '#D97706' : '#123E33'}
+                    stroke={calloutOnly ? isSelected || isQuizReveal ? '#D97706' : '#40976D' : '#FFFFFF'}
+                    strokeWidth={calloutOnly ? 8 : 2.5}
                   />
-                  <text
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fill="#FFFFFF"
-                    fontSize="11"
-                    fontWeight="bold"
-                    className="pointer-events-none"
-                  >
-                    {idx + 1}
-                  </text>
+                  {!calloutOnly && (
+                    <text
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fill="#FFFFFF"
+                      fontSize="11"
+                      fontWeight="bold"
+                      className="pointer-events-none"
+                    >
+                      {idx + 1}
+                    </text>
+                  )}
                 </g>
               );
             })}
@@ -414,7 +523,7 @@ export function InteractiveDiagram({
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 max-h-48 overflow-y-auto pr-1">
-            {anatomicalKey
+            {visibleKey
               .filter((k) => {
                 const q = keyFilter.trim().toLowerCase();
                 if (!q) return true;
@@ -430,7 +539,15 @@ export function InteractiveDiagram({
                   <button
                     key={k.number}
                     type="button"
-                    onClick={() => setSelectedKeyNumber(active ? null : k.number)}
+                    onClick={() => {
+                      const nextNumber = active ? null : k.number;
+                      setSelectedKeyNumber(nextNumber);
+                      setSelectedHotspotId(
+                        nextNumber
+                          ? hotspots.find((hotspot) => hotspot.number === nextNumber)?.id || null
+                          : null
+                      );
+                    }}
                     className={`text-left px-2.5 py-1.5 rounded-lg text-xs border transition-colors cursor-pointer ${
                       active
                         ? 'bg-[#123E33] text-white border-[#123E33]'
