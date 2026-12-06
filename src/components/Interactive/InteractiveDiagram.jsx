@@ -552,28 +552,7 @@ export function InteractiveDiagram({
           )
         )}
 
-        <div className="text-[11px] text-[var(--za-muted)] pt-2 border-t border-[var(--za-border)]/60 flex flex-wrap items-center justify-between gap-2">
-          <span>
-            <strong>Source:</strong> {attribution}
-            {diagram.license ? ` · ${diagram.license}` : ''}
-            {diagram.width && diagram.height ? ` · ${diagram.width}×${diagram.height} px` : ''}
-          </span>
-          {diagram.sourcePageUrl && (
-            <a
-              href={diagram.sourcePageUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#40976D] hover:underline font-semibold inline-flex items-center gap-1"
-            >
-              Wikimedia Commons <ExternalLink className="w-3 h-3" />
-            </a>
-          )}
-        </div>
-        {diagram.limitations && (
-          <div className="text-[11px] text-[#D97706]">
-            Note: {diagram.limitations}
-          </div>
-        )}
+        <div className="pt-1" />
       </div>
     </div>
   );

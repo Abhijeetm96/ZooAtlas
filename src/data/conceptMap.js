@@ -248,11 +248,11 @@ export const CONCEPT_OVERRIDES = {
   // Unit 1 (24 concepts)
   'u1-c01-chordate-body-plan': { diagrams: ['diag-chordate-plan'], sims: ['sim-chordate-fate'], mnemonics: ['mn-u1-chars'], flashcardIds: ['u1-fc1'], quizIds: ['u1-q1'] },
   'u1-c02-phylogenetic-tree': { diagrams: ['diag-chordate-plan'], tables: ['u1-comp-chord-nonchord'] },
-  'u1-c03-embryology-pax': { tables: ['u1-comp-chord-nonchord'] },
-  'u1-c04-historical-theories': { tables: ['u1-comp-chord-nonchord'], flashcardIds: ['u1-fc2'], quizIds: ['u1-q2'] },
+  'u1-c03-embryology-pax': { diagrams: ['diag-tornaria-wikimedia', 'diag-chordate-plan'], tables: ['u1-comp-chord-nonchord'] },
+  'u1-c04-historical-theories': { diagrams: ['diag-ascidians-balano-1905', 'diag-chordate-plan'], tables: ['u1-comp-chord-nonchord'], flashcardIds: ['u1-fc2'], quizIds: ['u1-q2'] },
   'u1-c05-paedomorphosis-fossils': { diagrams: ['diag-chordate-plan'], flashcardIds: ['u1-fc2'] },
-  'u1-c06-protochordates-overview': { mindMaps: ['mm-chordata'], mnemonics: ['mn-u1-classes'] },
-  'u1-c07-vertebrate-classes': { mindMaps: ['mm-chordata'], mnemonics: ['mn-u1-classes'], quizIds: ['u1-q4'] },
+  'u1-c06-protochordates-overview': { diagrams: ['diag-ascidians-balano-1905', 'diag-chordate-plan'], mindMaps: ['mm-chordata'], mnemonics: ['mn-u1-classes'] },
+  'u1-c07-vertebrate-classes': { diagrams: ['diag-chordate-plan'], mindMaps: ['mm-chordata'], mnemonics: ['mn-u1-classes'], quizIds: ['u1-q4'] },
   'u1-c08-hemichordata-status': { diagrams: ['diag-acorn-worm-wikimedia'], flashcardIds: ['u1-fc3'] },
   'u1-c09-enteropneusta-pterobranchia': { diagrams: ['diag-acorn-worm-wikimedia'], flashcardIds: ['u1-fc3'] },
   'u1-c10-stomochord-vs-notochord': { diagrams: ['diag-balano-ls'], flashcardIds: ['u1-fc4'], quizIds: ['u1-q1'] },
@@ -269,7 +269,7 @@ export const CONCEPT_OVERRIDES = {
   'u1-c21-tornaria-anatomy': { diagrams: ['diag-tornaria', 'diag-tornaria-wikimedia'], flashcardIds: ['u1-fc5'], quizIds: ['u1-q3'] },
   'u1-c22-tornaria-metamorphosis': { diagrams: ['diag-tornaria', 'diag-tornaria-wikimedia'], flashcardIds: ['u1-fc5'] },
   'u1-c23-balano-affinities': { diagrams: ['diag-ascidians-balano-1905'], flashcardIds: ['u1-fc3'] },
-  'u1-c24-chordate-vs-nonchordate': { tables: ['u1-comp-chord-nonchord'] },
+  'u1-c24-chordate-vs-nonchordate': { diagrams: ['diag-chordate-plan'], tables: ['u1-comp-chord-nonchord'] },
 
   // Unit 2 (20 concepts)
   'u2-c01-ceph-general': { diagrams: ['diag-amphioxus-external'], tables: ['u2-comp-proto'] },
@@ -284,22 +284,22 @@ export const CONCEPT_OVERRIDES = {
   'u2-c10-amphioxus-branchial-nephridia': { diagrams: ['diag-amphioxus-dorsal-cs', 'diag-amphioxus-ts'], flashcardIds: ['u2-fc1', 'u2-fc2'], quizIds: ['u2-q1'] },
   'u2-c11-amphioxus-nervous-sensory': { diagrams: ['diag-amphioxus', 'diag-amphioxus-dorsal-cs'] },
   'u2-c12-amphioxus-reproduction': { diagrams: ['diag-amphioxus-1911-dissection'] },
-  'u2-c13-uro-classification': { tables: ['u2-comp-proto'] },
+  'u2-c13-uro-classification': { diagrams: ['diag-ascidian-tadpole', 'diag-herdmania'], tables: ['u2-comp-proto'] },
   'u2-c14-herdmania-morphology': { diagrams: ['diag-herdmania'] },
   'u2-c15-herdmania-tunic-mantle': { diagrams: ['diag-herdmania'], flashcardIds: ['u2-fc3'], quizIds: ['u2-q3'] },
   'u2-c16-herdmania-branchial-digestive': { diagrams: ['diag-herdmania'] },
-  'u2-c17-herdmania-circulation': { sims: ['sim-herdmania-heart'], flashcardIds: ['u2-fc4'], quizIds: ['u2-q2'] },
+  'u2-c17-herdmania-circulation': { diagrams: ['diag-herdmania'], sims: ['sim-herdmania-heart'], flashcardIds: ['u2-fc4'], quizIds: ['u2-q2'] },
   'u2-c18-herdmania-neural-complex': { diagrams: ['diag-herdmania'] },
   'u2-c19-herdmania-reproduction-tadpole': { diagrams: ['diag-ascidian-tadpole'], mnemonics: ['mn-u2-tadpole'] },
   'u2-c20-retrogressive-metamorphosis': { diagrams: ['diag-ascidian-tadpole'], walkthroughs: ['wt-retrogressive'], tables: ['u2-comp-proto'], mnemonics: ['mn-u2-diff', 'mn-u2-tadpole'], flashcardIds: ['u2-fc5'], quizIds: ['u2-q4'] },
 
   // Unit 3 (10 concepts)
-  'u3-c01-agnatha-cyclostomata': { mindMaps: ['mm-pisces'] },
-  'u3-c02-pisces-classification-osmo': { mindMaps: ['mm-pisces'], quizIds: ['u3-q2'] },
-  'u3-c03-amphibia-classification': { mindMaps: ['mm-amphibia'] },
-  'u3-c04-reptilia-classification-skulls': { mindMaps: ['mm-reptilia'], mnemonics: ['mn-u3-reptilia'], quizIds: ['u3-q4'] },
-  'u3-c05-aves-flight-archaeopteryx': { mindMaps: ['mm-aves'] },
-  'u3-c06-mammalia-classification': { mindMaps: ['mm-mammalia'] },
+  'u3-c01-agnatha-cyclostomata': { diagrams: ['diag-chordate-plan'], mindMaps: ['mm-pisces'] },
+  'u3-c02-pisces-classification-osmo': { diagrams: ['diag-fish-scales', 'diag-gill-types'], mindMaps: ['mm-pisces'], quizIds: ['u3-q2'] },
+  'u3-c03-amphibia-classification': { diagrams: ['diag-axolotl', 'diag-axolotl-dev'], mindMaps: ['mm-amphibia'] },
+  'u3-c04-reptilia-classification-skulls': { diagrams: ['diag-snake-skull', 'diag-snake-fangs'], mindMaps: ['mm-reptilia'], mnemonics: ['mn-u3-reptilia'], quizIds: ['u3-q4'] },
+  'u3-c05-aves-flight-archaeopteryx': { diagrams: ['diag-feather', 'diag-avian-airsacs'], mindMaps: ['mm-aves'] },
+  'u3-c06-mammalia-classification': { diagrams: ['diag-mammalian-skin', 'diag-mammal-brain-sagittal'], mindMaps: ['mm-mammalia'] },
   'u3-c07-snake-identification': { diagrams: ['diag-snake-scales'], tables: ['u3-comp-snakes'], snakeKey: true, mnemonics: ['mn-u3-snakes'], flashcardIds: ['u3-fc1'], quizIds: ['u3-q1'] },
   'u3-c08-snake-biting-mechanism': { diagrams: ['diag-snake-fangs', 'diag-snake-skull'], walkthroughs: ['wt-snake-bite'] },
   'u3-c09-neoteny-paedogenesis': { diagrams: ['diag-axolotl', 'diag-axolotl-dev'], sims: ['sim-axolotl'], flashcardIds: ['u3-fc2'], quizIds: ['u3-q3'] },
@@ -309,38 +309,38 @@ export const CONCEPT_OVERRIDES = {
   'u4-c01-integument-structure': { diagrams: ['diag-mammalian-skin'], flashcardIds: ['u4-fc1'] },
   'u4-c02-epidermal-derivatives': { diagrams: ['diag-feather'], tables: ['u4-comp-integument'], quizIds: ['u4-q1'] },
   'u4-c03-dermal-derivatives': { diagrams: ['diag-fish-scales', 'diag-fish-scales-1905'], flashcardIds: ['u4-fc2'] },
-  'u4-c04-axial-appendicular-skeleton': { tables: ['u4-comp-jaw-susp'] },
+  'u4-c04-axial-appendicular-skeleton': { diagrams: ['diag-visceral-arches', 'diag-autodiastyly'], tables: ['u4-comp-jaw-susp'] },
   'u4-c05-jaw-suspensorium': { diagrams: ['diag-autodiastyly'], sims: ['sim-jaw-ear'], tables: ['u4-comp-jaw-susp'], mnemonics: ['mn-u4-jaw'], flashcardIds: ['u4-fc3'], quizIds: ['u4-q2'] },
   'u4-c06-visceral-arches-ear-ossicles': { diagrams: ['diag-visceral-arches'], mnemonics: ['mn-u4-ear'], flashcardIds: ['u4-fc4', 'u4-fc5'], quizIds: ['u4-q3'] },
 
   // Unit 5 (5 concepts)
-  'u5-c01-buccal-oesophagus': { mnemonics: ['mn-u5-bird'] },
+  'u5-c01-buccal-oesophagus': { diagrams: ['diag-bird-ruminant', 'diag-tooth-ls'], mnemonics: ['mn-u5-bird'] },
   'u5-c02-stomach-ruminant': { diagrams: ['diag-bird-ruminant'], sims: ['sim-ruminant-gut'], walkthroughs: ['wt-ruminant-cud'], mnemonics: ['mn-u5-ruminant', 'mn-u5-bird'], flashcardIds: ['u5-fc1', 'u5-fc2'], quizIds: ['u5-q1'] },
   'u5-c03-intestine-spiral-valve-cloaca': { diagrams: ['diag-spiral-valve'], tables: ['u5-comp-digestive'], flashcardIds: ['u5-fc3'], quizIds: ['u5-q2'] },
-  'u5-c04-digestive-glands': { tables: ['u5-comp-digestive'] },
+  'u5-c04-digestive-glands': { diagrams: ['diag-bird-ruminant', 'diag-spiral-valve'], tables: ['u5-comp-digestive'] },
   'u5-c05-comparative-dentition': { diagrams: ['diag-tooth-attach', 'diag-tooth-ls'], flashcardIds: ['u5-fc4', 'u5-fc5'], quizIds: ['u5-q3'] },
 
   // Unit 6 (5 concepts)
-  'u6-c01-cutaneous-respiration': { tables: ['u6-comp-resp-table'] },
+  'u6-c01-cutaneous-respiration': { diagrams: ['diag-axolotl', 'diag-mammalian-skin'], tables: ['u6-comp-resp-table'] },
   'u6-c02-branchial-countercurrent': { diagrams: ['diag-gill-types'], sims: ['sim-gill-exchange'], flashcardIds: ['u6-fc2'], quizIds: ['u6-q2'] },
-  'u6-c03-pulmonary-amphibia-reptilia-mammalia': { tables: ['u6-comp-resp-table'] },
+  'u6-c03-pulmonary-amphibia-reptilia-mammalia': { diagrams: ['diag-avian-airsacs'], tables: ['u6-comp-resp-table'] },
   'u6-c04-avian-parabronchial-lungs': { diagrams: ['diag-avian-airsacs'], walkthroughs: ['wt-avian-respiration'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc3', 'u6-fc4'], quizIds: ['u6-q3'] },
   'u6-c05-accessory-fish-swim-bladder': { diagrams: ['diag-fish-accessory'], mindMaps: ['mm-respiration'], mnemonics: ['mn-u6-fish'], flashcardIds: ['u6-fc1'], quizIds: ['u6-q1'] },
 
   // Unit 7 (6 concepts)
   'u7-c01-heart-evolution': { diagrams: ['diag-heart-evol'], sims: ['sim-heart-mixing'], walkthroughs: ['wt-heart-evolution'], flashcardIds: ['u7-fc1'], quizIds: ['u7-q1'] },
-  'u7-c02-aortic-arches-evolution': { aorticExplorer: true, mnemonics: ['mn-u7-aortic'], flashcardIds: ['u7-fc2'], quizIds: ['u7-q2'] },
+  'u7-c02-aortic-arches-evolution': { diagrams: ['diag-heart-evol'], aorticExplorer: true, mnemonics: ['mn-u7-aortic'], flashcardIds: ['u7-fc2'], quizIds: ['u7-q2'] },
   'u7-c03-portal-systems': { diagrams: ['diag-heart-evol'] },
   'u7-c04-kidney-succession': { diagrams: ['diag-kidney-succession'], tables: ['u7-comp-kidney'], flashcardIds: ['u7-fc3', 'u7-fc4'] },
-  'u7-c05-urinogenital-ducts': { tables: ['u7-comp-kidney'] },
+  'u7-c05-urinogenital-ducts': { diagrams: ['diag-kidney-succession', 'diag-mammalian-uteri'], tables: ['u7-comp-kidney'] },
   'u7-c06-mammalian-uteri': { diagrams: ['diag-mammalian-uteri'], mnemonics: ['mn-u7-uteri'], flashcardIds: ['u7-fc5'], quizIds: ['u7-q3'] },
 
   // Unit 8 (5 concepts)
   'u8-c01-brain-vesicles-ventricles': { diagrams: ['diag-brain-ventricles', 'diag-brain-morph-units'], mindMaps: ['mm-brain-divisions'], mnemonics: ['mn-u8-vesicles'], flashcardIds: ['u8-fc2', 'u8-fc5'], quizIds: ['u8-q1'] },
-  'u8-c02-cranial-nerves': { mindMaps: ['mm-brain-divisions'] },
+  'u8-c02-cranial-nerves': { diagrams: ['diag-brain-ventricles', 'diag-mammal-brain-sagittal'], mindMaps: ['mm-brain-divisions'] },
   'u8-c03-brain-pisces-amphibia-reptilia': { diagrams: ['diag-encephalon'], tables: ['u8-comp-brain'] },
   'u8-c04-brain-aves-mammalia': { diagrams: ['diag-mammal-brain-sagittal'], sims: ['sim-brain-enceph'], walkthroughs: ['wt-brain-trends'], tables: ['u8-comp-brain'], mnemonics: ['mn-u8-trends'], flashcardIds: ['u8-fc1', 'u8-fc3', 'u8-fc4'], quizIds: ['u8-q2', 'u8-q3'], brainViewer: true },
-  'u8-c05-encephalization-allometry': { sims: ['sim-brain-enceph'], brainViewer: true },
+  'u8-c05-encephalization-allometry': { diagrams: ['diag-mammal-brain-sagittal', 'diag-encephalon'], sims: ['sim-brain-enceph'], brainViewer: true },
 };
 
 export function resolveConceptResources(unit, unitExtras, topicId, sectionId = null, conceptId = null) {
