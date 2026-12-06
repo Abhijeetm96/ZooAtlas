@@ -14,9 +14,18 @@ import {
   Maximize2,
   Minimize2,
   Bookmark,
+  ExternalLink,
+  Download,
+  Printer,
+  Search,
 } from 'lucide-react';
 import { FormattedText } from '../common/FormattedText';
 import { DIAGRAM_ATTRIBUTIONS } from '../../data/conceptMap';
+import scientificIllustrations from '../../data/scientificIllustrations.json';
+
+const ILLUSTRATIONS_BY_ID = Object.fromEntries(
+  scientificIllustrations.map((item) => [item.id, item])
+);
 
 function SvgPrimitive({ el }) {
   const { tag, ...props } = el;
@@ -50,7 +59,12 @@ export function InteractiveDiagram({
 }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [selectedHotspotId, setSelectedHotspotId] = useState(null);
+  const [selectedKeyNumber, setSelectedKeyNumber] = useState(null);
+  const [keyFilter, setKeyFilter] = useState('');
   const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [draggingPan, setDraggingPan] = useState(false);
+  const [panStart, setPanStart] = useState({ x: 0, y: 0 });
   const [showPins, setShowPins] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
 
@@ -62,8 +76,19 @@ export function InteractiveDiagram({
 
   if (!diagrams.length) return null;
 
-  const diagram = diagrams[activeIdx] || diagrams[0];
+  const rawDiagram = diagrams[activeIdx] || diagrams[0];
+  const manifestEntry = ILLUSTRATIONS_BY_ID[rawDiagram.id] || null;
+  const diagram = manifestEntry
+    ? {
+        ...rawDiagram,
+        ...manifestEntry,
+        imageUrl: manifestEntry.localImagePath || rawDiagram.imageUrl,
+        hotspots: rawDiagram.hotspots?.length ? rawDiagram.hotspots : manifestEntry.hotspots || [],
+      }
+    : rawDiagram;
+
   const hotspots = diagram.hotspots || [];
+  const anatomicalKey = diagram.anatomicalKey || [];
   const selectedHotspot =
     hotspots.find((h) => h.id === selectedHotspotId) || hotspots[0] || null;
   const attribution =
@@ -74,7 +99,10 @@ export function InteractiveDiagram({
     setQuizMode(false);
     setQuizFeedback(null);
     setSelectedHotspotId(null);
+    setSelectedKeyNumber(null);
+    setKeyFilter('');
     setZoom(1);
+    setPan({ x: 0, y: 0 });
     onView?.(diagram);
   }, [activeIdx, diagram.id]);
 
@@ -159,7 +187,10 @@ export function InteractiveDiagram({
             </button>
             <button
               type="button"
-              onClick={() => setZoom(1)}
+              onClick={() => {
+                setZoom(1);
+                setPan({ x: 0, y: 0 });
+              }}
               aria-label="Reset zoom"
               className="px-1.5 text-[11px] font-semibold text-[var(--za-muted)] hover:text-[var(--za-text)] cursor-pointer"
             >
@@ -167,13 +198,48 @@ export function InteractiveDiagram({
             </button>
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.min(1.6, +(z + 0.15).toFixed(2)))}
+              onClick={() => setZoom((z) => Math.min(2.5, +(z + 0.25).toFixed(2)))}
               aria-label="Zoom in"
               className="p-1.5 text-[var(--za-text)] hover:bg-[var(--za-bg)] cursor-pointer"
             >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
           </div>
+
+          {diagram.originalImageUrl && (
+            <a
+              href={diagram.originalImageUrl}
+              target="_blank"
+              rel="noreferrer"
+              title="Open original high-resolution figure"
+              aria-label="Open original high-resolution figure"
+              className="p-1.5 rounded-lg border border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D]"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+
+          {diagram.imageUrl && (
+            <a
+              href={diagram.imageUrl}
+              download
+              title="Download figure"
+              aria-label="Download figure"
+              className="p-1.5 rounded-lg border border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D]"
+            >
+              <Download className="w-3.5 h-3.5" />
+            </a>
+          )}
+
+          <button
+            type="button"
+            onClick={() => window.print()}
+            title="Print page"
+            aria-label="Print page"
+            className="p-1.5 rounded-lg border border-[var(--za-border)] bg-[var(--za-card)] text-[var(--za-text)] hover:border-[#40976D] cursor-pointer"
+          >
+            <Printer className="w-3.5 h-3.5" />
+          </button>
 
           {onToggleSave && (
             <button
@@ -222,14 +288,46 @@ export function InteractiveDiagram({
       )}
 
       {/* Canvas */}
-      <div className="p-4 bg-white flex items-center justify-center overflow-auto border-b border-[var(--za-border)]">
-        <svg
-          viewBox={diagram.viewBox || '0 0 800 500'}
-          style={{ transform: `scale(${zoom})`, transformOrigin: 'center' }}
-          className="w-full h-auto max-h-[420px] select-none transition-transform duration-150"
-          role="img"
-          aria-label={diagram.title}
-        >
+      <div
+        onMouseDown={(e) => {
+          if (zoom <= 1) return;
+          setDraggingPan(true);
+          setPanStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
+        }}
+        onMouseMove={(e) => {
+          if (!draggingPan) return;
+          setPan({ x: e.clientX - panStart.x, y: e.clientY - panStart.y });
+        }}
+        onMouseUp={() => setDraggingPan(false)}
+        onMouseLeave={() => setDraggingPan(false)}
+        className={`p-4 bg-white flex items-center justify-center overflow-hidden border-b border-[var(--za-border)] ${
+          zoom > 1 ? 'cursor-grab active:cursor-grabbing' : ''
+        }`}
+      >
+        {diagram.imageUrl && hotspots.length === 0 ? (
+          <img
+            src={diagram.imageUrl}
+            alt={diagram.title}
+            draggable={false}
+            style={{
+              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+              transformOrigin: 'center',
+            }}
+            className={`w-full h-auto object-contain select-none transition-transform duration-150 ${
+              fullscreen ? 'max-h-[75vh]' : 'max-h-[460px]'
+            }`}
+          />
+        ) : (
+          <svg
+            viewBox={diagram.viewBox || '0 0 800 500'}
+            style={{
+              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+              transformOrigin: 'center',
+            }}
+            className="w-full h-auto max-h-[420px] select-none transition-transform duration-150"
+            role="img"
+            aria-label={diagram.title}
+          >
           {diagram.imageUrl ? (
             <image
               href={diagram.imageUrl}
@@ -282,8 +380,78 @@ export function InteractiveDiagram({
                 </g>
               );
             })}
-        </svg>
+          </svg>
+        )}
       </div>
+
+      {/* Numbered Anatomical Key (for reference-based plates like 32-label Amphioxus) */}
+      {anatomicalKey.length > 0 && (
+        <div className="p-4 bg-[var(--za-bg)] border-b border-[var(--za-border)] space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#123E33] dark:text-[#D8EDB9]">
+              Anatomical Key ({anatomicalKey.length} Labelled Structures)
+            </div>
+            <div className="relative w-full sm:w-56">
+              <Search className="w-3.5 h-3.5 text-[var(--za-muted)] absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={keyFilter}
+                onChange={(e) => setKeyFilter(e.target.value)}
+                placeholder="Filter structure or #..."
+                className="w-full pl-8 pr-2.5 py-1 rounded-lg border border-[var(--za-border)] bg-[var(--za-card)] text-xs text-[var(--za-text)]"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 max-h-48 overflow-y-auto pr-1">
+            {anatomicalKey
+              .filter((k) => {
+                const q = keyFilter.trim().toLowerCase();
+                if (!q) return true;
+                return (
+                  String(k.number).includes(q) ||
+                  k.structure.toLowerCase().includes(q) ||
+                  (k.note || '').toLowerCase().includes(q)
+                );
+              })
+              .map((k) => {
+                const active = selectedKeyNumber === k.number;
+                return (
+                  <button
+                    key={k.number}
+                    type="button"
+                    onClick={() => setSelectedKeyNumber(active ? null : k.number)}
+                    className={`text-left px-2.5 py-1.5 rounded-lg text-xs border transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#123E33] text-white border-[#123E33]'
+                        : 'bg-[var(--za-card)] border-[var(--za-border)] text-[var(--za-text)] hover:border-[#40976D]'
+                    }`}
+                  >
+                    <span className="font-bold mr-1">{k.number}.</span>
+                    <span>{k.structure}</span>
+                  </button>
+                );
+              })}
+          </div>
+
+          {selectedKeyNumber && (
+            <div className="rounded-xl bg-[var(--za-card)] border border-[var(--za-border)] p-3 text-xs text-[var(--za-text)]">
+              {(() => {
+                const entry = anatomicalKey.find((k) => k.number === selectedKeyNumber);
+                if (!entry) return null;
+                return (
+                  <>
+                    <strong className="text-[#123E33] dark:text-[#D8EDB9]">
+                      #{entry.number} {entry.structure}:
+                    </strong>{' '}
+                    {entry.note}
+                  </>
+                );
+              })()}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Structure Inspector / Quiz Footer */}
       <div className="p-4 bg-[var(--za-card)] space-y-3">
@@ -384,9 +552,28 @@ export function InteractiveDiagram({
           )
         )}
 
-        <div className="text-[11px] text-[var(--za-muted)] pt-1 border-t border-[var(--za-border)]/60 flex items-center justify-between">
-          <span>Source: {attribution}</span>
+        <div className="text-[11px] text-[var(--za-muted)] pt-2 border-t border-[var(--za-border)]/60 flex flex-wrap items-center justify-between gap-2">
+          <span>
+            <strong>Source:</strong> {attribution}
+            {diagram.license ? ` · ${diagram.license}` : ''}
+            {diagram.width && diagram.height ? ` · ${diagram.width}×${diagram.height} px` : ''}
+          </span>
+          {diagram.sourcePageUrl && (
+            <a
+              href={diagram.sourcePageUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#40976D] hover:underline font-semibold inline-flex items-center gap-1"
+            >
+              Wikimedia Commons <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
         </div>
+        {diagram.limitations && (
+          <div className="text-[11px] text-[#D97706]">
+            Note: {diagram.limitations}
+          </div>
+        )}
       </div>
     </div>
   );

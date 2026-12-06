@@ -13,7 +13,7 @@ Generated directly from live repository datasets via `node scripts/validateData.
 | Unit 7 | 6 | 3 | 1 | 2 | 5 | 3 | 0 | 2 | 0 | 2 |
 | Unit 8 | 5 | 2 | 1 | 3 | 5 | 3 | 0 | 1 | 1 | 2 |
 
-**Totals:** 81 normalized concepts · 31 audited figures · 35 glossary entries · 46 scientific references · **0 validation errors**.
+**Totals:** 81 normalized concepts · 44 audited figures · 35 glossary entries · 46 scientific references · **0 validation errors**.
 
 ## Remaining Honest Scope Notes
 - Unit I (24 concepts) and Unit II (20 concepts) map 1:1 to all 44 illustrated concepts across the supplied 102 pages of study guides.

@@ -16,6 +16,10 @@ import { TOPIC_MAPPINGS, SECTION_OVERRIDES, CONCEPT_OVERRIDES } from '../src/dat
 import { V5_TOPIC_MODULES } from '../src/data/v5Modules.js';
 import { MODERN_PHYLOGENETIC_CLADES, CONVENTIONAL_CLASSIFICATION } from '../src/data/classificationTree.js';
 
+const scientificIllustrations = JSON.parse(
+  fs.readFileSync(new URL('../src/data/scientificIllustrations.json', import.meta.url), 'utf8')
+);
+
 const UNITS = [unit1, unit2, unit3, unit4, unit5, unit6, unit7, unit8];
 const errors = [];
 
@@ -51,6 +55,15 @@ for (const u of UNITS) {
   for (const mn of u.mnemonics || []) checkUnique(mnemonicIds, mn.id, 'mnemonicId');
   for (const fc of u.flashcards || []) checkUnique(flashcardIds, fc.id, 'flashcardId');
   for (const q of UNIT_EXTRAS[u.id]?.quiz || []) checkUnique(quizIds, q.id, 'quizId');
+}
+
+// Register curated Wikimedia illustrations & verify local asset files exist
+for (const ill of scientificIllustrations) {
+  diagramIds.add(ill.id);
+  const fullPath = new URL(`../public/${ill.localImagePath}`, import.meta.url);
+  if (!fs.existsSync(fullPath)) {
+    errors.push(`Missing local illustration file: public/${ill.localImagePath}`);
+  }
 }
 
 // Validate concepts
@@ -173,3 +186,37 @@ const mdLines = [
 
 fs.writeFileSync('COVERAGE_REPORT.md', mdLines.join('\n') + '\n');
 console.log('Updated COVERAGE_REPORT.md');
+
+// Write auto-generated IMAGE_COVERAGE_REPORT.md
+const imgUnitRows = UNITS.map((u) => {
+  const concepts = ALL_CONCEPTS.filter((c) => c.unitId === u.id).length;
+  const curated = scientificIllustrations.filter((i) => i.unitId === u.id);
+  const reviewed = curated.filter((i) => i.verificationStatus === 'scientifically-reviewed').length;
+  const pending = curated.length - reviewed;
+  const keyCount = curated.reduce((acc, i) => acc + (i.anatomicalKey?.length || 0), 0);
+  return `| Unit ${u.number} | ${concepts} | ${curated.length} | ${(u.diagrams || []).length} | ${reviewed} | ${pending} | ${keyCount} |`;
+});
+
+const imgMd = [
+  '# ZooAtlas V9 — Scientific Illustration Coverage & Licensing Audit',
+  '',
+  'Generated directly from `src/data/scientificIllustrations.json` and `src/data/figureManifest.js`.',
+  '',
+  '| Unit | Concepts | Curated Wikimedia Plates | Unit Diagram Slots | Scientifically Reviewed | Metadata-Verified (Pending Review) | Numbered Key Labels |',
+  '|---|---:|---:|---:|---:|---:|---:|',
+  ...imgUnitRows,
+  '',
+  '## Imported Curated Figures (Wikimedia Commons)',
+  '',
+  '| ID | Unit | Concept | Title | Author | License | Dimensions | Local Path | Status |',
+  '|---|---|---|---|---|---|---|---|---|',
+  ...scientificIllustrations.map((i) =>
+    `| \`${i.id}\` | ${i.unitId} | \`${i.conceptId}\` | [${i.title}](${i.sourcePageUrl}) | ${i.author} | ${i.license} | ${i.width}×${i.height} | \`public/${i.localImagePath}\` | ${i.verificationStatus} |`
+  ),
+  '',
+  '## Honest Remaining Gaps',
+  '- Specialized plates for *Herdmania* internal anatomy (distinguished from generic tunicates), Indian air-breathing fish accessory organs (*Anabas*, *Clarias*, *Heteropneustes*), kidney succession, and mammalian uterine types remain backed by existing schematic/study-guide diagrams until additional open-licensed species-specific figures are acquired.',
+];
+
+fs.writeFileSync('IMAGE_COVERAGE_REPORT.md', imgMd.join('\n') + '\n');
+console.log('Updated IMAGE_COVERAGE_REPORT.md');
