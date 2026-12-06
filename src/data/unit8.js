@@ -463,13 +463,25 @@ export const unit8 = {
       id: 'u8-fc4',
       tag: 'Aves',
       question: 'Why is the avian cerebrum large yet smooth (unconvoluted)?',
-      answer: 'Its enlargement is due to hypertrophied **corpora striata** (instinctive behavior) rather than folded cerebral cortex (neopallium).',
+      answer: 'Traditional B.Sc. texts attribute this to enlarged "corpora striata"; modern neuroanatomy (Reiner et al., 2004) shows most of this mass is **pallium (hyperpallium/nidopallium)** with exceptionally high neuronal packing density.',
     },
     {
       id: 'u8-fc5',
       tag: 'Cranial Nerves',
       question: 'Which two cranial nerves are added in Amniotes (12 pairs) compared to Anamniotes (10 pairs)?',
-      answer: '**XI (Spinal Accessory)** and **XII (Hypoglossal)** nerves.',
+      answer: '**XI (Spinal Accessory)** and **XII (Hypoglossal)** nerves (note: Terminal Nerve 0 is conserved across gnathostomes).',
+    },
+    {
+      id: 'u8-fc6',
+      tag: 'Ventricles',
+      question: 'Which ventricles are housed in the telencephalon, diencephalon, and hindbrain?',
+      answer: '**Lateral ventricles (I & II)** in telencephalon; **Third ventricle (III)** in diencephalon; **Fourth ventricle (IV)** in metencephalon/myelencephalon (connected via **cerebral aqueduct**).',
+    },
+    {
+      id: 'u8-fc7',
+      tag: 'Allometry',
+      question: 'Why is raw brain weight misleading when comparing vertebrate intelligence, and what caveat applies to EQ?',
+      answer: 'Large bodies require larger brains for somatic maintenance; **Encephalization Quotient (EQ)** scales for body mass, but must be qualified across clades (e.g., birds pack far more neurons per gram than mammals).',
     },
   ],
 };

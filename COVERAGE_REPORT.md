@@ -9,11 +9,11 @@ Generated directly from live repository datasets via `node scripts/validateData.
 | Unit 3 | 12 | 5 | 1 | 7 | 8 | 4 | 7 | 10 | 2 | 21 |
 | Unit 4 | 8 | 4 | 1 | 6 | 6 | 3 | 7 | 6 | 1 | 16 |
 | Unit 5 | 7 | 4 | 1 | 5 | 6 | 3 | 8 | 6 | 1 | 18 |
-| Unit 6 | 5 | 3 | 1 | 2 | 4 | 3 | 0 | 2 | 0 | 2 |
-| Unit 7 | 6 | 3 | 1 | 2 | 5 | 3 | 0 | 2 | 0 | 2 |
-| Unit 8 | 5 | 2 | 1 | 3 | 5 | 3 | 0 | 1 | 1 | 2 |
+| Unit 6 | 8 | 3 | 1 | 2 | 6 | 5 | 4 | 4 | 1 | 8 |
+| Unit 7 | 8 | 3 | 1 | 2 | 7 | 5 | 4 | 3 | 2 | 8 |
+| Unit 8 | 7 | 2 | 1 | 3 | 7 | 5 | 3 | 2 | 1 | 8 |
 
-**Totals:** 87 normalized concepts · 61 audited figures · 47 glossary entries · 92 scientific references · **0 validation errors**.
+**Totals:** 94 normalized concepts · 61 audited figures · 47 glossary entries · 110 scientific references · **0 validation errors**.
 
 ## Remaining Honest Scope Notes
 - Unit I (24 concepts) and Unit II (20 concepts) map 1:1 to all 44 illustrated concepts across the supplied 102 pages of study guides.

@@ -336,29 +336,36 @@ export const CONCEPT_OVERRIDES = {
   'u5-c04-digestive-glands': { diagrams: ['diag-liver-gallbladder'], tables: ['u5-comp-digestive'] },
   'u5-c05-comparative-dentition': { diagrams: ['diag-mammal-dentition', 'diag-tooth-attach', 'diag-tooth-ls'], flashcardIds: ['u5-fc4', 'u5-fc5'], quizIds: ['u5-q3'] },
   'u5-c06-gut-wall-embryology-absorption': { diagrams: ['diag-intestinal-villi', 'diag-spiral-valve'], mnemonics: ['mn-u5-study-guide'], flashcardIds: ['u5-fc6'] },
-  'u5-c07-pancreas-zymogens-hormones': { diagrams: ['diag-liver-gallbladder'], mnemonics: ['mn-u5-study-guide'], flashcardIds: ['u5-fc4'] },
+  'u5-c07-pancreas-zymogens-hormones': { diagrams: [], mnemonics: ['mn-u5-study-guide'], flashcardIds: ['u5-fc4'] },
 
-  // Unit 6 (5 concepts)
+  // Unit 6 (8 concepts)
   'u6-c01-cutaneous-respiration': { diagrams: [], tables: ['u6-comp-resp-table'] },
-  'u6-c02-branchial-countercurrent': { diagrams: ['diag-gill-types'], sims: ['sim-gill-exchange'], flashcardIds: ['u6-fc2'], quizIds: ['u6-q2'] },
-  'u6-c03-pulmonary-amphibia-reptilia-mammalia': { diagrams: ['diag-amphibian-lung', 'diag-mammalian-alveoli'], tables: ['u6-comp-resp-table'] },
-  'u6-c04-avian-parabronchial-lungs': { diagrams: ['diag-avian-airsacs'], walkthroughs: ['wt-avian-respiration'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc3', 'u6-fc4'], quizIds: ['u6-q3'] },
-  'u6-c05-accessory-fish-swim-bladder': { diagrams: ['diag-fish-accessory'], mindMaps: ['mm-respiration'], mnemonics: ['mn-u6-fish'], flashcardIds: ['u6-fc1'], quizIds: ['u6-q1'] },
+  'u6-c02-branchial-countercurrent': { diagrams: ['diag-gill-types'], sims: ['sim-gill-exchange'], flashcardIds: ['u6-fc2', 'u6-fc4'], quizIds: ['u6-q2'] },
+  'u6-c03-pulmonary-amphibia-reptilia-mammalia': { diagrams: ['diag-amphibian-lung'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc5'], quizIds: ['u6-q5'] },
+  'u6-c04-avian-parabronchial-lungs': { diagrams: ['diag-avian-airsacs'], walkthroughs: ['wt-avian-respiration'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc2', 'u6-fc3'], quizIds: ['u6-q3'] },
+  'u6-c05-accessory-fish-swim-bladder': { diagrams: ['diag-fish-accessory'], mindMaps: ['mm-respiration'], mnemonics: ['mn-u6-fish'], flashcardIds: ['u6-fc1', 'u6-fc6'], quizIds: ['u6-q1'] },
+  'u6-c06-respiratory-surface-mechanics': { diagrams: [], tables: ['u6-comp-resp-table'] },
+  'u6-c07-chondrichthyes-vs-teleost-gills': { diagrams: ['diag-gill-types'], sims: ['sim-gill-exchange'], flashcardIds: ['u6-fc4', 'u6-fc6'] },
+  'u6-c08-mammalian-alveoli-diaphragm': { diagrams: ['diag-mammalian-alveoli'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc5'], quizIds: ['u6-q4'] },
 
-  // Unit 7 (6 concepts)
-  'u7-c01-heart-evolution': { diagrams: ['diag-heart-evol', 'diag-foramen-panizza'], sims: ['sim-heart-mixing'], walkthroughs: ['wt-heart-evolution'], flashcardIds: ['u7-fc1'], quizIds: ['u7-q1'] },
-  'u7-c02-aortic-arches-evolution': { diagrams: [], aorticExplorer: true, mnemonics: ['mn-u7-aortic'], flashcardIds: ['u7-fc2'], quizIds: ['u7-q2'] },
-  'u7-c03-portal-systems': { diagrams: ['diag-hepatic-portal-vein'] },
-  'u7-c04-kidney-succession': { diagrams: ['diag-embryo-pronephros-metanephros', 'diag-kidney-succession'], tables: ['u7-comp-kidney'], flashcardIds: ['u7-fc3', 'u7-fc4'] },
-  'u7-c05-urinogenital-ducts': { diagrams: ['diag-embryo-pronephros-metanephros'], tables: ['u7-comp-kidney'] },
+  // Unit 7 (8 concepts)
+  'u7-c01-heart-evolution': { diagrams: ['diag-heart-evol'], sims: ['sim-heart-mixing'], walkthroughs: ['wt-heart-evolution'], flashcardIds: ['u7-fc1'], quizIds: ['u7-q1'] },
+  'u7-c02-aortic-arches-evolution': { diagrams: [], aorticExplorer: true, mnemonics: ['mn-u7-aortic'], flashcardIds: ['u7-fc7'], quizIds: ['u7-q2'] },
+  'u7-c03-portal-systems': { diagrams: ['diag-hepatic-portal-vein'], flashcardIds: ['u7-fc6'] },
+  'u7-c04-kidney-succession': { diagrams: ['diag-embryo-pronephros-metanephros', 'diag-kidney-succession'], tables: ['u7-comp-kidney'], flashcardIds: ['u7-fc3', 'u7-fc4'], quizIds: ['u7-q5'] },
+  'u7-c05-urinogenital-ducts': { diagrams: ['diag-embryo-pronephros-metanephros'], tables: ['u7-comp-kidney'], flashcardIds: ['u7-fc4'] },
   'u7-c06-mammalian-uteri': { diagrams: ['diag-mammalian-uteri'], mnemonics: ['mn-u7-uteri'], flashcardIds: ['u7-fc5'], quizIds: ['u7-q3'] },
+  'u7-c07-crocodilian-foramen-panizza': { diagrams: ['diag-foramen-panizza'], walkthroughs: ['wt-heart-evolution'], flashcardIds: ['u7-fc2'], quizIds: ['u7-q4'] },
+  'u7-c08-nephron-osmoregulation-excretion': { diagrams: ['diag-kidney-succession'], tables: ['u7-comp-kidney'], flashcardIds: ['u7-fc3'] },
 
-  // Unit 8 (5 concepts)
-  'u8-c01-brain-vesicles-ventricles': { diagrams: ['diag-brain-ventricles', 'diag-brain-morph-units'], mindMaps: ['mm-brain-divisions'], mnemonics: ['mn-u8-vesicles'], flashcardIds: ['u8-fc2', 'u8-fc5'], quizIds: ['u8-q1'] },
-  'u8-c02-cranial-nerves': { diagrams: [], mindMaps: ['mm-brain-divisions'] },
-  'u8-c03-brain-pisces-amphibia-reptilia': { diagrams: ['diag-encephalon'], tables: ['u8-comp-brain'] },
-  'u8-c04-brain-aves-mammalia': { diagrams: ['diag-bird-brain', 'diag-mammal-brain-sagittal'], sims: ['sim-brain-enceph'], walkthroughs: ['wt-brain-trends'], tables: ['u8-comp-brain'], mnemonics: ['mn-u8-trends'], flashcardIds: ['u8-fc1', 'u8-fc3', 'u8-fc4'], quizIds: ['u8-q2', 'u8-q3'], brainViewer: true },
-  'u8-c05-encephalization-allometry': { diagrams: ['diag-mammal-brain-sagittal', 'diag-encephalon'], sims: ['sim-brain-enceph'], brainViewer: true },
+  // Unit 8 (7 concepts)
+  'u8-c01-brain-vesicles-ventricles': { diagrams: ['diag-brain-ventricles', 'diag-brain-morph-units'], mindMaps: ['mm-brain-divisions'], mnemonics: ['mn-u8-vesicles'], flashcardIds: ['u8-fc6'], quizIds: ['u8-q1', 'u8-q5'] },
+  'u8-c02-cranial-nerves': { diagrams: [], mindMaps: ['mm-brain-divisions'], flashcardIds: ['u8-fc5'] },
+  'u8-c03-brain-pisces-amphibia-reptilia': { diagrams: ['diag-encephalon'], tables: ['u8-comp-brain'], flashcardIds: ['u8-fc3'] },
+  'u8-c04-brain-aves-mammalia': { diagrams: ['diag-bird-brain', 'diag-mammal-brain-sagittal'], sims: ['sim-brain-enceph'], walkthroughs: ['wt-brain-trends'], tables: ['u8-comp-brain'], mnemonics: ['mn-u8-trends'], flashcardIds: ['u8-fc1', 'u8-fc2', 'u8-fc4'], quizIds: ['u8-q2', 'u8-q3'], brainViewer: true },
+  'u8-c05-encephalization-allometry': { diagrams: ['diag-mammal-brain-sagittal', 'diag-encephalon'], sims: ['sim-brain-enceph'], brainViewer: true, flashcardIds: ['u8-fc7'] },
+  'u8-c06-cerebral-cortex-pallium-evolution': { diagrams: ['diag-mammal-brain-sagittal'], tables: ['u8-comp-brain'], mnemonics: ['mn-u8-trends'], flashcardIds: ['u8-fc4'], quizIds: ['u8-q4'] },
+  'u8-c07-cerebellum-optic-olfactory-trends': { diagrams: ['diag-bird-brain', 'diag-encephalon'], walkthroughs: ['wt-brain-trends'], flashcardIds: ['u8-fc2', 'u8-fc3'] },
 };
 
 export function resolveConceptResources(unit, unitExtras, topicId, sectionId = null, conceptId = null) {

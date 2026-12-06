@@ -1,8 +1,8 @@
-# ZooAtlas V11 — Automated Image Resolver Test Report
+# ZooAtlas V14 — Automated Image Resolver Test Report
 
-Executed `resolveConceptResources()` across all **87** normalized concepts.
+Executed `resolveConceptResources()` across all **94** normalized concepts.
 
-- **Resolver passes:** 87 / 87
+- **Resolver passes:** 94 / 94
 - **Cross-unit legacy diagrams resolved via GLOBAL_DIAGRAMS_BY_ID:** 3 concepts
 - **Unresolved diagram references:** 0
 
@@ -78,20 +78,27 @@ Executed `resolveConceptResources()` across all **87** normalized concepts.
 | unit-5 | `u5-c04-digestive-glands` | diag-liver-gallbladder | diag-liver-gallbladder | — | PASS |
 | unit-5 | `u5-c05-comparative-dentition` | diag-mammal-dentition, diag-tooth-attach, diag-tooth-ls | diag-mammal-dentition, diag-tooth-attach, diag-tooth-ls | — | PASS |
 | unit-5 | `u5-c06-gut-wall-embryology-absorption` | diag-intestinal-villi, diag-spiral-valve | diag-intestinal-villi, diag-spiral-valve | — | PASS |
-| unit-5 | `u5-c07-pancreas-zymogens-hormones` | diag-liver-gallbladder | diag-liver-gallbladder | — | PASS |
+| unit-5 | `u5-c07-pancreas-zymogens-hormones` | — | — | — | PASS |
 | unit-6 | `u6-c01-cutaneous-respiration` | — | — | — | PASS |
 | unit-6 | `u6-c02-branchial-countercurrent` | diag-gill-types | diag-gill-types | — | PASS |
-| unit-6 | `u6-c03-pulmonary-amphibia-reptilia-mammalia` | diag-amphibian-lung, diag-mammalian-alveoli | diag-amphibian-lung, diag-mammalian-alveoli | — | PASS |
+| unit-6 | `u6-c03-pulmonary-amphibia-reptilia-mammalia` | diag-amphibian-lung | diag-amphibian-lung | — | PASS |
 | unit-6 | `u6-c04-avian-parabronchial-lungs` | diag-avian-airsacs | diag-avian-airsacs | — | PASS |
 | unit-6 | `u6-c05-accessory-fish-swim-bladder` | diag-fish-accessory | diag-fish-accessory | — | PASS |
-| unit-7 | `u7-c01-heart-evolution` | diag-heart-evol, diag-foramen-panizza | diag-heart-evol, diag-foramen-panizza | — | PASS |
+| unit-6 | `u6-c06-respiratory-surface-mechanics` | — | — | — | PASS |
+| unit-6 | `u6-c07-chondrichthyes-vs-teleost-gills` | diag-gill-types | diag-gill-types | — | PASS |
+| unit-6 | `u6-c08-mammalian-alveoli-diaphragm` | diag-mammalian-alveoli | diag-mammalian-alveoli | — | PASS |
+| unit-7 | `u7-c01-heart-evolution` | diag-heart-evol | diag-heart-evol | — | PASS |
 | unit-7 | `u7-c02-aortic-arches-evolution` | — | — | — | PASS |
 | unit-7 | `u7-c03-portal-systems` | diag-hepatic-portal-vein | diag-hepatic-portal-vein | — | PASS |
 | unit-7 | `u7-c04-kidney-succession` | diag-embryo-pronephros-metanephros, diag-kidney-succession | diag-embryo-pronephros-metanephros, diag-kidney-succession | — | PASS |
 | unit-7 | `u7-c05-urinogenital-ducts` | diag-embryo-pronephros-metanephros | diag-embryo-pronephros-metanephros | — | PASS |
 | unit-7 | `u7-c06-mammalian-uteri` | diag-mammalian-uteri | diag-mammalian-uteri | — | PASS |
+| unit-7 | `u7-c07-crocodilian-foramen-panizza` | diag-foramen-panizza | diag-foramen-panizza | — | PASS |
+| unit-7 | `u7-c08-nephron-osmoregulation-excretion` | diag-kidney-succession | diag-kidney-succession | — | PASS |
 | unit-8 | `u8-c01-brain-vesicles-ventricles` | diag-brain-ventricles, diag-brain-morph-units | diag-brain-ventricles, diag-brain-morph-units | — | PASS |
 | unit-8 | `u8-c02-cranial-nerves` | — | — | — | PASS |
 | unit-8 | `u8-c03-brain-pisces-amphibia-reptilia` | diag-encephalon | diag-encephalon | — | PASS |
 | unit-8 | `u8-c04-brain-aves-mammalia` | diag-bird-brain, diag-mammal-brain-sagittal | diag-bird-brain, diag-mammal-brain-sagittal | — | PASS |
 | unit-8 | `u8-c05-encephalization-allometry` | diag-mammal-brain-sagittal, diag-encephalon | diag-mammal-brain-sagittal, diag-encephalon | — | PASS |
+| unit-8 | `u8-c06-cerebral-cortex-pallium-evolution` | diag-mammal-brain-sagittal | diag-mammal-brain-sagittal | — | PASS |
+| unit-8 | `u8-c07-cerebellum-optic-olfactory-trends` | diag-bird-brain, diag-encephalon | diag-bird-brain, diag-encephalon | — | PASS |

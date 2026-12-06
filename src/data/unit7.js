@@ -465,6 +465,18 @@ export const unit7 = {
       question: 'Which type of uterus is found in Rabbit (*Oryctolagus*) and Human (*Homo*)?',
       answer: '**Rabbit:** **Duplex** uterus (2 cervices); **Human:** **Simplex** uterus (single fused chamber).',
     },
+    {
+      id: 'u7-fc6',
+      tag: 'Portal Systems',
+      question: 'Which portal system is universal across vertebrates, and which is lost in adult mammals?',
+      answer: 'The **hepatic portal system** (gut → liver) is universal; the **renal portal system** (hindlimb/tail → kidneys) is reduced in birds and absent in adult mammals.',
+    },
+    {
+      id: 'u7-fc7',
+      tag: 'Aortic Arches',
+      question: 'Which 4th aortic arch persists as the systemic arch in Birds vs. Mammals?',
+      answer: 'Birds retain the **right 4th aortic arch**; Mammals retain the **left 4th aortic arch**.',
+    },
   ],
 };
 

@@ -436,6 +436,18 @@ export const unit6 = {
       question: 'What is the advantage of counter-current blood flow in fish gills?',
       answer: 'Blood flows **opposite** to water across gill lamellae, maintaining a continuous O₂ diffusion gradient and extracting **>80% of dissolved O₂**.',
     },
+    {
+      id: 'u6-fc5',
+      tag: 'Amphibia',
+      question: 'How does amphibian positive-pressure buccal pumping differ from mammalian diaphragmatic aspiration?',
+      answer: 'Amphibians depress and elevate the **buccal floor** to push air into saccular lungs (**positive pressure**), whereas mammals flatten the **diaphragm** to expand the thorax and draw air in (**negative pressure**).',
+    },
+    {
+      id: 'u6-fc6',
+      tag: 'Swim Bladder',
+      question: 'Distinguish a physostomous from a physoclistous swim bladder.',
+      answer: '**Physostomous** retains a **pneumatic duct** to the oesophagus (e.g., carps); **Physoclistous** lacks a duct in adults and uses a **gas gland (rete mirabile)** and oval (e.g., perch).',
+    },
   ],
 };
 

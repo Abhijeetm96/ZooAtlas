@@ -1,4 +1,4 @@
-# ZooAtlas V11 — Scientific Illustration Licensing & Attribution Report
+# ZooAtlas V14 — Scientific Illustration Licensing & Attribution Report
 
 Audited **38** locally stored Wikimedia Commons assets in `public/illustrations/`.
 

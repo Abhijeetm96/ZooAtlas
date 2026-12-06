@@ -37,6 +37,7 @@ import { SnakeIdentificationKey } from '../Interactive/SnakeIdentificationKey';
 import { DentalFormulaExplorer } from '../Interactive/DentalFormulaExplorer';
 import { AorticArchesExplorer } from '../Interactive/AorticArchesExplorer';
 import { BrainComparisonViewer } from '../Interactive/BrainComparisonViewer';
+import { AcademicContentRenderer } from './AcademicContentRenderer';
 
 function computeReadingMinutes(sections, concept) {
   let words = 0;
@@ -198,6 +199,22 @@ export function TopicPage({
 
   const primaryDiagram = diagrams.length > 0 ? diagrams[0] : null;
   const secondaryDiagrams = diagrams.length > 1 ? diagrams.slice(1) : [];
+  const diagramsById = useMemo(
+    () => Object.fromEntries(diagrams.map((d) => [d.id, d])),
+    [diagrams]
+  );
+  const hasStandaloneLesson = Boolean(activeConcept?.detailedContentBlocks?.length > 0);
+  const inlineBlockDiagramIds = useMemo(() => {
+    if (!hasStandaloneLesson) return new Set();
+    return new Set(
+      activeConcept.detailedContentBlocks
+        .filter((b) => ['scientificFigure', 'specimenPhoto', 'interactiveDiagram'].includes(b.type))
+        .map((b) => b.diagramId)
+    );
+  }, [hasStandaloneLesson, activeConcept]);
+  const remainingSecondaryDiagrams = secondaryDiagrams.filter(
+    (d) => !inlineBlockDiagramIds.has(d.id)
+  );
 
   const learningObjectives =
     activeConcept?.learningObjectives?.length > 0
@@ -387,11 +404,12 @@ export function TopicPage({
       </header>
 
       {/* ── SECTIONS 1–3: INTRO, SIMPLE EXPLANATION, TECHNICAL DEFINITION + PRIMARY ILLUSTRATION ── */}
-      <section
-        className={`${
-          primaryDiagram ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-start' : 'space-y-4'
-        }`}
-      >
+      {!hasStandaloneLesson && (
+        <section
+          className={`${
+            primaryDiagram ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-start' : 'space-y-4'
+          }`}
+        >
         <div className={`${primaryDiagram ? 'lg:col-span-6' : 'max-w-3xl'} space-y-4`}>
           {depthMode !== 'quick' && learningObjectives.length > 0 && (
             <div className="rounded-xl border border-[var(--za-border)] bg-[var(--za-card)] p-4 space-y-2">
@@ -449,10 +467,23 @@ export function TopicPage({
           </div>
         )}
       </section>
+      )}
 
-      {/* ── SECTION 4: DETAILED ACADEMIC EXPLANATION ── */}
-      {sectionsToRender.length > 0 && (
-        <section className="space-y-6 pt-6 border-t border-[var(--za-border)]">
+      {/* ── SECTION 4: STANDALONE CONCEPT LESSON (AcademicContentRenderer) OR LEGACY SECTIONS ── */}
+      {hasStandaloneLesson ? (
+        <section className="space-y-6 pt-2">
+          <AcademicContentRenderer
+            blocks={activeConcept.detailedContentBlocks}
+            depthMode={depthMode}
+            diagramsById={diagramsById}
+            savedDiagrams={savedDiagrams}
+            onToggleSaveDiagram={onSaveDiagram}
+            onOpenDiagram={onOpenDiagram}
+          />
+        </section>
+      ) : (
+        sectionsToRender.length > 0 && (
+          <section className="space-y-6 pt-6 border-t border-[var(--za-border)]">
           {sectionsToRender.map((sec, sIdx) => (
             <div
               key={sec.id || sIdx}
@@ -507,19 +538,20 @@ export function TopicPage({
             </div>
           ))}
         </section>
+        )
       )}
 
       {/* ── SECTION 5: SUPPORTING FIGURES, MIND MAPS & SPECIALIZED EXPLORERS ── */}
-      {(secondaryDiagrams.length > 0 ||
+      {(remainingSecondaryDiagrams.length > 0 ||
         mindMaps.length > 0 ||
         snakeKey ||
         dentalExplorer ||
         aorticExplorer ||
         brainViewer) && (
         <section className="space-y-6 pt-6 border-t border-[var(--za-border)]">
-          {secondaryDiagrams.length > 0 && (
+          {remainingSecondaryDiagrams.length > 0 && (
             <InteractiveDiagram
-              diagrams={secondaryDiagrams}
+              diagrams={remainingSecondaryDiagrams}
               savedDiagrams={savedDiagrams}
               onToggleSave={onSaveDiagram}
               onView={onOpenDiagram}
