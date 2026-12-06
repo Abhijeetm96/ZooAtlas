@@ -51,6 +51,7 @@ function findRelatedTopic(units, diagramId) {
 export function ExploreWorkspace({
   units,
   initialSubTab = 'anatomy',
+  initialModelId = null,
   savedDiagrams = {},
   recentDiagrams = [],
   onToggleSaveDiagram,
@@ -161,7 +162,12 @@ export function ExploreWorkspace({
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setSubTab(t.id)}
+                onClick={() => {
+                  setSubTab(t.id);
+                  if (t.id === 'models' && !window.location.hash.startsWith('#/interactive-models')) {
+                    window.location.hash = '#/interactive-models';
+                  }
+                }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   active
                     ? 'bg-[#123E33] text-white border-[#123E33]'
@@ -378,7 +384,11 @@ export function ExploreWorkspace({
       {subTab === 'mind-maps' && <MindMapWorkspace units={units} />}
       {subTab === 'models' && (
         <Suspense fallback={<div role="status" className="p-6 text-sm text-[var(--za-muted)]">Loading interactive models…</div>}>
-          <InteractiveModelLibrary units={units} onSelectTopic={onSelectTopic} />
+          <InteractiveModelLibrary
+            units={units}
+            onSelectTopic={onSelectTopic}
+            initialModelId={initialModelId}
+          />
         </Suspense>
       )}
       {subTab === 'comparisons' && <ComparisonWorkspace units={units} />}

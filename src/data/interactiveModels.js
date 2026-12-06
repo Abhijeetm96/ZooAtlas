@@ -1,4 +1,4 @@
-export const PHASE_ONE_MODELS = [
+const MODEL_RECORDS = [
   {
     id: 'chordate-body-plan',
     unit: 1,
@@ -8,6 +8,7 @@ export const PHASE_ONE_MODELS = [
     summary: 'Inspect a source-backed chordate figure and explore its diagnostic structures.',
     objective: 'Identify the notochord, dorsal hollow nerve cord, pharyngeal slits and post-anal tail.',
     illustrationId: 'diag-chordate-plan',
+    diagramId: 'diag-chordate-plan',
     mode: 'anatomy',
     systems: [
       {
@@ -34,6 +35,7 @@ export const PHASE_ONE_MODELS = [
     objective: 'Relate the proboscis, collar and trunk to the digestive, circulatory and nervous systems.',
     mode: 'anatomy',
     illustrationId: 'diag-acorn-worm-wikimedia',
+    diagramId: 'diag-balano-ls',
     note: 'The source figure shows a generalized enteropneust, not a species-specific Balanoglossus specimen.',
     systems: [
       {
@@ -87,10 +89,11 @@ export const PHASE_ONE_MODELS = [
     objective: 'Distinguish larval features from the body regions that form during metamorphosis.',
     mode: 'timeline',
     illustrationId: 'diag-tornaria-wikimedia',
+    diagramId: 'diag-tornaria',
     stages: [
-      { title: 'Tornaria larva', detail: 'A free-swimming, ciliated larval stage with a conspicuous band of locomotory cilia.', features: ['Planktonic movement', 'Ciliated bands', 'Bilateral larval organization'] },
-      { title: 'Metamorphic transition', detail: 'Larval organization is reorganized as the juvenile body plan develops.', features: ['Larval structures regress or are remodeled', 'Adult body regions become distinguishable'] },
-      { title: 'Young acorn worm', detail: 'The juvenile develops the characteristic proboscis, collar and trunk.', features: ['Proboscis', 'Collar', 'Trunk'] },
+      { title: 'Tornaria larva', detail: 'A free-swimming, ciliated larval stage with a conspicuous band of locomotory cilia.', features: ['Planktonic movement', 'Ciliated bands', 'Bilateral larval organization'], figureId: 'diag-tornaria-wikimedia' },
+      { title: 'Metamorphic transition', detail: 'Larval organization is reorganized as the juvenile body plan develops.', features: ['Larval structures regress or are remodeled', 'Adult body regions become distinguishable'], visualStatus: 'pending' },
+      { title: 'Young acorn worm', detail: 'The juvenile develops the characteristic proboscis, collar and trunk.', features: ['Proboscis', 'Collar', 'Trunk'], visualStatus: 'pending' },
     ],
     note: 'Development is presented as a conceptual sequence; exact timing and details vary among species.',
   },
@@ -104,6 +107,8 @@ export const PHASE_ONE_MODELS = [
     objective: 'Connect chordate features with the pharyngeal, digestive and circulatory systems.',
     mode: 'anatomy',
     illustrationId: 'diag-amphioxus',
+    diagramId: 'diag-amphioxus',
+    interactiveFigure: true,
     systems: [
       {
         id: 'axial',
@@ -157,11 +162,12 @@ export const PHASE_ONE_MODELS = [
     mode: 'section',
     illustrationId: 'diag-amphioxus-ts',
     sections: [
-      { title: 'Pharyngeal region', detail: 'The pharynx dominates this level; gill slits open into the surrounding atrium.', structures: ['Notochord', 'Dorsal nerve cord', 'Pharynx', 'Gill bars', 'Atrium'] },
-      { title: 'Gonadal region', detail: 'The body wall surrounds the coelomic spaces and gonads at this level.', structures: ['Notochord', 'Dorsal nerve cord', 'Gonads', 'Atrium'] },
-      { title: 'Intestinal region', detail: 'The digestive tract is visible within the surrounding body and atrial space.', structures: ['Notochord', 'Dorsal nerve cord', 'Intestine', 'Atrium'] },
+      { title: 'Anterior body region', position: 0.12, figureId: null, detail: 'The anterior body contains the oral and axial structures. A matching section image has not yet been verified.', structures: ['Oral hood', 'Buccal cavity', 'Notochord', 'Dorsal nerve cord'], visualStatus: 'pending' },
+      { title: 'Pharyngeal region', position: 0.34, figureId: 'diag-amphioxus-pharynx-cs', detail: 'The pharynx dominates this level; gill slits open into the surrounding atrium.', structures: ['Notochord', 'Dorsal nerve cord', 'Myomeres', 'Pharynx', 'Gill bars', 'Atrium'], visualStatus: 'available' },
+      { title: 'Gonadal region', position: 0.59, figureId: null, detail: 'Gonads occupy the lateral coelomic region. A section image specific to this body level has not yet been verified.', structures: ['Notochord', 'Dorsal nerve cord', 'Myomeres', 'Gonads', 'Atrium'], visualStatus: 'pending' },
+      { title: 'Intestinal region', position: 0.83, figureId: null, detail: 'The intestine continues through the posterior trunk. A matching section image has not yet been verified.', structures: ['Notochord', 'Dorsal nerve cord', 'Myomeres', 'Intestine', 'Atrium'], visualStatus: 'pending' },
     ],
-    note: 'The historical plate shows three selected levels, not a continuous scan. The selector changes the description and does not generate a new tissue slice.',
+    note: 'The historical plate and specimen images are separate references. This explorer shows only section images matched to a verified body level; unavailable levels are marked pending.',
   },
   {
     id: 'amphioxus-filter-feeding',
@@ -235,9 +241,9 @@ export const PHASE_ONE_MODELS = [
     objective: 'Identify which larval chordate features regress and which adult structures become prominent.',
     mode: 'timeline',
     stages: [
-      { title: 'Tadpole larva', detail: 'The swimming larva has a notochord and dorsal nerve cord in its tail, plus a post-anal tail.', features: ['Notochord in the tail', 'Dorsal nerve cord', 'Post-anal tail'] },
-      { title: 'Attachment and change', detail: 'After attachment, the larval tail and associated chordate structures are resorbed.', features: ['Settlement', 'Tail resorption', 'Reorganization'] },
-      { title: 'Sessile adult', detail: 'The adult is adapted for filter feeding and no longer retains the larval tail notochord.', features: ['Branchial basket', 'Incurrent and excurrent siphons', 'Sessile habit'] },
+      { title: 'Tadpole larva', detail: 'The swimming larva has a notochord and dorsal nerve cord in its tail, plus a post-anal tail.', features: ['Notochord in the tail', 'Dorsal nerve cord', 'Post-anal tail'], diagramId: 'diag-ascidian-tadpole' },
+      { title: 'Attachment and change', detail: 'After attachment, the larval tail and associated chordate structures are resorbed.', features: ['Settlement', 'Tail resorption', 'Reorganization'], visualStatus: 'pending' },
+      { title: 'Sessile adult', detail: 'The adult is adapted for filter feeding and no longer retains the larval tail notochord.', features: ['Branchial basket', 'Incurrent and excurrent siphons', 'Sessile habit'], diagramId: 'diag-herdmania' },
     ],
     diagramId: 'diag-ascidian-tadpole',
     note: 'The stage selector is a teaching sequence; the lesson diagram shows the Herdmania tadpole larva rather than a full adult comparison.',
@@ -262,6 +268,7 @@ export const PHASE_ONE_MODELS = [
     objective: 'Distinguish fang position and mobility in aglyphous, opisthoglyphous, proteroglyphous and solenoglyphous conditions.',
     mode: 'comparison',
     illustrationId: 'diag-snake-fangs',
+    diagramId: 'diag-snake-fangs',
     items: [
       { title: 'Aglyphous', detail: 'Teeth are not differentiated into specialized front or rear venom-conducting fangs.', traits: ['No specialized grooved or hollow fang', 'Teeth are generally similar in form'] },
       { title: 'Opisthoglyphous', detail: 'Enlarged grooved teeth are positioned toward the rear of the maxilla.', traits: ['Rear-positioned fang', 'Groove aids venom delivery'] },
@@ -382,10 +389,10 @@ export const PHASE_ONE_MODELS = [
     mode: 'timeline',
     illustrationId: 'diag-embryo-pronephros-metanephros',
     stages: [
-      { title: 'Pronephros', detail: 'An anterior, early kidney form; it is transient in amniote development and functional in some larval vertebrates.', features: ['Anterior position', 'Early developmental form', 'Function depends on lineage'] },
-      { title: 'Mesonephros', detail: 'A more posterior kidney form that functions in embryos of amniotes and in some adult anamniotes.', features: ['Intermediate developmental form', 'Tubules associated with a nephric duct', 'Adult role varies among groups'] },
-      { title: 'Opisthonephros', detail: 'The adult kidney of many fishes and amphibians, extending farther posteriorly than the pronephros.', features: ['Posteriorly extended kidney', 'Common adult form in many anamniotes'] },
-      { title: 'Metanephros', detail: 'The definitive adult kidney of reptiles, birds and mammals.', features: ['Posterior definitive kidney', 'Ureteric bud branches from the mesonephric duct to form the collecting system'] },
+      { title: 'Pronephros', detail: 'An anterior, early kidney form; it is transient in amniote development and functional in some larval vertebrates.', features: ['Anterior position', 'Early developmental form', 'Function depends on lineage'], figureId: 'diag-embryo-pronephros-metanephros', hotspotId: 'kidney-pronephros', hotspotNumber: 1 },
+      { title: 'Mesonephros', detail: 'A more posterior kidney form that functions in embryos of amniotes and in some adult anamniotes.', features: ['Intermediate developmental form', 'Tubules associated with a nephric duct', 'Adult role varies among groups'], figureId: 'diag-embryo-pronephros-metanephros', hotspotId: 'kidney-mesonephros', hotspotNumber: 2 },
+      { title: 'Opisthonephros', detail: 'The adult kidney of many fishes and amphibians, extending farther posteriorly than the pronephros.', features: ['Posteriorly extended kidney', 'Common adult form in many anamniotes'], visualStatus: 'pending' },
+      { title: 'Metanephros', detail: 'The definitive adult kidney of reptiles, birds and mammals.', features: ['Posterior definitive kidney', 'Ureteric bud branches from the mesonephric duct to form the collecting system'], figureId: 'diag-embryo-pronephros-metanephros', hotspotId: 'kidney-metanephros', hotspotNumber: 3 },
     ],
     note: 'These terms describe comparative developmental patterns; they are not a universal four-step sequence in every vertebrate.',
   },
@@ -402,11 +409,63 @@ export const PHASE_ONE_MODELS = [
   },
 ];
 
-export function filterInteractiveModels(models, { query = '', unit = 'all', category = 'all' } = {}) {
+export const MODEL_TYPES = [
+  'Interactive anatomical figure',
+  'Scientific specimen explorer',
+  'Comparative anatomy',
+  'Physiological simulation',
+  'Developmental visualization',
+  'Classification explorer',
+  'Genuine 3D model',
+];
+
+const MODEL_TYPE_BY_ID = {
+  'chordate-body-plan': 'Interactive anatomical figure',
+  'balanoglossus-anatomy': 'Interactive anatomical figure',
+  'tornaria-metamorphosis': 'Developmental visualization',
+  'amphioxus-anatomy': 'Interactive anatomical figure',
+  'amphioxus-cross-section': 'Scientific specimen explorer',
+  'amphioxus-filter-feeding': 'Physiological simulation',
+  'herdmania-anatomy': 'Interactive anatomical figure',
+  'retrogressive-metamorphosis': 'Developmental visualization',
+  'vertebrate-classification': 'Classification explorer',
+  'snake-dentition': 'Comparative anatomy',
+  'dental-formula': 'Comparative anatomy',
+  'comparative-skeleton': 'Comparative anatomy',
+  'jaw-suspension': 'Comparative anatomy',
+  'ruminant-digestion': 'Physiological simulation',
+  'countercurrent-exchange': 'Physiological simulation',
+  'avian-respiration': 'Physiological simulation',
+  'comparative-hearts': 'Comparative anatomy',
+  'aortic-arches': 'Comparative anatomy',
+  'kidney-succession': 'Developmental visualization',
+  'comparative-brains': 'Comparative anatomy',
+};
+
+export const PHASE_ONE_MODELS = MODEL_RECORDS.map((model) => ({
+  ...model,
+  modelType: MODEL_TYPE_BY_ID[model.id],
+  statuses: {
+    scientificReferenceIdentified: Boolean(model.illustrationId || model.diagramId || model.native),
+    staticIllustrationAvailable: Boolean(model.illustrationId || model.diagramId),
+    textInteractionAvailable: Boolean(model.mode || model.native),
+    verifiedVisualInteractionAvailable: false,
+    scientificReviewPending: true,
+    productionTested: false,
+  },
+}));
+
+export function filterInteractiveModels(models, {
+  query = '',
+  unit = 'all',
+  category = 'all',
+  modelType = 'all',
+} = {}) {
   const normalizedQuery = query.trim().toLowerCase();
   return models.filter((model) => {
     if (unit !== 'all' && String(model.unit) !== String(unit)) return false;
     if (category !== 'all' && model.category !== category) return false;
+    if (modelType !== 'all' && model.modelType !== modelType) return false;
     if (!normalizedQuery) return true;
     const searchableText = [];
     const collectText = (value) => {

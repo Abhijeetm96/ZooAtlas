@@ -12,23 +12,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-chordate-plan"
+          "diag-chordate-plan",
+          "diag-ch1-provided-01"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "assigned",
-        "scientificReviewEvidence": "metadata-verified",
-        "licensingStatus": "CC BY-SA 4.0",
+        "scientificReviewEvidence": "metadata-verified, metadata-verified",
+        "licensingStatus": "CC BY-SA 4.0, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-chordate-plan"
+      "diag-chordate-plan",
+      "diag-ch1-provided-01"
     ],
     "resolvedDiagramIds": [
-      "diag-chordate-plan"
+      "diag-chordate-plan",
+      "diag-ch1-provided-01"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -43,19 +46,25 @@
         "taxonomicGroup": "Deuterostomia",
         "illustrationType": "phylogenetic-tree",
         "requiredStructures": [],
-        "primaryFigureIds": [],
+        "primaryFigureIds": [
+          "diag-ch1-provided-02"
+        ],
         "supportingFigureIds": [],
-        "relevanceStatus": "missing-dedicated-figure",
+        "relevanceStatus": "assigned",
         "scientificReviewEvidence": "pending-dedicated-figure",
-        "licensingStatus": "Pending open-licensed asset",
-        "completionStatus": "pending-open-source"
+        "licensingStatus": "Internal legacy schematic",
+        "completionStatus": "legacy-schematic-only"
       }
     ],
-    "assignedDiagramIds": [],
-    "resolvedDiagramIds": [],
+    "assignedDiagramIds": [
+      "diag-ch1-provided-02"
+    ],
+    "resolvedDiagramIds": [
+      "diag-ch1-provided-02"
+    ],
     "hasCuratedPlate": false,
-    "hasLegacySchematic": false,
-    "status": "missing-illustration"
+    "hasLegacySchematic": true,
+    "status": "legacy-schematic-resolved"
   },
   {
     "conceptId": "u1-c03-embryology-pax",
@@ -69,19 +78,25 @@
         "taxonomicGroup": "Deuterostomia",
         "illustrationType": "embryological-diagram",
         "requiredStructures": [],
-        "primaryFigureIds": [],
+        "primaryFigureIds": [
+          "diag-ch1-provided-03"
+        ],
         "supportingFigureIds": [],
-        "relevanceStatus": "missing-dedicated-figure",
+        "relevanceStatus": "assigned",
         "scientificReviewEvidence": "pending-dedicated-figure",
-        "licensingStatus": "Pending open-licensed asset",
-        "completionStatus": "pending-open-source"
+        "licensingStatus": "Internal legacy schematic",
+        "completionStatus": "legacy-schematic-only"
       }
     ],
-    "assignedDiagramIds": [],
-    "resolvedDiagramIds": [],
+    "assignedDiagramIds": [
+      "diag-ch1-provided-03"
+    ],
+    "resolvedDiagramIds": [
+      "diag-ch1-provided-03"
+    ],
     "hasCuratedPlate": false,
-    "hasLegacySchematic": false,
-    "status": "missing-illustration"
+    "hasLegacySchematic": true,
+    "status": "legacy-schematic-resolved"
   },
   {
     "conceptId": "u1-c04-historical-theories",
@@ -96,23 +111,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-ascidians-balano-1905"
+          "diag-ascidians-balano-1905",
+          "diag-ch1-provided-04"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "metadata-verified",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "metadata-verified, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-ascidians-balano-1905"
+      "diag-ascidians-balano-1905",
+      "diag-ch1-provided-04"
     ],
     "resolvedDiagramIds": [
-      "diag-ascidians-balano-1905"
+      "diag-ascidians-balano-1905",
+      "diag-ch1-provided-04"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -128,23 +146,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-pikaia-fossil"
+          "diag-pikaia-fossil",
+          "diag-ch1-provided-05"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "assigned",
-        "scientificReviewEvidence": "anatomy-checked-against-source",
-        "licensingStatus": "CC BY-SA 3.0",
+        "scientificReviewEvidence": "anatomy-checked-against-source, metadata-verified",
+        "licensingStatus": "CC BY-SA 3.0, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-pikaia-fossil"
+      "diag-pikaia-fossil",
+      "diag-ch1-provided-05"
     ],
     "resolvedDiagramIds": [
-      "diag-pikaia-fossil"
+      "diag-pikaia-fossil",
+      "diag-ch1-provided-05"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -160,23 +181,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-ascidians-balano-1905"
+          "diag-ascidians-balano-1905",
+          "diag-ch1-provided-06"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "metadata-verified",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "metadata-verified, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-ascidians-balano-1905"
+      "diag-ascidians-balano-1905",
+      "diag-ch1-provided-06"
     ],
     "resolvedDiagramIds": [
-      "diag-ascidians-balano-1905"
+      "diag-ascidians-balano-1905",
+      "diag-ch1-provided-06"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -191,19 +215,25 @@
         "taxonomicGroup": "unit-1",
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
-        "primaryFigureIds": [],
+        "primaryFigureIds": [
+          "diag-ch1-provided-07"
+        ],
         "supportingFigureIds": [],
-        "relevanceStatus": "missing-dedicated-figure",
+        "relevanceStatus": "concept-level-assignment",
         "scientificReviewEvidence": "pending-dedicated-figure",
-        "licensingStatus": "Pending open-licensed asset",
-        "completionStatus": "pending-open-source"
+        "licensingStatus": "Internal legacy schematic",
+        "completionStatus": "legacy-schematic-only"
       }
     ],
-    "assignedDiagramIds": [],
-    "resolvedDiagramIds": [],
+    "assignedDiagramIds": [
+      "diag-ch1-provided-07"
+    ],
+    "resolvedDiagramIds": [
+      "diag-ch1-provided-07"
+    ],
     "hasCuratedPlate": false,
-    "hasLegacySchematic": false,
-    "status": "missing-illustration"
+    "hasLegacySchematic": true,
+    "status": "legacy-schematic-resolved"
   },
   {
     "conceptId": "u1-c08-hemichordata-status",
@@ -218,23 +248,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-acorn-worm-wikimedia"
+          "diag-acorn-worm-wikimedia",
+          "diag-ch1-provided-08"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "metadata-verified",
-        "licensingStatus": "CC BY 4.0",
+        "scientificReviewEvidence": "metadata-verified, metadata-verified",
+        "licensingStatus": "CC BY 4.0, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-acorn-worm-wikimedia"
+      "diag-acorn-worm-wikimedia",
+      "diag-ch1-provided-08"
     ],
     "resolvedDiagramIds": [
-      "diag-acorn-worm-wikimedia"
+      "diag-acorn-worm-wikimedia",
+      "diag-ch1-provided-08"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -250,23 +283,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-acorn-worm-wikimedia"
+          "diag-acorn-worm-wikimedia",
+          "diag-ch1-provided-09"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "metadata-verified",
-        "licensingStatus": "CC BY 4.0",
+        "scientificReviewEvidence": "metadata-verified, metadata-verified",
+        "licensingStatus": "CC BY 4.0, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-acorn-worm-wikimedia"
+      "diag-acorn-worm-wikimedia",
+      "diag-ch1-provided-09"
     ],
     "resolvedDiagramIds": [
-      "diag-acorn-worm-wikimedia"
+      "diag-acorn-worm-wikimedia",
+      "diag-ch1-provided-09"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -282,23 +318,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-balano-ls"
+          "diag-balano-ls",
+          "diag-ch1-provided-10"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "anatomy-checked-against-source",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "anatomy-checked-against-source, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-10"
     ],
     "resolvedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-10"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -314,23 +353,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-acorn-worm-wikimedia"
+          "diag-acorn-worm-wikimedia",
+          "diag-ch1-provided-11"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "assigned",
-        "scientificReviewEvidence": "metadata-verified",
-        "licensingStatus": "CC BY 4.0",
+        "scientificReviewEvidence": "metadata-verified, metadata-verified",
+        "licensingStatus": "CC BY 4.0, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-acorn-worm-wikimedia"
+      "diag-acorn-worm-wikimedia",
+      "diag-ch1-provided-11"
     ],
     "resolvedDiagramIds": [
-      "diag-acorn-worm-wikimedia"
+      "diag-acorn-worm-wikimedia",
+      "diag-ch1-provided-11"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -345,19 +387,25 @@
         "taxonomicGroup": "Balanoglossus",
         "illustrationType": "anatomical-section",
         "requiredStructures": [],
-        "primaryFigureIds": [],
+        "primaryFigureIds": [
+          "diag-ch1-provided-12"
+        ],
         "supportingFigureIds": [],
-        "relevanceStatus": "missing-dedicated-figure",
+        "relevanceStatus": "assigned",
         "scientificReviewEvidence": "pending-dedicated-figure",
-        "licensingStatus": "Pending open-licensed asset",
-        "completionStatus": "pending-open-source"
+        "licensingStatus": "Internal legacy schematic",
+        "completionStatus": "legacy-schematic-only"
       }
     ],
-    "assignedDiagramIds": [],
-    "resolvedDiagramIds": [],
+    "assignedDiagramIds": [
+      "diag-ch1-provided-12"
+    ],
+    "resolvedDiagramIds": [
+      "diag-ch1-provided-12"
+    ],
     "hasCuratedPlate": false,
-    "hasLegacySchematic": false,
-    "status": "missing-illustration"
+    "hasLegacySchematic": true,
+    "status": "legacy-schematic-resolved"
   },
   {
     "conceptId": "u1-c13-balano-anterior-complex",
@@ -372,23 +420,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-balano-ls"
+          "diag-balano-ls",
+          "diag-ch1-provided-13"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "anatomy-checked-against-source",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "anatomy-checked-against-source, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-13"
     ],
     "resolvedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-13"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -404,23 +455,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-balano-ls"
+          "diag-balano-ls",
+          "diag-ch1-provided-14"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "anatomy-checked-against-source",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "anatomy-checked-against-source, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-14"
     ],
     "resolvedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-14"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -436,23 +490,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-balano-ls"
+          "diag-balano-ls",
+          "diag-ch1-provided-15"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "anatomy-checked-against-source",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "anatomy-checked-against-source, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-15"
     ],
     "resolvedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-15"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -468,7 +525,8 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-balano-ts"
+          "diag-balano-ts",
+          "diag-ch1-provided-16"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
@@ -478,10 +536,12 @@
       }
     ],
     "assignedDiagramIds": [
-      "diag-balano-ts"
+      "diag-balano-ts",
+      "diag-ch1-provided-16"
     ],
     "resolvedDiagramIds": [
-      "diag-balano-ts"
+      "diag-balano-ts",
+      "diag-ch1-provided-16"
     ],
     "hasCuratedPlate": false,
     "hasLegacySchematic": true,
@@ -500,23 +560,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-balano-ls"
+          "diag-balano-ls",
+          "diag-ch1-provided-17"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "anatomy-checked-against-source",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "anatomy-checked-against-source, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-17"
     ],
     "resolvedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-17"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -532,23 +595,26 @@
         "illustrationType": "anatomical-diagram",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-balano-ls"
+          "diag-balano-ls",
+          "diag-ch1-provided-18"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "assigned",
-        "scientificReviewEvidence": "anatomy-checked-against-source",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "anatomy-checked-against-source, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-18"
     ],
     "resolvedDiagramIds": [
-      "diag-balano-ls"
+      "diag-balano-ls",
+      "diag-ch1-provided-18"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -564,7 +630,8 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-balano-ts"
+          "diag-balano-ts",
+          "diag-ch1-provided-19"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
@@ -574,10 +641,12 @@
       }
     ],
     "assignedDiagramIds": [
-      "diag-balano-ts"
+      "diag-balano-ts",
+      "diag-ch1-provided-19"
     ],
     "resolvedDiagramIds": [
-      "diag-balano-ts"
+      "diag-balano-ts",
+      "diag-ch1-provided-19"
     ],
     "hasCuratedPlate": false,
     "hasLegacySchematic": true,
@@ -596,23 +665,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-acorn-worm-wikimedia"
+          "diag-acorn-worm-wikimedia",
+          "diag-ch1-provided-20"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "metadata-verified",
-        "licensingStatus": "CC BY 4.0",
+        "scientificReviewEvidence": "metadata-verified, metadata-verified",
+        "licensingStatus": "CC BY 4.0, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-acorn-worm-wikimedia"
+      "diag-acorn-worm-wikimedia",
+      "diag-ch1-provided-20"
     ],
     "resolvedDiagramIds": [
-      "diag-acorn-worm-wikimedia"
+      "diag-acorn-worm-wikimedia",
+      "diag-ch1-provided-20"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -628,23 +700,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-tornaria-wikimedia"
+          "diag-tornaria-wikimedia",
+          "diag-ch1-provided-21"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "assigned",
-        "scientificReviewEvidence": "anatomy-checked-against-source",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "anatomy-checked-against-source, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-tornaria-wikimedia"
+      "diag-tornaria-wikimedia",
+      "diag-ch1-provided-21"
     ],
     "resolvedDiagramIds": [
-      "diag-tornaria-wikimedia"
+      "diag-tornaria-wikimedia",
+      "diag-ch1-provided-21"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -660,23 +735,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-tornaria-wikimedia"
+          "diag-tornaria-wikimedia",
+          "diag-ch1-provided-22"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "anatomy-checked-against-source",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "anatomy-checked-against-source, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-tornaria-wikimedia"
+      "diag-tornaria-wikimedia",
+      "diag-ch1-provided-22"
     ],
     "resolvedDiagramIds": [
-      "diag-tornaria-wikimedia"
+      "diag-tornaria-wikimedia",
+      "diag-ch1-provided-22"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -692,23 +770,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-ascidians-balano-1905"
+          "diag-ascidians-balano-1905",
+          "diag-ch1-provided-23"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "metadata-verified",
-        "licensingStatus": "Public domain",
+        "scientificReviewEvidence": "metadata-verified, metadata-verified",
+        "licensingStatus": "Public domain, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-ascidians-balano-1905"
+      "diag-ascidians-balano-1905",
+      "diag-ch1-provided-23"
     ],
     "resolvedDiagramIds": [
-      "diag-ascidians-balano-1905"
+      "diag-ascidians-balano-1905",
+      "diag-ch1-provided-23"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {
@@ -724,23 +805,26 @@
         "illustrationType": "scientific-illustration",
         "requiredStructures": [],
         "primaryFigureIds": [
-          "diag-chordate-plan"
+          "diag-chordate-plan",
+          "diag-ch1-provided-24"
         ],
         "supportingFigureIds": [],
         "relevanceStatus": "concept-level-assignment",
-        "scientificReviewEvidence": "metadata-verified",
-        "licensingStatus": "CC BY-SA 4.0",
+        "scientificReviewEvidence": "metadata-verified, metadata-verified",
+        "licensingStatus": "CC BY-SA 4.0, Wikimedia Commons",
         "completionStatus": "curated-plate-assigned"
       }
     ],
     "assignedDiagramIds": [
-      "diag-chordate-plan"
+      "diag-chordate-plan",
+      "diag-ch1-provided-24"
     ],
     "resolvedDiagramIds": [
-      "diag-chordate-plan"
+      "diag-chordate-plan",
+      "diag-ch1-provided-24"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": false,
+    "hasLegacySchematic": true,
     "status": "curated-plate-resolved"
   },
   {

@@ -1,3 +1,5 @@
+import { chapter1Diagrams } from './chapter1Diagrams.js';
+
 export const unit1 = {
   id: 'unit-1',
   number: 1,
@@ -717,6 +719,7 @@ export const unit1 = {
         },
       ],
     },
+    ...chapter1Diagrams,
   ],
   simulations: [
     {

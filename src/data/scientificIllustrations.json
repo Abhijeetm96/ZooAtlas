@@ -360,6 +360,42 @@
         "note": "Median dorsal fin supported by coelomic fin-ray boxes"
       }
     ],
+    "hotspotCoordinateSpace": "normalized",
+    "hotspotCoordinateSource": "Coordinates are centered on the original numbered callouts in the Wikimedia source figure.",
+    "anatomicalKeyPositions": [
+      { "number": 1, "x": 0.881, "y": 0.766, "systemId": "feeding" },
+      { "number": 2, "x": 0.874, "y": 0.350, "systemId": "feeding" },
+      { "number": 3, "x": 0.816, "y": 0.601, "systemId": "feeding" },
+      { "number": 4, "x": 0.842, "y": 0.307, "systemId": "feeding" },
+      { "number": 5, "x": 0.789, "y": 0.743, "systemId": "feeding" },
+      { "number": 6, "x": 0.681, "y": 0.263, "systemId": "feeding" },
+      { "number": 7, "x": 0.509, "y": 0.285, "systemId": "feeding" },
+      { "number": 8, "x": 0.730, "y": 0.292, "systemId": "feeding" },
+      { "number": 9, "x": 0.643, "y": 0.796, "systemId": "feeding" },
+      { "number": 10, "x": 0.749, "y": 0.784, "systemId": "feeding" },
+      { "number": 11, "x": 0.595, "y": 0.807, "systemId": "circulatory" },
+      { "number": 12, "x": 0.744, "y": 0.302, "systemId": "circulatory" },
+      { "number": 13, "x": 0.688, "y": 0.795, "systemId": "feeding" },
+      { "number": 14, "x": 0.439, "y": 0.333, "systemId": "digestive" },
+      { "number": 15, "x": 0.417, "y": 0.266, "systemId": "digestive" },
+      { "number": 16, "x": 0.393, "y": 0.711, "systemId": "feeding" },
+      { "number": 17, "x": 0.489, "y": 0.734, "systemId": "digestive" },
+      { "number": 18, "x": 0.279, "y": 0.339, "systemId": "digestive" },
+      { "number": 19, "x": 0.205, "y": 0.379, "systemId": "digestive" },
+      { "number": 20, "x": 0.130, "y": 0.648, "systemId": "digestive" },
+      { "number": 21, "x": 0.847, "y": 0.805, "systemId": "sensory" },
+      { "number": 22, "x": 0.643, "y": 0.240, "systemId": "sensory" },
+      { "number": 23, "x": 0.952, "y": 0.323, "systemId": "body-wall" },
+      { "number": 24, "x": 0.938, "y": 0.398, "systemId": "sensory" },
+      { "number": 25, "x": 0.620, "y": 0.213, "systemId": "axial" },
+      { "number": 26, "x": 0.403, "y": 0.261, "systemId": "axial" },
+      { "number": 27, "x": 0.336, "y": 0.335, "systemId": "axial" },
+      { "number": 28, "x": 0.345, "y": 0.668, "systemId": "axial" },
+      { "number": 29, "x": 0.063, "y": 0.359, "systemId": "body-wall" },
+      { "number": 30, "x": 0.248, "y": 0.699, "systemId": "body-wall" },
+      { "number": 31, "x": 0.521, "y": 0.730, "systemId": "body-wall" },
+      { "number": 32, "x": 0.561, "y": 0.256, "systemId": "body-wall" }
+    ],
     "hotspots": [],
     "limitations": ""
   },
@@ -1142,8 +1178,18 @@
     "embeddedLabels": true,
     "verificationStatus": "anatomy-checked-against-source",
     "verificationEvidence": "Wikimedia Commons MediaWiki API (https://commons.wikimedia.org/wiki/File:Excrementary_organs_of_the_embryo,_showing_genital_gland,_pronephros,_mesonephros,_metanephros,_aorta,_and_allantois.jpg)",
-    "anatomicalKey": [],
-    "hotspots": [],
+    "anatomicalKey": [
+      { "number": 1, "structure": "Pronephros", "note": "The original plate labels a transient anterior kidney region; the highlighted ring marks the printed callout, not an organ boundary." },
+      { "number": 2, "structure": "Mesonephros", "note": "The original plate labels the temporary kidney region and its duct; the highlighted ring marks the printed callout, not an organ boundary." },
+      { "number": 3, "structure": "Metanephros", "note": "The original plate labels the permanent kidney; the highlighted ring marks the printed callout, not an organ boundary." }
+    ],
+    "hotspotCoordinateSpace": "normalized",
+    "hotspotCoordinateSource": "Coordinates are centered on the original kidney-region labels in the composite public-domain plate.",
+    "hotspots": [
+      { "id": "kidney-pronephros", "number": 1, "x": 0.813, "y": 0.150, "systemId": "kidney", "label": "Pronephros", "structure": "Pronephros", "functionText": "An early anterior kidney form; its persistence and function vary among vertebrates.", "showNumber": false },
+      { "id": "kidney-mesonephros", "number": 2, "x": 0.832, "y": 0.390, "systemId": "kidney", "label": "Mesonephros", "structure": "Mesonephros", "functionText": "An intermediate nephric region that functions in embryos of amniotes and in some adult anamniotes.", "showNumber": false },
+      { "id": "kidney-metanephros", "number": 3, "x": 0.826, "y": 0.676, "systemId": "kidney", "label": "Metanephros", "structure": "Metanephros", "functionText": "The definitive adult kidney of reptiles, birds, and mammals.", "showNumber": false }
+    ],
     "limitations": ""
   },
   {

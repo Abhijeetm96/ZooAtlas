@@ -39,7 +39,7 @@ function parseHashRoute() {
     return { tab: 'explore', subview: 'anatomy', unitId: UNITS[0].id, topicId: null, sectionId: null };
   }
   if (first === 'interactive-models' || first === 'models') {
-    return { tab: 'explore', subview: 'models', unitId: UNITS[0].id, topicId: null, sectionId: null };
+    return { tab: 'explore', subview: 'models', unitId: UNITS[0].id, topicId: null, sectionId: null, modelId: second };
   }
   if (first === 'mind-maps') {
     return { tab: 'explore', subview: 'mind-maps', unitId: UNITS[0].id, topicId: null, sectionId: null };
@@ -83,6 +83,7 @@ export function App() {
   const [activeTopicId, setActiveTopicId] = useState(initial.topicId);
   const [activeSectionId, setActiveSectionId] = useState(initial.sectionId);
   const [activeConceptId, setActiveConceptId] = useState(initial.conceptId || null);
+  const [activeModelId, setActiveModelId] = useState(initial.modelId || null);
   const [learningMode, setLearningMode] = useState('understand');
   const [fullChapterMode, setFullChapterMode] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
@@ -110,6 +111,7 @@ export function App() {
       setActiveTopicId(parsed.topicId);
       setActiveSectionId(parsed.sectionId);
       setActiveConceptId(parsed.conceptId || null);
+      setActiveModelId(parsed.modelId || null);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -174,6 +176,7 @@ export function App() {
       setActiveUnitId(r.unitId);
       setActiveTopicId(r.topicId);
       setActiveSectionId(r.sectionId);
+      setActiveModelId(r.modelId || null);
       setFullChapterMode(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -591,6 +594,7 @@ export function App() {
               key={subview}
               units={UNITS}
               initialSubTab={subview}
+              initialModelId={activeModelId}
               savedDiagrams={savedDiagrams}
               recentDiagrams={recentDiagrams}
               onToggleSaveDiagram={toggleSaveDiagram}
