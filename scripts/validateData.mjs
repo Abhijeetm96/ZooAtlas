@@ -12,7 +12,7 @@ import { ALL_CONCEPTS } from '../src/data/concepts/index.js';
 import { FIGURE_MANIFEST } from '../src/data/figureManifest.js';
 import { SCIENTIFIC_REFERENCES } from '../src/data/references.js';
 import { GLOSSARY_ENTRIES } from '../src/data/glossary.js';
-import { TOPIC_MAPPINGS, SECTION_OVERRIDES, CONCEPT_OVERRIDES } from '../src/data/conceptMap.js';
+import { TOPIC_MAPPINGS, SECTION_OVERRIDES, CONCEPT_OVERRIDES, resolveConceptResources } from '../src/data/conceptMap.js';
 import { V5_TOPIC_MODULES } from '../src/data/v5Modules.js';
 import { MODERN_PHYLOGENETIC_CLADES, CONVENTIONAL_CLASSIFICATION } from '../src/data/classificationTree.js';
 
@@ -187,28 +187,116 @@ const mdLines = [
 fs.writeFileSync('COVERAGE_REPORT.md', mdLines.join('\n') + '\n');
 console.log('Updated COVERAGE_REPORT.md');
 
+// Execute actual resolveConceptResources() for all 81 concepts
+const UNIT_BY_ID = Object.fromEntries(UNITS.map((u) => [u.id, u]));
+const ILL_BY_ID = Object.fromEntries(scientificIllustrations.map((i) => [i.id, i]));
+const resolverResults = [];
+
+for (const c of ALL_CONCEPTS) {
+  const unitObj = UNIT_BY_ID[c.unitId];
+  const expectedIds = CONCEPT_OVERRIDES[c.id]?.diagrams || [];
+  const res = resolveConceptResources(unitObj, UNIT_EXTRAS[c.unitId], c.parentTopicId, c.sectionId, c.id);
+  const resolvedIds = res.diagrams.map((d) => d.id);
+  const missingResolved = expectedIds.filter((id) => !resolvedIds.includes(id));
+  if (missingResolved.length > 0) {
+    errors.push(`Resolver failed for ${c.id}: expected ${missingResolved.join(', ')} but resolved [${resolvedIds.join(', ')}]`);
+  }
+  resolverResults.push({
+    conceptId: c.id,
+    unitId: c.unitId,
+    title: c.title,
+    expectedDiagramIds: expectedIds,
+    resolvedDiagramIds: resolvedIds,
+    crossUnitResolved: resolvedIds.filter((id) => {
+      const inOwnUnit = (unitObj.diagrams || []).some((d) => d.id === id);
+      const inCurated = Boolean(ILL_BY_ID[id]);
+      return !inOwnUnit && !inCurated;
+    }),
+    pass: missingResolved.length === 0,
+  });
+}
+
+// Generate CONCEPT_IMAGE_REQUIREMENTS.json
+const conceptReqs = ALL_CONCEPTS.map((c) => {
+  const rr = resolverResults.find((r) => r.conceptId === c.id);
+  const resolved = rr.resolvedDiagramIds;
+  const hasCurated = resolved.some((id) => Boolean(ILL_BY_ID[id]));
+  const hasLegacy = resolved.some((id) => !ILL_BY_ID[id]);
+  const subjects = (c.anatomicalSubjects && c.anatomicalSubjects.length > 0)
+    ? c.anatomicalSubjects
+    : [c.title];
+  return {
+    conceptId: c.id,
+    unitId: c.unitId,
+    title: c.title,
+    requiredVisualSubjects: subjects,
+    assignedDiagramIds: rr.expectedDiagramIds,
+    resolvedDiagramIds: resolved,
+    hasCuratedPlate: hasCurated,
+    hasLegacySchematic: hasLegacy,
+    status: resolved.length === 0
+      ? 'missing-illustration'
+      : hasCurated
+      ? 'curated-plate-resolved'
+      : 'legacy-schematic-resolved',
+  };
+});
+fs.writeFileSync('CONCEPT_IMAGE_REQUIREMENTS.json', JSON.stringify(conceptReqs, null, 2));
+
+// Write IMAGE_MAPPING_TEST_REPORT.md
+const mappingMd = [
+  '# ZooAtlas V11 — Automated Image Resolver Test Report',
+  '',
+  `Executed \`resolveConceptResources()\` across all **${resolverResults.length}** normalized concepts.`,
+  '',
+  `- **Resolver passes:** ${resolverResults.filter((r) => r.pass).length} / ${resolverResults.length}`,
+  `- **Cross-unit legacy diagrams resolved via GLOBAL_DIAGRAMS_BY_ID:** ${resolverResults.filter((r) => r.crossUnitResolved.length > 0).length} concepts`,
+  `- **Unresolved diagram references:** ${resolverResults.filter((r) => !r.pass).length}`,
+  '',
+  '| Unit | Concept ID | Expected IDs | Resolved IDs | Cross-Unit | Status |',
+  '|---|---|---|---|---|---|',
+  ...resolverResults.map((r) =>
+    `| ${r.unitId} | \`${r.conceptId}\` | ${r.expectedDiagramIds.join(', ') || '—'} | ${r.resolvedDiagramIds.join(', ') || '—'} | ${r.crossUnitResolved.join(', ') || '—'} | ${r.pass ? 'PASS' : 'FAIL'} |`
+  ),
+];
+fs.writeFileSync('IMAGE_MAPPING_TEST_REPORT.md', mappingMd.join('\n') + '\n');
+
+// Write IMAGE_LICENSE_REPORT.md
+const licenseMd = [
+  '# ZooAtlas V11 — Scientific Illustration Licensing & Attribution Report',
+  '',
+  `Audited **${scientificIllustrations.length}** locally stored Wikimedia Commons assets in \`public/illustrations/\`.`,
+  '',
+  '| ID | Unit | Title | Author | License | Language | Resolution | Verification | Source |',
+  '|---|---|---|---|---|---|---|---|---|',
+  ...scientificIllustrations.map((i) =>
+    `| \`${i.id}\` | ${i.unitId} | ${i.title} | ${i.author} | [${i.license}](${i.licenseUrl || i.sourcePageUrl}) | ${(i.language || 'en').toUpperCase()} | ${i.width}×${i.height} | ${i.verificationStatus} | [Commons](${i.sourcePageUrl}) |`
+  ),
+];
+fs.writeFileSync('IMAGE_LICENSE_REPORT.md', licenseMd.join('\n') + '\n');
+
 // Write auto-generated IMAGE_COVERAGE_REPORT.md
 const imgUnitRows = UNITS.map((u) => {
-  const unitConcepts = ALL_CONCEPTS.filter((c) => c.unitId === u.id);
-  const withDiag = unitConcepts.filter((c) => (CONCEPT_OVERRIDES[c.id]?.diagrams?.length || 0) > 0).length;
-  const missingDiag = unitConcepts.length - withDiag;
-  const curated = scientificIllustrations.filter((i) => i.unitId === u.id);
-  const checked = curated.filter((i) => i.verificationStatus === 'anatomy-checked-against-source').length;
-  const metaOnly = curated.length - checked;
-  const keyCount = curated.reduce((acc, i) => acc + (i.anatomicalKey?.length || 0), 0);
-  return `| Unit ${u.number} | ${unitConcepts.length} | ${withDiag} | ${missingDiag} | ${curated.length} | ${checked} | ${metaOnly} | ${keyCount} |`;
+  const unitReqs = conceptReqs.filter((r) => r.unitId === u.id);
+  const curatedCount = unitReqs.filter((r) => r.hasCuratedPlate).length;
+  const legacyOnlyCount = unitReqs.filter((r) => !r.hasCuratedPlate && r.hasLegacySchematic).length;
+  const missingCount = unitReqs.filter((r) => r.status === 'missing-illustration').length;
+  const curatedPlates = scientificIllustrations.filter((i) => i.unitId === u.id);
+  const checked = curatedPlates.filter((i) => i.verificationStatus === 'anatomy-checked-against-source').length;
+  const metaOnly = curatedPlates.length - checked;
+  return `| Unit ${u.number} | ${unitReqs.length} | ${curatedCount} | ${legacyOnlyCount} | ${missingCount} | ${curatedPlates.length} | ${checked} | ${metaOnly} |`;
 });
 
-const missingConceptRows = ALL_CONCEPTS
-  .filter((c) => !(CONCEPT_OVERRIDES[c.id]?.diagrams?.length))
-  .map((c) => `| ${c.unitId} | \`${c.id}\` | ${c.title} | Dedicated open-licensed figure pending |`);
+const missingConceptRows = conceptReqs
+  .filter((r) => r.status === 'missing-illustration')
+  .map((r) => `| ${r.unitId} | \`${r.conceptId}\` | ${r.title} | Dedicated open-licensed figure pending |`);
 
 const imgMd = [
-  '# ZooAtlas V10 — Scientific Illustration Coverage & Relevance Audit',
+  '# ZooAtlas V11 — Scientific Illustration Coverage & Relevance Audit',
   '',
-  'Generated directly from `src/data/scientificIllustrations.json`, `src/data/conceptMap.js`, and `src/data/concepts/`.',
+  'Generated directly from `resolveConceptResources()`, `src/data/scientificIllustrations.json`, and `CONCEPT_IMAGE_REQUIREMENTS.json`.',
   '',
-  '| Unit | Concepts | With Relevant Figure | Missing Dedicated Figure | Curated Wikimedia Plates | Anatomy Checked vs. Source | Metadata-Verified | Numbered Key Labels |',
+  '| Unit | Concepts | With Curated Plate | Legacy Schematic Only | Missing Figure | Curated Assets in Unit | Anatomy Checked | Metadata-Verified |',
   '|---|---:|---:|---:|---:|---:|---:|---:|',
   ...imgUnitRows,
   '',
@@ -216,16 +304,12 @@ const imgMd = [
   '',
   missingConceptRows.length > 0
     ? '| Unit | Concept ID | Concept Title | Status |\n|---|---|---|---|\n' + missingConceptRows.join('\n')
-    : 'All concepts have relevant illustrations assigned.',
+    : 'All concepts have at least one resolved figure.',
   '',
-  '## Imported Curated Figures (Wikimedia Commons)',
-  '',
-  '| ID | Unit | Concept | Title | Author | License | Dimensions | Local Path | Status |',
-  '|---|---|---|---|---|---|---|---|---|',
-  ...scientificIllustrations.map((i) =>
-    `| \`${i.id}\` | ${i.unitId} | \`${i.conceptId}\` | [${i.title}](${i.sourcePageUrl}) | ${i.author} | ${i.license} | ${i.width}×${i.height} | \`public/${i.localImagePath}\` | ${i.verificationStatus} |`
-  ),
+  '## Language & Scope Notes',
+  '- `diag-bird-migration-flyways` (`Main_international_flyways_-_bird_migration-fr.svg`) carries French labels; `diag-foramen-panizza` (`Foramen_of_Panizza-gl.svg`) carries Galician labels — English-labelled replacements remain desirable.',
+  '- Multi-taxon comparative concepts (e.g. comparative vertebrate lungs, comparative brains, complete urinogenital ducts across classes) still require additional taxon-specific open-licensed plates beyond the primary representatives currently resolved.',
 ];
 
 fs.writeFileSync('IMAGE_COVERAGE_REPORT.md', imgMd.join('\n') + '\n');
-console.log('Updated IMAGE_COVERAGE_REPORT.md');
+console.log('Generated CONCEPT_IMAGE_REQUIREMENTS.json, IMAGE_MAPPING_TEST_REPORT.md, IMAGE_LICENSE_REPORT.md, and IMAGE_COVERAGE_REPORT.md');

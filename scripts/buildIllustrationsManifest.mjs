@@ -2,8 +2,10 @@ import fs from 'fs';
 
 const wiki1 = JSON.parse(fs.readFileSync('scripts/cache/wikimedia_metadata.json', 'utf8'));
 const wiki2 = JSON.parse(fs.readFileSync('scripts/cache/wikimedia_v10_resolved.json', 'utf8'));
+const wiki3 = JSON.parse(fs.readFileSync('scripts/cache/wikimedia_v11_resolved.json', 'utf8'));
 const byFile = Object.fromEntries(wiki1.map((w) => [w.fileName, w]));
 const byIdV10 = Object.fromEntries(wiki2.map((w) => [w.id, w]));
+const byIdV11 = Object.fromEntries(wiki3.map((w) => [w.id, w]));
 
 const AMPHIOXUS_32_KEY = [
   { number: 1, structure: 'Buccal cirrus', note: 'Sensory & straining tentacles fringing the oral hood' },
@@ -41,7 +43,7 @@ const AMPHIOXUS_32_KEY = [
 ];
 
 function wikiEntry(cfg) {
-  const m = cfg.v10 ? byIdV10[cfg.id] : byFile[cfg.fileName];
+  const m = cfg.v11 ? byIdV11[cfg.id] : cfg.v10 ? byIdV10[cfg.id] : byFile[cfg.fileName];
   if (!m) throw new Error(`Missing Wikimedia cache for ${cfg.id || cfg.fileName}`);
   return {
     id: cfg.id,
@@ -54,6 +56,7 @@ function wikiEntry(cfg) {
     organism: cfg.organism,
     anatomicalSubject: cfg.anatomicalSubject,
     imageType: cfg.imageType || 'scientific-illustration',
+    language: cfg.language || 'en',
     sourcePageUrl: m.sourcePageUrl,
     originalImageUrl: m.originalImageUrl,
     localImagePath: m.localImagePath,
@@ -293,6 +296,35 @@ const MANIFEST = [
     verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
+    id: 'diag-lamprey-anatomy',
+    v11: true,
+    unitId: 'unit-3',
+    topicId: 'u3-classification',
+    conceptId: 'u3-c01-agnatha-cyclostomata',
+    sectionId: 'u3-class-pisces',
+    title: 'Petromyzon marinus — Suctorial Mouth & Sense Organs',
+    caption: 'Public-domain anatomical illustration of the lake lamprey showing the circular suctorial oral disc, horny teeth, and sense organs.',
+    organism: 'Petromyzon marinus (Agnatha)',
+    anatomicalSubject: 'Jawless suctorial mouth & anterior anatomy',
+    figureNumber: 'Fig. 3.0',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
+    id: 'diag-archaeopteryx-fossil',
+    v11: true,
+    unitId: 'unit-3',
+    topicId: 'u3-classification',
+    conceptId: 'u3-c05-aves-flight-archaeopteryx',
+    sectionId: 'u3-class-aves',
+    title: 'Archaeopteryx lithographica — Berlin Fossil Specimen',
+    caption: 'High-resolution photograph (1888×2552 px, CC BY-SA 3.0) of the Berlin specimen preserving feathered wings, clawed digits, toothed jaws, and long bony tail.',
+    organism: 'Archaeopteryx lithographica',
+    anatomicalSubject: 'Transitional theropod-avian fossil anatomy',
+    imageType: 'specimen-photograph',
+    figureNumber: 'Fig. 3.5',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
     id: 'diag-bird-migration-flyways',
     v10: true,
     unitId: 'unit-3',
@@ -300,9 +332,10 @@ const MANIFEST = [
     conceptId: 'u3-c10-bird-migration-dentition',
     sectionId: 'u3-mig-types',
     title: 'Global Avian Migration Flyways',
-    caption: 'Vector map of major international avian migration flyways including the Central Asian / Indian flyway.',
+    caption: 'Vector map of major international avian migration flyways (French-labelled Commons source; pair with English text).',
     organism: 'Aves',
     anatomicalSubject: 'Avian migration flyways',
+    language: 'fr',
     figureNumber: 'Fig. 3.4',
   }),
 
@@ -443,9 +476,10 @@ const MANIFEST = [
     conceptId: 'u7-c01-heart-evolution',
     sectionId: 'u7-heart-evol',
     title: 'Crocodilian Four-Chambered Heart & Foramen of Panizza',
-    caption: 'Vector schematic illustrating complete ventricular septation and right-to-left shunt via the Foramen of Panizza.',
+    caption: 'Vector schematic illustrating complete ventricular septation and right-to-left shunt via the Foramen of Panizza (Galician-labelled Commons source).',
     organism: 'Crocodilia (Reptilia)',
     anatomicalSubject: 'Crocodilian heart & aortic shunt',
+    language: 'gl',
     figureNumber: 'Fig. 7.1',
     verificationStatus: 'anatomy-checked-against-source',
   }),

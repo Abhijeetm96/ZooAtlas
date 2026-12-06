@@ -1,0 +1,50 @@
+[
+  {
+    "id": "diag-lamprey-anatomy",
+    "unit": "unit-03",
+    "fileName": "FMIB_39829_Mouth_of_lake_lamprey__Petromyzon_marinus_unicolor_E__eye__S_O__sense",
+    "localImagePath": "illustrations/unit-03/FMIB_39829_Mouth_of_lake_lamprey__Petromyzon_marinus_unicolor_E__eye__S_O__sense",
+    "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:FMIB_39829_Mouth_of_lake_lamprey_(Petromyzon_marinus_unicolor)E,_eye;_S_O,_sense_organs.jpeg",
+    "originalImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/FMIB_39829_Mouth_of_lake_lamprey_%28Petromyzon_marinus_unicolor%29E%2C_eye%3B_S_O%2C_sense_organs.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 771,
+    "height": 1221,
+    "mime": "image/jpeg",
+    "author": "Susanna Stuart Phelps",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "attribution": "Surface, H. A. (1898) Lampreys of Central New York , Bulletin of the United States Fish Commission, vol. 17, 1897, Washington, D.C. : Government Printing Office, p. 211",
+    "description": "Mouth of lake lamprey (Petromyzon marinus unicolor)...E, eye; S O, sense organs Subject: Sea lamprey, Sea lamprey--Anatomy Tag: Fish"
+  },
+  {
+    "id": "diag-archaeopteryx-fossil",
+    "unit": "unit-03",
+    "fileName": "Archaeopteryx_lithographica__Berlin_specimen_.jpg",
+    "localImagePath": "illustrations/unit-03/Archaeopteryx_lithographica__Berlin_specimen_.jpg",
+    "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Archaeopteryx_lithographica_(Berlin_specimen).jpg",
+    "originalImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Archaeopteryx_lithographica_%28Berlin_specimen%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1888,
+    "height": 2552,
+    "mime": "image/jpeg",
+    "author": "H. Raab ( User: Vesta )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Own work",
+    "description": "Archaeopteryx lithographica, specimen displayed at the Museum für Naturkunde in Berlin. (This image shows the original fossil - not a cast.)"
+  },
+  {
+    "id": "diag-fish-gill-anatomy",
+    "unit": "unit-06",
+    "fileName": "EB1911_Ichthyology_-_Tilapia_dolloi__a_teleostean_fish_.jpg",
+    "localImagePath": "illustrations/unit-06/EB1911_Ichthyology_-_Tilapia_dolloi__a_teleostean_fish_.jpg",
+    "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:EB1911_Ichthyology_-_Tilapia_dolloi_(a_teleostean_fish).jpg",
+    "originalImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/EB1911_Ichthyology_-_Tilapia_dolloi_%28a_teleostean_fish%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 855,
+    "height": 525,
+    "mime": "image/jpeg",
+    "author": "After Boulenger. From Cambridge Natural History , vol. vii., “Fishes, &c.”",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "attribution": "“Ichthyology,” Encyclopædia Britannica (11th ed.), v. 14, 1911, p. 251, fig. 4.",
+    "description": "Tilapia dolloi , a teleostean fish, to illustrate external features. See legend below."
+  }
+]

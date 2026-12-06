@@ -7,9 +7,23 @@
  */
 
 import scientificIllustrations from './scientificIllustrations.json' with { type: 'json' };
+import { unit1 } from './unit1.js';
+import { unit2 } from './unit2.js';
+import { unit3 } from './unit3.js';
+import { unit4 } from './unit4.js';
+import { unit5 } from './unit5.js';
+import { unit6 } from './unit6.js';
+import { unit7 } from './unit7.js';
+import { unit8 } from './unit8.js';
+
+const ALL_UNITS_LIST = [unit1, unit2, unit3, unit4, unit5, unit6, unit7, unit8];
 
 const ILLUSTRATIONS_BY_ID = Object.fromEntries(
   scientificIllustrations.map((item) => [item.id, item])
+);
+
+export const GLOBAL_DIAGRAMS_BY_ID = Object.fromEntries(
+  ALL_UNITS_LIST.flatMap((u) => (u.diagrams || []).map((d) => [d.id, d]))
 );
 
 export const DIAGRAM_ATTRIBUTIONS = {
@@ -294,11 +308,11 @@ export const CONCEPT_OVERRIDES = {
   'u2-c20-retrogressive-metamorphosis': { diagrams: ['diag-ascidian-tadpole'], walkthroughs: ['wt-retrogressive'], tables: ['u2-comp-proto'], mnemonics: ['mn-u2-diff', 'mn-u2-tadpole'], flashcardIds: ['u2-fc5'], quizIds: ['u2-q4'] },
 
   // Unit 3 (10 concepts)
-  'u3-c01-agnatha-cyclostomata': { diagrams: [], mindMaps: ['mm-pisces'] },
+  'u3-c01-agnatha-cyclostomata': { diagrams: ['diag-lamprey-anatomy'], mindMaps: ['mm-pisces'] },
   'u3-c02-pisces-classification-osmo': { diagrams: ['diag-fish-scales', 'diag-gill-types'], mindMaps: ['mm-pisces'], quizIds: ['u3-q2'] },
   'u3-c03-amphibia-classification': { diagrams: ['diag-axolotl', 'diag-axolotl-dev'], mindMaps: ['mm-amphibia'] },
   'u3-c04-reptilia-classification-skulls': { diagrams: ['diag-snake-skull', 'diag-snake-fangs'], mindMaps: ['mm-reptilia'], mnemonics: ['mn-u3-reptilia'], quizIds: ['u3-q4'] },
-  'u3-c05-aves-flight-archaeopteryx': { diagrams: ['diag-feather', 'diag-avian-airsacs'], mindMaps: ['mm-aves'] },
+  'u3-c05-aves-flight-archaeopteryx': { diagrams: ['diag-archaeopteryx-fossil', 'diag-feather', 'diag-avian-airsacs'], mindMaps: ['mm-aves'] },
   'u3-c06-mammalia-classification': { diagrams: [], mindMaps: ['mm-mammalia'] },
   'u3-c07-snake-identification': { diagrams: ['diag-snake-scales'], tables: ['u3-comp-snakes'], snakeKey: true, mnemonics: ['mn-u3-snakes'], flashcardIds: ['u3-fc1'], quizIds: ['u3-q1'] },
   'u3-c08-snake-biting-mechanism': { diagrams: ['diag-snake-fangs', 'diag-snake-skull'], walkthroughs: ['wt-snake-bite'] },
@@ -355,16 +369,16 @@ export function resolveConceptResources(unit, unitExtras, topicId, sectionId = n
   const diagrams = (cfg.diagrams || [])
     .map((id) => {
       const ill = ILLUSTRATIONS_BY_ID[id];
-      const uDiag = unitDiagById[id];
+      const legacyDiag = unitDiagById[id] || GLOBAL_DIAGRAMS_BY_ID[id];
       if (ill) {
         return {
-          ...(uDiag || {}),
+          ...(legacyDiag || {}),
           ...ill,
           imageUrl: ill.localImagePath,
           hotspots: [],
         };
       }
-      return uDiag || null;
+      return legacyDiag || null;
     })
     .filter(Boolean);
   const sims = (unit.simulations || []).filter((s) => cfg.sims?.includes(s.id));

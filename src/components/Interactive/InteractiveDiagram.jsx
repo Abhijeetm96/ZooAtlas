@@ -144,7 +144,11 @@ export function InteractiveDiagram({
       <div className="px-4 py-3.5 border-b border-[var(--za-border)] bg-[var(--za-bg)]/70 flex flex-wrap items-center justify-between gap-2.5">
         <div className="min-w-0 flex-1">
           <div className="text-[10px] font-bold uppercase tracking-wider text-[#40976D]">
-            Interactive Anatomy
+            {hotspots.length > 0
+              ? 'Interactive Anatomical Diagram'
+              : anatomicalKey.length > 0
+              ? 'Scientific Reference Plate + Key'
+              : 'Scientific Reference Plate'}
           </div>
           <h3 className="font-heading text-sm sm:text-base font-bold text-[var(--za-text)] leading-snug">
             <FormattedText text={diagram.title} />
@@ -567,8 +571,26 @@ export function InteractiveDiagram({
           {showCredits && (
             <div className="mt-2 rounded-xl bg-[var(--za-bg)] border border-[var(--za-border)] p-3 text-[11px] text-[var(--za-muted)] space-y-1">
               <div>
-                <strong className="text-[var(--za-text)]">Author / Attribution:</strong> {attribution}
+                <strong className="text-[var(--za-text)]">Author:</strong>{' '}
+                {diagram.author || 'See attribution'}
               </div>
+              {attribution && attribution !== diagram.author && (
+                <div>
+                  <strong className="text-[var(--za-text)]">Attribution:</strong> {attribution}
+                </div>
+              )}
+              {diagram.language && (
+                <div>
+                  <strong className="text-[var(--za-text)]">Label Language:</strong>{' '}
+                  {diagram.language.toUpperCase()}
+                </div>
+              )}
+              {diagram.width && diagram.height && (
+                <div>
+                  <strong className="text-[var(--za-text)]">Resolution:</strong>{' '}
+                  {diagram.width}×{diagram.height} px
+                </div>
+              )}
               {diagram.license && (
                 <div>
                   <strong className="text-[var(--za-text)]">License:</strong>{' '}
