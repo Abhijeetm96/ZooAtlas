@@ -6,9 +6,9 @@ Generated directly from `resolveConceptResources()`, `src/data/scientificIllustr
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Unit 1 | 24 | 18 | 2 | 4 | 6 | 3 | 3 |
 | Unit 2 | 20 | 13 | 5 | 2 | 8 | 7 | 1 |
-| Unit 3 | 10 | 9 | 1 | 0 | 7 | 5 | 2 |
-| Unit 4 | 6 | 3 | 3 | 0 | 4 | 1 | 3 |
-| Unit 5 | 5 | 4 | 1 | 0 | 4 | 2 | 2 |
+| Unit 3 | 12 | 11 | 1 | 0 | 7 | 5 | 2 |
+| Unit 4 | 8 | 4 | 4 | 0 | 4 | 1 | 3 |
+| Unit 5 | 7 | 6 | 1 | 0 | 4 | 2 | 2 |
 | Unit 6 | 5 | 1 | 3 | 1 | 2 | 2 | 0 |
 | Unit 7 | 6 | 4 | 1 | 1 | 3 | 3 | 0 |
 | Unit 8 | 5 | 4 | 0 | 1 | 4 | 1 | 3 |

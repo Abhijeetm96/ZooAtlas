@@ -310,15 +310,87 @@ export const V5_MODULES_PART1 = {
     ],
     workedExamAnswers: [
       {
+        marks: '2M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q3, Paraphrased)',
+        question: 'Give two cyclostome features.',
+        answer: 'Living cyclostomes lack jaws and paired fins. Examples include hagfishes (Myxiniformes) and lampreys (Petromyzontiformes).',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q4, Paraphrased)',
+        question: 'Give two living reptile orders and examples.',
+        answer: 'Testudines includes the tortoise Testudo (with dorsal carapace and ventral plastron). Crocodylia includes the gharial Gavialis (with secondary palate and 4-chambered heart).',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q5, Paraphrased)',
+        question: 'Define ostracoderms and give an example.',
+        answer: 'Ostracoderms are several extinct lineages of armoured jawless vertebrates (early Palaeozoic agnathans). Cephalaspis is a classic example.',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q6, Paraphrased)',
+        question: 'Name two living lungfish genera.',
+        answer: 'Neoceratodus (Australian) and Protopterus (African). Lepidosiren (South American) is also acceptable.',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q7, Paraphrased)',
+        question: 'Distinguish anapsid and diapsid skull patterns.',
+        answer: 'Anapsid skulls have no temporal openings behind the orbit. The ancestral diapsid pattern has two temporal fenestrae per side behind the orbit.',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q8, Paraphrased)',
+        question: 'Define parental care and give an amphibian example.',
+        answer: 'Parental care is behaviour that increases offspring survival. A male midwife toad, Alytes, carries fertilised egg strings wrapped around his hind limbs.',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q14, Paraphrased)',
+        question: 'Features of Archaeopteryx.',
+        answer: 'It had feathered wings and recognisable flight feathers (remiges/rectrices) alongside toothed jaws, clawed fingers, and a long bony tail. This association of derived avian and ancestral theropod traits documents mosaic evolution in an early avialan.',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q15, Paraphrased)',
+        question: 'Important features of cetaceans.',
+        answer: 'Cetaceans have an aquatic streamlined body, forelimb flippers, reduced external hind limbs, and horizontal tail flukes. They breathe air through one or two dorsal blowholes. Odontocetes retain teeth, while mysticetes filter food with baleen (nested in Artiodactyla in MDD).',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q16, Paraphrased)',
+        question: 'Types of fish caudal fins.',
+        answer: 'Heterocercal: vertebral axis bends into one lobe, typically the upper (sharks). Homocercal: externally symmetrical despite internal skeletal asymmetry (typical teleosts). Diphycercal: axis extends straight to the tip with fin lobes around it (lungfishes).',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q18, Paraphrased)',
+        question: 'Catadromous migration.',
+        answer: 'In catadromy a fish grows primarily in freshwater and migrates to the sea to spawn. Many Anguilla eels mature in continental waters, migrate offshore to breed, and their offspring return towards the coast as leptocephalus larvae and glass eels.',
+      },
+      {
         marks: '4M',
         sourceLabel: 'Exam Practice (Model Answer)',
         question: 'Distinguish between Chondrichthyes and Osteichthyes.',
         answer: 'Chondrichthyes have a cartilaginous endoskeleton, placoid scales, 5–7 uncovered gill slits, ventral mouth, spiral valve in intestine, claspers in males, and lack a swim bladder (e.g., Scoliodon). Osteichthyes have a bony endoskeleton, cycloid/ctenoid/ganoid scales, 4 pairs of gills covered by an operculum, terminal mouth, and usually a swim bladder/lung (e.g., Labeo rohita).',
       },
+      {
+        marks: '8M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q22, Paraphrased)',
+        question: 'Give the general characters of Amphibia and classify the class through its living orders, with examples.',
+        answer: 'General organisation: ectothermic tetrapods (caecilians limbless) with moist, permeable, glandular skin (mucous + granular glands) aiding cutaneous gas exchange. Respiration & circulation: larval gills; adult lungs, skin, and buccopharyngeal lining; 3-chambered heart (2 atria, 1 ventricle) with pulmocutaneous circuit. Reproduction: anamniote eggs in water/moist sites, metamorphosis (plus direct development/viviparity). Living orders (A–C–G): (1) Anura — tailless adults, hindlimbs for jumping (Hoplobatrachus, Duttaphrynus); (2) Caudata (Urodela) — adult tail retained, usually limbs (Salamandra, Ambystoma); (3) Gymnophiona (Apoda) — elongate limbless body, annuli, sensory tentacles (Ichthyophis, Uraeotyphlus).',
+      },
+      {
+        marks: '8M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q23, Paraphrased)',
+        question: 'Explain the flight adaptations of birds.',
+        answer: '1. Aerodynamic surfaces: wing shape and remiges form an airfoil; rectrices steer/brake; contour feathers streamline and down insulates. 2. Skeleton: regional fusion adds rigidity, keeled sternum anchors muscles, furcula braces shoulder, pneumatic bones reduce mass. 3. Flight muscles: pectoralis powers downstroke; supracoracoideus elevates wing via a shoulder tendon. 4. Respiration: air sacs act as bellows driving largely unidirectional airflow through parabronchial lungs across ~2 respiratory cycles. 5. Circulation & metabolism: 4-chambered heart and endothermy sustain high aerobic output.',
+      },
     ],
     advancedNotes:
       'Modern cladistics groups Testudines (turtles) as modified diapsids rather than basal anapsids, demonstrating that anapsid-like turtle skulls evolved secondarily via fenestral closure.',
-    referenceIds: ['u3-r1', 'u3-r5'],
+    referenceIds: ['u3-r1', 'u3-r6', 'u3-r7', 'u3-r8', 'u3-r9', 'u3-r10', 'u3-r11', 'u3-r12'],
   },
 
   'u3-snakes': {
@@ -351,6 +423,12 @@ export const V5_MODULES_PART1 = {
     workedExamAnswers: [
       {
         marks: '4M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q17, Paraphrased)',
+        question: 'Describe the snake venom apparatus.',
+        answer: 'In a generalised front-fanged snake, a specialised oral venom gland behind the eye connects by a duct to a modified maxillary fang with a groove or enclosed canal. Elapids (Naja, Bungarus) have relatively fixed proteroglyphous front fangs; vipers (Daboia, Echis) have long solenoglyphous front fangs on a mobile rotatable maxilla. Compressor musculature expels venom during a strike (though a dry bite may inject no venom).',
+      },
+      {
+        marks: '4M',
         sourceLabel: 'Exam Practice (Model Answer)',
         question: 'Explain the biting mechanism in a viperid snake.',
         answer: 'At rest, the long solenoglyphous fangs lie folded backward. During a strike: (1) digastric muscle lowers the mandible; (2) quadrate swings forward (streptostyly); (3) protractor pterygoidei pushes the pterygoid and ectopterygoid anteriorly, rotating the hinged maxilla 90° to erect the fangs; (4) compressor glandulae squeezes the venom gland, injecting venom through the hollow fang canal; (5) retractor muscles fold the fangs back.',
@@ -358,7 +436,7 @@ export const V5_MODULES_PART1 = {
     ],
     advancedNotes:
       'Safety Note: Textbook identification keys (Whitaker & Captain, 2004) are designed for preserved laboratory specimens. In field situations, mimicry and regional variation make single-trait rules unsafe; maintain safe distance and never attempt capture.',
-    referenceIds: ['u3-r2', 'u3-r1'],
+    referenceIds: ['u3-r2', 'u3-r13', 'u3-r14'],
   },
 
   'u3-neoteny': {
@@ -388,6 +466,12 @@ export const V5_MODULES_PART1 = {
     ],
     workedExamAnswers: [
       {
+        marks: '2M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q9, Paraphrased)',
+        question: 'Define paedogenesis and give the larval-form example.',
+        answer: 'Paedogenesis is reproduction in a larval or juvenile form (used in older zoology texts for what is often termed progenesis/paedomorphosis). The axolotl, Ambystoma mexicanum, reaches sexual maturity while retaining external gills and other larval traits.',
+      },
+      {
         marks: '4M',
         sourceLabel: 'Exam Practice (Model Answer)',
         question: 'Distinguish between neoteny and progenesis with reference to the Axolotl larva.',
@@ -396,7 +480,7 @@ export const V5_MODULES_PART1 = {
     ],
     advancedNotes:
       'Gould (1977) formalized heterochrony into neoteny (deceleration of somatic rate) vs. progenesis (early offset of somatic growth by precocious maturation).',
-    referenceIds: ['u3-r4', 'u3-r1'],
+    referenceIds: ['u3-r4', 'u3-r15', 'u3-r16'],
   },
 
   'u3-migration': {
@@ -433,7 +517,7 @@ export const V5_MODULES_PART1 = {
     ],
     advancedNotes:
       'Indian wetlands (Keoladeo Ghana, Chilika, Pulicat) are vital Central Asian Flyway wintering hubs for migratory waterfowl and waders (Ali, 2002).',
-    referenceIds: ['u3-r3', 'u3-r1'],
+    referenceIds: ['u3-r3', 'u3-r17', 'u3-r18'],
   },
 
   'u3-dentition': {
@@ -471,7 +555,7 @@ export const V5_MODULES_PART1 = {
     ],
     advancedNotes:
       'Tribosphenic molars represent the ancestral therian mammal condition combining shearing trigon and crushing talonid basin.',
-    referenceIds: ['u3-r1', 'u5-r1'],
+    referenceIds: ['u3-r1', 'u3-r19', 'u3-r20', 'u3-r21', 'u5-r1'],
   },
 
   // ══════════════════════════════════════════════════════════════
@@ -504,6 +588,36 @@ export const V5_MODULES_PART1 = {
     ],
     workedExamAnswers: [
       {
+        marks: '2M',
+        sourceLabel: 'Original Unit IV Practice',
+        question: 'Name the layers of skin proper.',
+        answer: 'Epidermis (avascular ectodermal epithelium) and dermis (vascular connective tissue). The hypodermis lies beneath them.',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit IV Practice',
+        question: 'Distinguish a cycloid and a ctenoid scale.',
+        answer: 'Cycloid scales have a smooth exposed posterior edge. Ctenoid scales have comb-like ctenii along the exposed posterior margin.',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit IV Practice',
+        question: 'Differentiate antler and bovid horn.',
+        answer: 'An antler (cervids) is solid dermal bone covered temporarily by velvet and cast periodically. A typical bovid horn has a persistent bony core covered by a permanent keratin sheath.',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'Original Unit IV Practice',
+        question: 'Draw and explain a typical vertebrate skin section.',
+        answer: 'Start with the avascular, stratified epithelial epidermis above a basement interface. Beneath it, the dermis contains connective tissue, blood vessels, and nerves. The subcutaneous hypodermis below may contain adipose tissue and joins skin to deeper structures.',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'Original Unit IV Practice',
+        question: 'Compare the common forms of fish scales.',
+        answer: 'Placoid denticles are tooth-like with dentine, pulp, enameloid cap, and basal plate. Ganoid scales are often rhomboid and bear hard ganoine. Classical cosmoid scales contain cosmine. Cycloid and ctenoid are thin elasmoid scales distinguished by smooth vs. combed (ctenii) posterior margins.',
+      },
+      {
         marks: '4M',
         sourceLabel: 'Exam Practice (Model Answer)',
         question: 'Differentiate between epidermal and dermal derivatives of vertebrate skin.',
@@ -512,7 +626,7 @@ export const V5_MODULES_PART1 = {
     ],
     advancedNotes:
       'Sauropsids express both alpha- and beta-keratins (forming stiff feathers and claws), whereas mammals rely exclusively on alpha-keratins.',
-    referenceIds: ['u4-r1', 'u4-r2'],
+    referenceIds: ['u4-r1', 'u4-r3', 'u4-r4', 'u4-r5', 'u4-r6', 'u4-r7', 'u4-r8', 'u4-r9'],
   },
 
   'u4-skeletal': {
@@ -540,14 +654,56 @@ export const V5_MODULES_PART1 = {
     ],
     workedExamAnswers: [
       {
+        marks: '2M',
+        sourceLabel: 'DCZO-502 Feb/Mar 2024 (Q7, Cross-Unit Paraphrased)',
+        question: 'Distinguish anapsid and diapsid skulls.',
+        answer: 'An anapsid skull pattern has no temporal fenestrae behind the orbit. The ancestral diapsid pattern has two temporal openings on each side behind the orbit (the eye socket is excluded from the count).',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit IV Practice',
+        question: 'Name the bones at a mammalian jaw joint.',
+        answer: 'Dentary (lower jaw) and squamosal (cranial bone, incorporated into the squamous region of the temporal bone in humans).',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit IV Practice',
+        question: 'Define hyostyly.',
+        answer: 'Jaw suspension in which the hyomandibula of the second (hyoid) arch supplies a principal support of the jaw apparatus.',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit IV Practice',
+        question: 'Give two first-arch mammalian ear derivatives.',
+        answer: 'The malleus (homologous to the articular) and the incus (homologous to the quadrate).',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'Original Unit IV Practice',
+        question: 'Explain the difference between axial and appendicular skeleton.',
+        answer: 'The axial skeleton is the longitudinal framework of skull, vertebral column, ribs, and sternum where present. The appendicular skeleton consists of the paired appendages and their girdles (pectoral girdle supporting forelimbs via glenoid; pelvic girdle supporting hindlimbs via acetabulum).',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'Original Unit IV Practice',
+        question: 'What is the fate of the first three arches in a human reference scheme?',
+        answer: 'Arch 1 contributes jaw-associated structures, malleus, and incus. Arch 2 (Reichert’s cartilage) contributes the stapes, styloid process/stylohyoid ligament, and lesser horn + upper body of hyoid. Arch 3 contributes the greater horn and lower body of hyoid (Arches 4 & 6 form laryngeal cartilages).',
+      },
+      {
         marks: '4M',
         sourceLabel: 'Exam Practice (Model Answer)',
         question: 'Explain the fate of the first two visceral arches in mammals (Reichert-Gaupp theory).',
         answer: 'In non-mammalian gnathostomes, the quadrate (posterior palatoquadrate, Arch I) and articular (posterior Meckel’s cartilage, Arch I) form the primary jaw joint, while the hyomandibula (Arch II) forms the columella/stapes. In mammals, the dentary expands to articulate directly with the squamosal (craniostylic suspension), freeing the articular to become the malleus, the quadrate to become the incus, and the hyomandibula/columella to remain as the stapes—forming the three-ossicle middle ear.',
       },
+      {
+        marks: '8M',
+        sourceLabel: 'Original Unit IV Question',
+        question: 'Compare vertebrate jaw suspension types and explain the evolutionary transition to the mammalian jaw joint.',
+        answer: 'Jaw suspension describes how the mandibular jaws are supported relative to the cranium: (1) Amphistyly: direct palatoquadrate contact plus hyomandibular support (some sharks). (2) Hyostyly: hyomandibula provides principal support while direct ties are loose/reduced (many sharks & teleosts). (3) Holostyly & non-mammalian tetrapods: chimaeras fuse the upper jaw to the braincase; typical non-mammalian tetrapods have direct cranial support (metautostyly) with a quadrate–articular jaw joint. (4) Mammals (craniostyly): secondary dentary–squamosal jaw joint; quadrate → incus, articular → malleus, and hyomandibula → stapes.',
+      },
     ],
     advancedNotes:
       'Transition from articular-quadrate to dentary-squamosal jaw articulation is exquisitely preserved in cynodont fossils such as Diarthrognathus, which temporarily possessed a double jaw joint.',
-    referenceIds: ['u4-r1', 'u4-r2'],
+    referenceIds: ['u4-r1', 'u4-r10', 'u4-r11', 'u4-r12', 'u4-r13', 'u4-r14', 'u4-r15', 'u4-r16'],
   },
 };

@@ -31,15 +31,57 @@ export const V5_MODULES_PART2 = {
     ],
     workedExamAnswers: [
       {
+        marks: '2M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'Define peristalsis.',
+        answer: 'A coordinated wave of smooth-muscle contraction that propels contents forward along the alimentary canal (distinct from local mixing by segmentation).',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'Distinguish the spiral valve and pyloric caeca.',
+        answer: 'A spiral valve is an internal helical fold inside the intestine (as in the dogfish Scoliodon). Pyloric caeca are external blind pouches near the stomach–intestinal junction (as in many stomach-bearing teleosts).',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'Name the glandular and muscular parts of the avian stomach.',
+        answer: 'The proventriculus is the glandular part (secreting acid and protease precursors); the ventriculus or gizzard (lined with koilin) is the muscular grinding part.',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'Name the four cattle stomach compartments.',
+        answer: 'Rumen, reticulum, omasum, and abomasum, with the abomasum serving as the sole glandular compartment.',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'Describe the tunics of the alimentary wall.',
+        answer: 'From the lumen outward (Mu–Sub–Mus–Sur): (1) Mucosa (epithelium, lamina propria, muscularis mucosae); (2) Submucosa (connective tissue, blood/lymph vessels, submucosal plexus); (3) Muscularis externa (inner circular & outer longitudinal smooth muscle with myenteric plexus between); (4) Outer serosa (mesothelium) or adventitia.',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'Compare the crop, proventriculus and gizzard.',
+        answer: 'In birds such as a chicken: the crop (oesophageal enlargement) holds and softens contents; the glandular proventriculus produces gastric acid and protease precursors; the muscular gizzard grinds food against a tough koilin lining with grit before digesta enters the duodenal loop.',
+      },
+      {
         marks: '4M',
         sourceLabel: 'Exam Practice (Model Answer)',
         question: 'Describe the structure and function of the ruminant stomach.',
-        answer: 'Ruminants possess a four-chambered stomach: (1) Rumen (paunch): largest fermentation vat hosting cellulolytic bacteria and ciliates that produce volatile fatty acids; (2) Reticulum (honeycomb): traps dense foreign objects and forms regurgitated cuds for re-chewing; (3) Omasum (psalterium): muscular laminae absorb water and electrolytes; (4) Abomasum (rennet): true glandular stomach secreting HCl and pepsin/rennin.',
+        answer: 'Ruminants possess a four-chambered stomach: (1) Rumen (paunch): largest fermentation vat hosting cellulolytic bacteria and ciliates that produce volatile fatty acids (acetate, propionate, butyrate); (2) Reticulum (honeycomb): mixes, sorts, and returns regurgitated cuds for re-chewing; (3) Omasum (psalterium): book-like laminae handle fluid and solute absorption; (4) Abomasum (rennet): true glandular stomach secreting HCl and enzymes.',
+      },
+      {
+        marks: '8M',
+        sourceLabel: 'Original Unit V Question',
+        question: 'Describe the ruminant stomach and explain rumination. Add a labelled diagram.',
+        answer: 'Organisation: Cattle have one stomach with three non-glandular forestomach compartments (rumen, reticulum, omasum) and a glandular abomasum. Rumen: hosts microbes that ferment plant cellulose/carbohydrates; papillae absorb SCFAs. Reticulum & cud: honeycomb wall mixes and sorts with the rumen (reticulorumen); during rumination, coarse cud returns to the mouth, is rechewed, resalivated, and reswallowed. Omasum: book-like laminae handle fluid/solutes. Abomasum: secretes acid and enzymes before digesta enters the small intestine.',
       },
     ],
     advancedNotes:
-      'Foregut fermenters (ruminants) detoxify plant secondary metabolites prior to intestinal absorption, whereas hindgut fermenters (equids, lagomorphs) rely on an enlarged caecum/colon and sometimes coprophagy.',
-    referenceIds: ['u5-r1', 'u5-r2'],
+      'Foregut fermenters (ruminants) detoxify plant secondary metabolites prior to intestinal absorption, whereas hindgut fermenters (equids, lagomorphs) rely on an enlarged caecum/colon and caecotrophy (second pass of soft caecotrophs in rabbits).',
+    referenceIds: ['u5-r1', 'u5-r2', 'u5-r3', 'u5-r4', 'u5-r5', 'u5-r6', 'u5-r7', 'u5-r8', 'u5-r9', 'u5-r10', 'u5-r11'],
   },
 
   'u5-glands-dentition': {
@@ -68,15 +110,51 @@ export const V5_MODULES_PART2 = {
     ],
     workedExamAnswers: [
       {
+        marks: '2M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'State two functions of pancreatic juice.',
+        answer: 'Bicarbonate neutralises acidic gastric chyme in the duodenum, and pancreatic enzymes/zymogens (amylase, lipase, trypsinogen, nucleases) break down food macromolecules.',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'Distinguish thecodont and pleurodont teeth.',
+        answer: 'Thecodont teeth are lodged in bony alveolar sockets (mammals, crocodilians). Pleurodont teeth attach along the inner face of the outer jaw wall (many lizards).',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'Write the permanent human dental formula.',
+        answer: '2.1.2.3 / 2.1.2.3 in I–C–P–M order. Two times (8 + 8) gives 32 teeth (including all four third molars).',
+      },
+      {
+        marks: '2M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'What are carnassials?',
+        answer: 'A specialised shearing pair in typical carnivorans comprising the fourth upper premolar (P4) and first lower molar (M1).',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'Explain the digestive roles of liver and pancreas.',
+        answer: 'The liver produces bile (bile salts aid lipid emulsification and mixed micelle formation; a gallbladder stores and concentrates bile when present). The pancreas delivers digestive enzymes/proenzymes (activated via brush-border enteropeptidase) plus bicarbonate to buffer gastric acid into the duodenum, while endocrine islets release insulin/glucagon into blood.',
+      },
+      {
+        marks: '4M',
+        sourceLabel: 'Original Unit V Practice',
+        question: 'Explain three tooth implantation types.',
+        answer: 'Acrodont teeth sit on the jaw crest (many chameleons); pleurodont teeth lie against the inner side of the outer jaw wall (many lizards); thecodont teeth sit inside bony sockets anchored by periodontal ligaments (crocodilians and mammals).',
+      },
+      {
         marks: '4M',
         sourceLabel: 'Exam Practice (Model Answer)',
         question: 'Compare tooth attachment types (Acrodont, Pleurodont, Thecodont) with examples.',
-        answer: 'Acrodont teeth sit fused to the biting edge of the jaw without sockets (e.g., many teleosts, Sphenodon). Pleurodont teeth attach along the inner lingual wall of the jawbone (e.g., Hemidactylus, snakes). Thecodont teeth sit in deep bony alveoli (sockets) anchored by periodontal ligaments (e.g., Crocodylus, mammals).',
+        answer: 'Acrodont teeth sit fused to the biting edge of the jaw without sockets (e.g., many teleosts, Sphenodon, chameleons). Pleurodont teeth attach along the inner lingual wall of the jawbone (e.g., Hemidactylus, snakes). Thecodont teeth sit in deep bony alveoli (sockets) anchored by periodontal ligaments (e.g., Crocodylus, mammals).',
       },
     ],
     advancedNotes:
       'Enamel is ectodermal (ameloblasts), whereas dentine and cementum are neural-crest/ectomesenchymal (odontoblasts), reflecting the ancient placoid-scale origin of vertebrate teeth.',
-    referenceIds: ['u5-r1', 'u3-r1'],
+    referenceIds: ['u5-r1', 'u5-r12', 'u5-r13', 'u5-r14', 'u5-r15', 'u5-r16', 'u5-r17', 'u5-r18', 'u3-r1'],
   },
 
   // ══════════════════════════════════════════════════════════════

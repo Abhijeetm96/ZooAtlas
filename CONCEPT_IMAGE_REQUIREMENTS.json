@@ -1666,6 +1666,74 @@
     "status": "curated-plate-resolved"
   },
   {
+    "conceptId": "u3-c11-mammalian-dentition-formulas",
+    "unitId": "unit-3",
+    "title": "Mammalian Dentition, Dental Formulas & Diet Adaptations",
+    "requiredVisualSubjects": [
+      {
+        "requirementId": "req-u3-c11-mammalian-dentition-formulas-1",
+        "conceptId": "u3-c11-mammalian-dentition-formulas",
+        "anatomicalSubject": "Mammalian Dentition, Dental Formulas & Diet Adaptations",
+        "requiredTaxon": "unit-3",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-mammal-dentition",
+          "diag-tooth-ls"
+        ],
+        "resolvedFigureIds": [
+          "diag-mammal-dentition",
+          "diag-tooth-ls"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
+    ],
+    "assignedDiagramIds": [
+      "diag-mammal-dentition",
+      "diag-tooth-ls"
+    ],
+    "resolvedDiagramIds": [
+      "diag-mammal-dentition",
+      "diag-tooth-ls"
+    ],
+    "hasCuratedPlate": true,
+    "hasLegacySchematic": true,
+    "status": "curated-plate-resolved"
+  },
+  {
+    "conceptId": "u3-c12-vertebrate-order-atlas",
+    "unitId": "unit-3",
+    "title": "Vertebrate Order Atlas (Fishes, Lissamphibia, Reptilia, IOC Birds & MDD Mammals)",
+    "requiredVisualSubjects": [
+      {
+        "requirementId": "req-u3-c12-vertebrate-order-atlas-1",
+        "conceptId": "u3-c12-vertebrate-order-atlas",
+        "anatomicalSubject": "Vertebrate Order Atlas (Fishes, Lissamphibia, Reptilia, IOC Birds & MDD Mammals)",
+        "requiredTaxon": "unit-3",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-archaeopteryx-fossil",
+          "diag-fish-scales"
+        ],
+        "resolvedFigureIds": [
+          "diag-archaeopteryx-fossil",
+          "diag-fish-scales"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
+    ],
+    "assignedDiagramIds": [
+      "diag-archaeopteryx-fossil",
+      "diag-fish-scales"
+    ],
+    "resolvedDiagramIds": [
+      "diag-archaeopteryx-fossil",
+      "diag-fish-scales"
+    ],
+    "hasCuratedPlate": true,
+    "hasLegacySchematic": false,
+    "status": "curated-plate-resolved"
+  },
+  {
     "conceptId": "u4-c01-integument-structure",
     "unitId": "unit-4",
     "title": "Comparative Vertebrate Integument (Epidermis & Dermis)",
@@ -1848,6 +1916,70 @@
     "hasCuratedPlate": false,
     "hasLegacySchematic": true,
     "status": "legacy-schematic-resolved"
+  },
+  {
+    "conceptId": "u4-c07-feathers-hair-digits-horns",
+    "unitId": "unit-4",
+    "title": "Feathers, Pilosebaceous Hair, Digit Tips & Head Appendages",
+    "requiredVisualSubjects": [
+      {
+        "requirementId": "req-u4-c07-feathers-hair-digits-horns-1",
+        "conceptId": "u4-c07-feathers-hair-digits-horns",
+        "anatomicalSubject": "Feathers, Pilosebaceous Hair, Digit Tips & Head Appendages",
+        "requiredTaxon": "unit-4",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-feather",
+          "diag-mammalian-skin"
+        ],
+        "resolvedFigureIds": [
+          "diag-feather",
+          "diag-mammalian-skin"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
+    ],
+    "assignedDiagramIds": [
+      "diag-feather",
+      "diag-mammalian-skin"
+    ],
+    "resolvedDiagramIds": [
+      "diag-feather",
+      "diag-mammalian-skin"
+    ],
+    "hasCuratedPlate": false,
+    "hasLegacySchematic": true,
+    "status": "legacy-schematic-resolved"
+  },
+  {
+    "conceptId": "u4-c08-girdles-limbs-tetrapod-plan",
+    "unitId": "unit-4",
+    "title": "Vertebral Centra, Girdles & Tetrapod Limb Homology (One–Two–Many)",
+    "requiredVisualSubjects": [
+      {
+        "requirementId": "req-u4-c08-girdles-limbs-tetrapod-plan-1",
+        "conceptId": "u4-c08-girdles-limbs-tetrapod-plan",
+        "anatomicalSubject": "Vertebral Centra, Girdles & Tetrapod Limb Homology (One–Two–Many)",
+        "requiredTaxon": "unit-4",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-comparative-skeleton-1936"
+        ],
+        "resolvedFigureIds": [
+          "diag-comparative-skeleton-1936"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
+    ],
+    "assignedDiagramIds": [
+      "diag-comparative-skeleton-1936"
+    ],
+    "resolvedDiagramIds": [
+      "diag-comparative-skeleton-1936"
+    ],
+    "hasCuratedPlate": true,
+    "hasLegacySchematic": false,
+    "status": "curated-plate-resolved"
   },
   {
     "conceptId": "u5-c01-buccal-oesophagus",
@@ -2043,6 +2175,70 @@
     ],
     "hasCuratedPlate": true,
     "hasLegacySchematic": true,
+    "status": "curated-plate-resolved"
+  },
+  {
+    "conceptId": "u5-c06-gut-wall-embryology-absorption",
+    "unitId": "unit-5",
+    "title": "Gut Wall Layers, Embryonic Regions & Villus Transport Routes",
+    "requiredVisualSubjects": [
+      {
+        "requirementId": "req-u5-c06-gut-wall-embryology-absorption-1",
+        "conceptId": "u5-c06-gut-wall-embryology-absorption",
+        "anatomicalSubject": "Gut Wall Layers, Embryonic Regions & Villus Transport Routes",
+        "requiredTaxon": "unit-5",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-intestinal-villi",
+          "diag-spiral-valve"
+        ],
+        "resolvedFigureIds": [
+          "diag-intestinal-villi",
+          "diag-spiral-valve"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
+    ],
+    "assignedDiagramIds": [
+      "diag-intestinal-villi",
+      "diag-spiral-valve"
+    ],
+    "resolvedDiagramIds": [
+      "diag-intestinal-villi",
+      "diag-spiral-valve"
+    ],
+    "hasCuratedPlate": true,
+    "hasLegacySchematic": true,
+    "status": "curated-plate-resolved"
+  },
+  {
+    "conceptId": "u5-c07-pancreas-zymogens-hormones",
+    "unitId": "unit-5",
+    "title": "Biliary System, Pancreatic Zymogen Activation & Gut Hormones",
+    "requiredVisualSubjects": [
+      {
+        "requirementId": "req-u5-c07-pancreas-zymogens-hormones-1",
+        "conceptId": "u5-c07-pancreas-zymogens-hormones",
+        "anatomicalSubject": "Biliary System, Pancreatic Zymogen Activation & Gut Hormones",
+        "requiredTaxon": "unit-5",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-liver-gallbladder"
+        ],
+        "resolvedFigureIds": [
+          "diag-liver-gallbladder"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
+    ],
+    "assignedDiagramIds": [
+      "diag-liver-gallbladder"
+    ],
+    "resolvedDiagramIds": [
+      "diag-liver-gallbladder"
+    ],
+    "hasCuratedPlate": true,
+    "hasLegacySchematic": false,
     "status": "curated-plate-resolved"
   },
   {

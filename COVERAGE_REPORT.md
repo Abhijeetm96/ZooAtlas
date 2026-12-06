@@ -6,14 +6,14 @@ Generated directly from live repository datasets via `node scripts/validateData.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Unit 1 | 24 | 5 | 1 | 13 | 6 | 4 | 4 | 3 | 2 | 17 |
 | Unit 2 | 20 | 5 | 1 | 9 | 5 | 4 | 2 | 2 | 2 | 14 |
-| Unit 3 | 10 | 5 | 1 | 4 | 5 | 4 | 0 | 5 | 0 | 5 |
-| Unit 4 | 6 | 4 | 1 | 1 | 5 | 3 | 0 | 2 | 0 | 2 |
-| Unit 5 | 5 | 4 | 1 | 1 | 5 | 3 | 0 | 2 | 0 | 2 |
+| Unit 3 | 12 | 5 | 1 | 7 | 8 | 4 | 7 | 10 | 2 | 21 |
+| Unit 4 | 8 | 4 | 1 | 6 | 6 | 3 | 7 | 6 | 1 | 16 |
+| Unit 5 | 7 | 4 | 1 | 5 | 6 | 3 | 8 | 6 | 1 | 18 |
 | Unit 6 | 5 | 3 | 1 | 2 | 4 | 3 | 0 | 2 | 0 | 2 |
 | Unit 7 | 6 | 3 | 1 | 2 | 5 | 3 | 0 | 2 | 0 | 2 |
 | Unit 8 | 5 | 2 | 1 | 3 | 5 | 3 | 0 | 1 | 1 | 2 |
 
-**Totals:** 81 normalized concepts · 61 audited figures · 35 glossary entries · 46 scientific references · **0 validation errors**.
+**Totals:** 87 normalized concepts · 61 audited figures · 47 glossary entries · 92 scientific references · **0 validation errors**.
 
 ## Remaining Honest Scope Notes
 - Unit I (24 concepts) and Unit II (20 concepts) map 1:1 to all 44 illustrated concepts across the supplied 102 pages of study guides.

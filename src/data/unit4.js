@@ -19,13 +19,13 @@ export const unit4 = {
           title: 'General Plan & Functions of Vertebrate Skin',
           points: [
             {
-              text: '**Epidermis (Ectodermal):** Stratified epithelium; inner **stratum germinativum (Malpighian layer)** actively divides; outer **stratum corneum** (keratinized dead cells, thick in terrestrial tetrapods).',
+              text: '**E–D–H Layer Plan (Outside In):** **Epidermis** (ectodermal stratified epithelium; **avascular**, nourished by diffusion from dermis; mammalian reference strata: basal, spinous, granular, cornified + lucid in thick human skin) → **Basement interface** → **Dermis** (mesodermal connective tissue with papillary/reticular layers, blood vessels, sensory nerves, **chromatophores**) → **Hypodermis** (subcutaneous loose/adipose tissue below skin proper for cushioning & insulation).',
             },
             {
-              text: '**Dermis (Mesodermal):** Thick connective tissue containing collagen/elastic fibres, blood vessels, nerves, **chromatophores** (pigment cells), smooth muscles, and fat.',
+              text: '**Origin vs. Adult Position Rule:** Distinguish developmental origin from adult position—e.g., an epithelial hair follicle or amphibian mucous gland sinking deep into the dermis is still an **epidermal derivative**, whereas an **osteoderm** forms within the dermis.',
             },
             {
-              text: '**Functions:** Mechanical protection, **osmoregulation & waterproofing**, **thermoregulation** (sweat glands, hair, feathers), **cutaneous respiration** (Amphibia), and **sensory reception**.',
+              text: '**5 Core Functions (Guard, Sense, Exchange, Regulate, Signal):** **Barrier** (mucus in aquatics; cornified lipids/scales/hair/feathers in amniotes), **Sensation** (cutaneous receptors & fish lateral-line **neuromasts**), **Gas exchange** (moist thin vascular **cutaneous respiration** in amphibians), **Thermoregulation** (air-trapping hair/feathers, **vasodilation**/vasoconstriction, **evaporative cooling** via sweat), and **Signalling/Vitamin D** (**chromatophores**, defensive secretions).',
             },
           ],
         },
@@ -34,26 +34,28 @@ export const unit4 = {
           title: 'Epidermal Derivatives (Keratinized Structures & Glands)',
           points: [
             {
-              text: '**1. Epidermal Glands:** Unicellular **mucous glands** (fishes/amphibians); multicellular **poison/parotoid glands** (*Bufo*), **uropygial/preen gland** (birds, at tail base); **mammalian glands** — **sebaceous** (oil), **sudoriferous** (sweat), **mammary** (modified sweat/apocrine), **scent**.',
+              text: '**1. Skin Glands & Secretions (Exocrine, Epithelial):** Unicellular epidermal mucus cells (fishes); multicellular **mucous & granular (poison) glands** in dermis with surface ducts (amphibians); **uropygial (preen) gland** at tail base (birds); **sebaceous glands** (**holocrine** sebum into hair follicles), **eccrine sweat glands** (open directly onto skin for evaporative cooling) vs. **apocrine sweat glands** (open to follicles), and **mammary glands** (present in monotremes too, though lacking true nipples).',
             },
             {
-              text: '**2. Epidermal Scales & Scutes:** Cornified **stratum corneum** thickenings in **Reptiles** (shed by ecdysis in snakes/lizards; scutes on turtle carapace & crocodile), **Birds** (on tarsometatarsus/feet), and **Mammals** (pangolin *Manis*, rat tail).',
+              text: '**2. Epidermal Scales & Scutes:** Cornified **stratum corneum** thickenings in **Reptiles** (renewed by **ecdysis**; scutes on turtle carapace & crocodile; may coexist with deeper dermal osteoderms), **Birds** (on feet/lower legs), and **Mammals** (pangolin, rat tail).',
             },
             {
-              text: '**3. Feathers (Aves):** Modified reptilian epidermal scales made of **β-keratin**; types: **Contour/Quill feathers** (flight), **Down feathers (Plumulae)** (insulation), **Filoplumes** (sensory).',
+              text: '**3. Feathers (Aves):** Branching follicular β-keratin appendages: basal hollow **calamus** → central **rachis** → **barbs** → **barbules** + **hooklets** forming an interlocking **pennaceous vane** (contour feathers, wing **remiges**, tail **rectrices**). Loose **plumulaceous down** traps still air; **semiplumes**, sensory **filoplumes**, and **bristles**; replaced by **moult**.',
             },
             {
-              text: '**4. Hair (Mammalia):** Characteristic **α-keratin** filaments growing from epidermal **hair follicles** with **arrector pili** muscle.',
+              text: '**4. Hair & Pilosebaceous Unit (Mammalia):** Epidermal **follicle** + **sebaceous gland** + smooth **arrector pili** muscle. Dividing epithelial **matrix** in the basal **bulb** (nourished/signalled by vascular **dermal papilla**) builds the avascular shaft (**cuticle → cortex → medulla**). Types: **underfur**, **guard hairs**, tactile **vibrissae**, protective **spines**.',
             },
             {
-              text: '**5. Claws, Nails & Hooves:** Digital tips — **Claws** (reptiles, birds, carnivores: dorsal unguis + ventral subunguis); **Nails** (primates: flat unguis, reduced subunguis); **Hooves** (ungulates: thick cylindrical unguis).',
+              text: '**5. Claws, Nails, Hooves & Beaks:** Terminal epidermal cornifications overlying the **terminal (distal) phalanx**: **Claws** (curved dorsal **unguis** + softer ventral **subunguis**), **Nails** (flat dorsal plate from **nail matrix**, primates), **Hooves** (thick **hoof wall**; horse 1 weight-bearing digit vs. cattle 2 digits), and avian **rhamphotheca** (keratin sheath over skeletal bill).',
             },
             {
-              text: '**6. Horns vs. Antlers:**',
+              text: '**6. Horns, Antlers & Ossicones:**',
               subpoints: [
-                '**True Hollow Horns** (Cattle, Sheep, Goat): **Epidermal keratin sheath** over a permanent **dermal bone core**; unbranched, never shed.',
-                '**Antlers** (Deer, Stag): **Purely dermal bone** covered temporarily by vascular **velvet**; branched, **shed annually**, usually in males only.',
-                '**Rhino Horn:** Agglutinated **epidermal keratin fibres** (no bony core).',
+                '**Bovid True Horns** (Cattle, Goat): Permanent unbranched **keratin sheath** over a persistent **bony core**.',
+                '**Cervid Antlers** (Deer, Stag): Solid **bone** growing from a permanent **pedicle** beneath vascular **velvet**; velvet sheds and mature branched antler is **cast annually**.',
+                '**Pronghorn:** Persistent bony core with a **forked keratin sheath shed seasonally**.',
+                '**Rhinoceros Horn:** Agglutinated **keratinised material** on nasal region **without a projecting bony core**.',
+                '**Giraffid Ossicones** (Giraffe, Okapi): **Skin-covered ossified projections** that remain beneath skin and fuse to skull.',
               ],
             },
           ],
@@ -63,7 +65,7 @@ export const unit4 = {
           title: 'Dermal Derivatives (Mesodermal Bony Structures)',
           points: [
             {
-              text: '**Fish Scales (Dermal):** **Placoid** (Chondrichthyes — dentine + vitrodentine enamel, homologous to vertebrate teeth), **Cosmoid** (extinct/coelacanth), **Ganoid** (*Acipenser*), **Cycloid** (smooth edge, *Labeo*), **Ctenoid** (comb-like posterior edge, *Anabas*).',
+              text: '**Fish Scales (Dermal & Epithelial-Mesenchymal):** **Placoid denticles** (sharks — **basal plate**, **dentine**, **pulp cavity**, **enameloid cap**), **Ganoid** (gars/bichirs — rhomboid **ganoine** tiles), **Cosmoid** (fossil lobe-fins — **cosmine** dentine-like complex), and **Elasmoid** thin overlapping discs (**Cycloid** with smooth posterior margin vs. **Ctenoid** with comb-like **ctenii**; **focus** = original growth centre). Note: Fish dermal scales are NOT homologous to reptilian epidermal scales.',
             },
             {
               text: '**Dermal Plates / Osteoderms:** Bony plates beneath epidermal scutes in **Crocodiles**, **Turtles** (carapace/plastron), **Armadillo** (*Dasypus*), and **Caecilians** (*Ichthyophis*).',
@@ -84,23 +86,20 @@ export const unit4 = {
           title: 'Axial & Appendicular Skeleton Overview',
           points: [
             {
-              text: '**1. Skull (3 Components):** **Neurocranium** (chondrocranium/braincase), **Dermatocranium** (dermal roofing bones), and **Splanchnocranium** (visceral arches).',
+              text: '**1. Skeletal Divisions & Ossification:** **Endoskeleton** (cartilage/bone) vs. **Dermal skeleton** (osteoderms, fish scales, dermal skull/girdle bones); **Endochondral ossification** (replaces cartilage model) vs. **Intramembranous ossification** (forms directly in mesenchyme). **Axial** (skull, vertebral column, ribs, sternum) vs. **Appendicular** (girdles & paired appendages). **Skull (3 Components):** **Neurocranium/Chondrocranium** (braincase + olfactory/optic/**otic capsules**), **Splanchnocranium** (visceral arches: palatoquadrate & Meckel’s cartilage), and **Dermatocranium** (dermal roofing/facial bones + **dentary**). **Occipital Condyles:** **Monocondylic** (Reptilia & Aves) vs. **Dicondylic** (Amphibia & Mammalia).',
+            },
+            {
+              text: '**2. Vertebral Column (Centrum, Neural Arch/Canal, Haemal Arch, Zygapophysis):**',
               subpoints: [
-                '**Occipital Condyles:** **Monocondylic** (1 median condyle — **Reptilia & Aves**, allows wide head rotation) vs. **Dicondylic** (2 condyles — **Amphibia & Mammalia**, allows nodding).',
+                '**Amphicoelous:** Concave at both ends (many **Fishes**, caecilians, *Sphenodon*).',
+                '**Procoelous:** Concave anteriorly, convex posteriorly (many **Anurans** & reptiles).',
+                '**Opisthocoelous:** Convex anteriorly, concave posteriorly (urodeles).',
+                '**Heterocoelous:** Saddle-shaped articular faces (**Bird cervical vertebrae**).',
+                '**Acoelous / Amphiplatyan:** Approximately flat faces with intervertebral discs (**Mammals**; thoracic/lumbar trunk regions).',
               ],
             },
             {
-              text: '**2. Vertebral Column (Centra Types):**',
-              subpoints: [
-                '**Amphicoelous:** Concave on both faces (most **Fishes**, caecilians, *Sphenodon*).',
-                '**Procoelous:** Concave anteriorly, convex posteriorly (**Anura** like *Rana*, most **Reptiles**).',
-                '**Opisthocoelous:** Convex anteriorly, concave posteriorly (**Urodeles**, neck of ungulates).',
-                '**Heterocoelous (Saddle-shaped):** Characteristic of **Bird cervical vertebrae** (extreme neck flexibility).',
-                '**Acoelous / Amphiplatyan:** Flat faces with intervertebral discs (**Mammals**; **7 cervical vertebrae** in nearly all mammals from mouse to giraffe!).',
-              ],
-            },
-            {
-              text: '**3. Ribs, Sternum & Appendicular Girdles:** Sternum is **absent in fishes & snakes**; **keeled (carina)** in flying birds; **6-piece** in mammals. **Pectoral girdle** (coracoid + scapula + clavicle; **furcula** in birds) & **Pelvic girdle** (ilium, ischium, pubis; open **pubic symphysis** in birds for egg-laying).',
+              text: '**3. Ribs, Sternum, Girdles & Tetrapod Limbs (`One–two–many`):** Sternum receives ribs (keeled in flying birds). **Pectoral girdle** (scapula, coracoid, clavicle/**furcula**; **glenoid** receives **humerus**; linked to skull in bony fishes, separated in tetrapods) & **Pelvic girdle** (**ilium, ischium, pubis** meet at **acetabulum** receiving **femur**; ilium anchors to **sacrum**; reduced pelvis in whales). **Tetrapod limb homology:** **Stylopod** (1 bone: humerus/femur) → **Zeugopod** (2 bones: radius–ulna / tibia–fibula) → **Autopod** (carpals/tarsals, **metapodials**, **phalanges**) — homologous across bat wing, whale flipper, and mammalian foreleg (bird vs. bat flight surfaces evolved separately).',
             },
           ],
         },
@@ -113,22 +112,19 @@ export const unit4 = {
               text: '**Definition:** Mode of attachment of the **upper jaw** (palatoquadrate) and **lower jaw** (Meckel’s cartilage) to the **cranium (skull)**.',
             },
             {
-              text: '**1. Autodiastylic:** Primitive embryonic/acanthodian condition; upper jaw attached to cranium by anterior & posterior ligaments; **hyoid arch free** (does not support jaws).',
+              text: '**1. Autodiastylic:** Classical reconstruction with two cranial attachments and a free hyoid arch (no suspending hyoid brace).',
             },
             {
-              text: '**2. Amphistylic:** Upper jaw attached to cranium **directly** by ligaments AND supported posteriorly by **hyomandibula** (double suspension — e.g., primitive sharks *Heptanchus*, *Hexanchus*).',
+              text: '**2. Amphistylic:** Direct upper-jaw contact with cranium works together with **hyomandibular** support (e.g., hexanchiform sharks).',
             },
             {
-              text: '**3. Hyostylic:** Upper jaw has **no direct fusion** with cranium; suspended **solely via hyomandibula** (gives wide gape — e.g., most **Elasmobranchs** like *Scoliodon*, and **Teleosts**).',
+              text: '**3. Hyostylic:** **Hyomandibula** (Arch 2) is a principal brace while direct cranial ties are loose/reduced (many sharks & modified bony-fish suspensoria).',
             },
             {
-              text: '**4. Autostylic:** Upper jaw (**quadrate**) fuses **directly** with cranium; **hyomandibula** is freed from jaw support and transforms into **columella auris (stapes)** for hearing! Seen in **Dipnoi, Amphibia, Reptilia, Aves**.',
-              subpoints: [
-                'Subtypes: **Monimostylic** (quadrate immovable — *Sphenodon*, turtles, crocodiles) vs. **Streptostylic** (quadrate movable — snakes, lizards, birds).',
-              ],
+              text: '**4. Holostyly (Chimaeras) & Metautostyly (Non-mammalian Tetrapods):** **Holostyly:** upper jaw fused to cranium, hyomandibula does not suspend (*Chimaera*). Broad **autostyly** (direct cranial support; **metautostyly** in amphibians, reptiles, birds) uses a **quadrate–articular** primary jaw joint (**monimostylic** vs. **streptostylic** movable quadrate); hyomandibula becomes **columella** (middle ear).',
             },
             {
-              text: '**5. Craniostylic:** Characteristic of **Mammals**! Lower jaw is formed solely by **dentary bone** articulating directly with **squamosal** of cranium; **quadrate → incus** and **articular → malleus** enter the middle ear.',
+              text: '**5. Craniostyly (Mammals):** Secondary jaw joint between **dentary** and **squamosal** (squamous temporal region); first-arch **quadrate → incus**, **articular → malleus**, and second-arch **hyomandibula → stapes** (`Q → I; A → M; H → S`).',
             },
           ],
         },
@@ -138,31 +134,17 @@ export const unit4 = {
           tag: 'Long Answer - 15M',
           points: [
             {
-              text: '**Ancestral Plan (7 Pairs):** Cartilaginous rings supporting pharynx between gill slits: **Arch I (Mandibular)**, **Arch II (Hyoid)**, and **Arches III–VII (Branchial arches 1–5)**.',
+              text: '**Ancestral Shark Plan (`M–H–B`, 7 Pairs) & Arch vs. Slit/Pouch:** Typical five-gilled shark has **Arch 1 (Mandibular)**, **Arch 2 (Hyoid)**, and **5 Branchial pairs (Arches 3–7)**. **P–E–C–H–B** dorsal-to-ventral branchial segments: **pharyngobranchial → epibranchial → ceratobranchial → hypobranchial → median basibranchial**. Distinguish **arch** (supporting tissue) from **pharyngeal pouch** (internal endoderm-lined recess) and **pharyngeal cleft** (external ectoderm-lined groove).',
             },
             {
-              text: '**Arch I (Mandibular Arch):**',
-              subpoints: [
-                '**Fishes:** Upper **Palatoquadrate** + Lower **Meckel’s cartilage** (form functional jaws).',
-                '**Amphibia/Reptilia/Aves:** Posterior palatoquadrate → **Quadrate**; posterior Meckel’s → **Articular** (jaw joint).',
-                '**Mammals:** **Quadrate → Incus** (middle ear); **Articular → Malleus** (middle ear); **Alisphenoid** from epipterygoid.',
-              ],
+              text: '**Arch 1 (Mandibular Arch):** **Fishes:** dorsal **palatoquadrate** + ventral **Meckel’s cartilage**. **Non-mammalian tetrapods:** **quadrate** + **articular**. **Human/Mammalian reference:** contributes **malleus** and **incus** (much of mandible ossifies intramembranously *beside* rather than replacing Meckel’s cartilage).',
             },
             {
               id: 'u4-arch2',
-              text: '**Arch II (Hyoid Arch):**',
-              subpoints: [
-                '**Fishes:** **Hyomandibula** (suspends jaws in hyostylic fishes) + **Ceratohyal & Basihyal** (support tongue/gill floor).',
-                '**Amphibia/Reptilia/Aves:** **Hyomandibula → Columella auris** (single ear ossicle); rest forms **hyoid apparatus**.',
-                '**Mammals:** **Hyomandibula → Stapes** (middle ear); **Styloid process**, **anterior hyoid horns**.',
-              ],
+              text: '**Arch 2 (Hyoid Arch — Reichert’s Cartilage):** **Fishes:** dorsal **hyomandibula** + ventral **ceratohyal**. **Non-mammalian tetrapods:** **columella**. **Human reference:** **stapes**, **styloid process**, **stylohyoid ligament**, **lesser horn & upper body of hyoid**.',
             },
             {
-              text: '**Arches III–VII (Branchial Arches 1–5):**',
-              subpoints: [
-                '**Fishes:** Support gills (pharyngo-, epi-, cerato-, hypo-, basibranchials).',
-                '**Tetrapods:** Contribute to **hyoid apparatus** (Arch III) and **laryngeal cartilages** — **Thyroid cartilage** (Arches IV–V) & **Cricoid/Arytenoid cartilages** (Arches VI–VII).',
-              ],
+              text: '**Arches 3–6 (Human Reference Scheme):** **Arch 3** → **greater horn & lower body of hyoid**. **Arches 4 & 6** → **laryngeal cartilages** (with muscular & vagal associations). **Arch 5** → absent or rudimentary in standard human embryological numbering.',
             },
           ],
         },
@@ -543,37 +525,55 @@ export const unit4 = {
         { key: 'C', value: '**Craniostylic** (Mammalia — dentary-squamosal)' },
       ],
     },
+    {
+      id: 'mn-u4-study-guide',
+      title: 'Unit IV Study-Guide Memory Shortcuts',
+      trick: '**E–D–H** (Skin) · **One–two–many** (Limbs) · **P–E–C–H–B** (Gill arch) · **Q→I, A→M, H→S** (Ear)',
+      explanation: 'Rapid recall cues from the Unit IV Illustrated Study Guide:',
+      breakdown: [
+        { key: 'E–D–H', value: '**E**pidermis covers (avascular), **D**ermis supports (vessels), **H**ypodermis cushions' },
+        { key: 'One–two–many', value: '**Stylopod** (1: humerus/femur) → **Zeugopod** (2: radius-ulna/tibia-fibula) → **Autopod** (many)' },
+        { key: 'P–E–C–H–B', value: '**P**haryngo-, **E**pi-, **C**erato-, **H**ypo-, **B**asibranchial (top to midline)' },
+        { key: 'Human Arches', value: '**1** jaw + malleus/incus; **2** stapes + lesser horn hyoid; **3** greater horn; **4 & 6** larynx' },
+      ],
+    },
   ],
   flashcards: [
     {
       id: 'u4-fc1',
       tag: 'Integument',
-      question: 'How do true hollow horns (cattle) differ from antlers (deer)?',
-      answer: '**True horns** have an **epidermal keratin sheath** over a permanent dermal bone core and are **never shed**. **Antlers** are **purely dermal bone**, branched, covered temporarily by velvet, and **shed annually**.',
+      question: 'How do true hollow horns (cattle), antlers (deer), pronghorns, and giraffid ossicones differ?',
+      answer: '**Bovid horns** keep a bony core + keratin sheath. **Deer antlers** cast solid bone annually after velvet sheds. **Pronghorns** keep the bony core and shed the forked keratin sheath. **Ossicones** stay skin-covered bone.',
     },
     {
       id: 'u4-fc2',
       tag: 'Scales',
-      question: 'Which fish scale is purely mesodermal/ectomesodermal and homologous to vertebrate teeth?',
-      answer: '**Placoid scale** of Chondrichthyes (composed of dentine pulp cavity capped by vitrodentine enamel).',
+      question: 'How do you distinguish cycloid and ctenoid scales at a glance?',
+      answer: 'Check the exposed posterior edge: **cycloid** has a smooth margin, whereas **ctenoid** has comb-like **ctenii**.',
     },
     {
       id: 'u4-fc3',
       tag: 'Jaw Suspensorium',
       question: 'Which type of jaw suspensorium is found in Mammals, and which bones form the jaw joint?',
-      answer: '**Craniostylic** suspensorium; the **dentary** (lower jaw) articulates directly with the **squamosal** (temporal bone of cranium).',
+      answer: '**Craniostylic** suspensorium; the **dentary** (lower jaw) articulates directly with the **squamosal** (squamous temporal bone of cranium).',
     },
     {
       id: 'u4-fc4',
       tag: 'Visceral Arches',
-      question: 'Which visceral arches give rise to the Thyroid and Cricoid cartilages of the mammalian larynx?',
-      answer: 'Arches **IV & V** form the **Thyroid cartilage**; Arches **VI & VII** form the **Cricoid and Arytenoid cartilages**.',
+      question: 'Which arches contribute the lesser and greater horns of the human hyoid, and which form the larynx?',
+      answer: '**Arch 2** (Reichert’s cartilage) contributes the **lesser horn** & upper body; **Arch 3** contributes the **greater horn** & lower body; **Arches 4 & 6** form the **laryngeal cartilages**.',
     },
     {
       id: 'u4-fc5',
       tag: 'Glands',
-      question: 'What is the only cutaneous gland present in birds, and where is it located?',
-      answer: 'The **Uropygial (Preen) gland**, located dorsally at the **base of the tail** (secretes oil for waterproofing feathers).',
+      question: 'Why can an amphibian mucous gland or mammalian hair follicle in the dermis still be an epidermal derivative?',
+      answer: 'Because it develops from **surface epidermis growing down** into the dermis—developmental origin is distinct from adult position.',
+    },
+    {
+      id: 'u4-fc6',
+      tag: 'Skeleton',
+      question: 'Which three bones form the tetrapod acetabulum, and which bone meets the glenoid?',
+      answer: '**Ilium, ischium, and pubis** meet at the **acetabulum** (receiving the femur); the **glenoid** receives the **humerus**.',
     },
   ],
 };

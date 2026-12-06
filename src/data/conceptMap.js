@@ -316,21 +316,27 @@ export const CONCEPT_OVERRIDES = {
   'u3-c08-snake-biting-mechanism': { diagrams: ['diag-snake-fangs', 'diag-snake-skull'], walkthroughs: ['wt-snake-bite'] },
   'u3-c09-neoteny-paedogenesis': { diagrams: ['diag-axolotl', 'diag-axolotl-dev'], sims: ['sim-axolotl'], flashcardIds: ['u3-fc2'], quizIds: ['u3-q3'] },
   'u3-c10-bird-migration-dentition': { diagrams: ['diag-bird-migration-flyways', 'diag-bird-migration'], flashcardIds: ['u3-fc5'] },
+  'u3-c11-mammalian-dentition-formulas': { diagrams: ['diag-mammal-dentition', 'diag-tooth-ls'], dentalExplorer: true, flashcardIds: ['u3-fc4', 'u3-fc6'] },
+  'u3-c12-vertebrate-order-atlas': { diagrams: ['diag-archaeopteryx-fossil', 'diag-fish-scales'], mnemonics: ['mn-u3-study-guide'], flashcardIds: ['u3-fc7'] },
 
-  // Unit 4 (6 concepts)
+  // Unit 4 (8 concepts)
   'u4-c01-integument-structure': { diagrams: ['diag-mammalian-skin'], flashcardIds: ['u4-fc1'] },
   'u4-c02-epidermal-derivatives': { diagrams: ['diag-feather'], tables: ['u4-comp-integument'], quizIds: ['u4-q1'] },
   'u4-c03-dermal-derivatives': { diagrams: ['diag-fish-scales', 'diag-fish-scales-1905'], flashcardIds: ['u4-fc2'] },
   'u4-c04-axial-appendicular-skeleton': { diagrams: ['diag-comparative-skeleton-1936'], tables: ['u4-comp-jaw-susp'] },
   'u4-c05-jaw-suspensorium': { diagrams: ['diag-autodiastyly'], sims: ['sim-jaw-ear'], tables: ['u4-comp-jaw-susp'], mnemonics: ['mn-u4-jaw'], flashcardIds: ['u4-fc3'], quizIds: ['u4-q2'] },
   'u4-c06-visceral-arches-ear-ossicles': { diagrams: ['diag-visceral-arches'], mnemonics: ['mn-u4-ear'], flashcardIds: ['u4-fc4', 'u4-fc5'], quizIds: ['u4-q3'] },
+  'u4-c07-feathers-hair-digits-horns': { diagrams: ['diag-feather', 'diag-mammalian-skin'], mnemonics: ['mn-u4-study-guide'], flashcardIds: ['u4-fc1', 'u4-fc5'] },
+  'u4-c08-girdles-limbs-tetrapod-plan': { diagrams: ['diag-comparative-skeleton-1936'], mnemonics: ['mn-u4-study-guide'], flashcardIds: ['u4-fc6'] },
 
-  // Unit 5 (5 concepts)
+  // Unit 5 (7 concepts)
   'u5-c01-buccal-oesophagus': { diagrams: ['diag-tooth-ls'], mnemonics: ['mn-u5-bird'] },
   'u5-c02-stomach-ruminant': { diagrams: ['diag-ruminant-mammal-stomachs', 'diag-bird-ruminant'], sims: ['sim-ruminant-gut'], walkthroughs: ['wt-ruminant-cud'], mnemonics: ['mn-u5-ruminant', 'mn-u5-bird'], flashcardIds: ['u5-fc1', 'u5-fc2'], quizIds: ['u5-q1'] },
   'u5-c03-intestine-spiral-valve-cloaca': { diagrams: ['diag-intestinal-villi', 'diag-spiral-valve'], tables: ['u5-comp-digestive'], flashcardIds: ['u5-fc3'], quizIds: ['u5-q2'] },
   'u5-c04-digestive-glands': { diagrams: ['diag-liver-gallbladder'], tables: ['u5-comp-digestive'] },
   'u5-c05-comparative-dentition': { diagrams: ['diag-mammal-dentition', 'diag-tooth-attach', 'diag-tooth-ls'], flashcardIds: ['u5-fc4', 'u5-fc5'], quizIds: ['u5-q3'] },
+  'u5-c06-gut-wall-embryology-absorption': { diagrams: ['diag-intestinal-villi', 'diag-spiral-valve'], mnemonics: ['mn-u5-study-guide'], flashcardIds: ['u5-fc6'] },
+  'u5-c07-pancreas-zymogens-hormones': { diagrams: ['diag-liver-gallbladder'], mnemonics: ['mn-u5-study-guide'], flashcardIds: ['u5-fc4'] },
 
   // Unit 6 (5 concepts)
   'u6-c01-cutaneous-respiration': { diagrams: [], tables: ['u6-comp-resp-table'] },

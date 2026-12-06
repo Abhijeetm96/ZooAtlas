@@ -1,9 +1,9 @@
 # ZooAtlas V11 — Automated Image Resolver Test Report
 
-Executed `resolveConceptResources()` across all **81** normalized concepts.
+Executed `resolveConceptResources()` across all **87** normalized concepts.
 
-- **Resolver passes:** 81 / 81
-- **Cross-unit legacy diagrams resolved via GLOBAL_DIAGRAMS_BY_ID:** 2 concepts
+- **Resolver passes:** 87 / 87
+- **Cross-unit legacy diagrams resolved via GLOBAL_DIAGRAMS_BY_ID:** 3 concepts
 - **Unresolved diagram references:** 0
 
 | Unit | Concept ID | Expected IDs | Resolved IDs | Cross-Unit | Status |
@@ -62,17 +62,23 @@ Executed `resolveConceptResources()` across all **81** normalized concepts.
 | unit-3 | `u3-c08-snake-biting-mechanism` | diag-snake-fangs, diag-snake-skull | diag-snake-fangs, diag-snake-skull | — | PASS |
 | unit-3 | `u3-c09-neoteny-paedogenesis` | diag-axolotl, diag-axolotl-dev | diag-axolotl, diag-axolotl-dev | — | PASS |
 | unit-3 | `u3-c10-bird-migration-dentition` | diag-bird-migration-flyways, diag-bird-migration | diag-bird-migration-flyways, diag-bird-migration | — | PASS |
+| unit-3 | `u3-c11-mammalian-dentition-formulas` | diag-mammal-dentition, diag-tooth-ls | diag-mammal-dentition, diag-tooth-ls | diag-tooth-ls | PASS |
+| unit-3 | `u3-c12-vertebrate-order-atlas` | diag-archaeopteryx-fossil, diag-fish-scales | diag-archaeopteryx-fossil, diag-fish-scales | — | PASS |
 | unit-4 | `u4-c01-integument-structure` | diag-mammalian-skin | diag-mammalian-skin | — | PASS |
 | unit-4 | `u4-c02-epidermal-derivatives` | diag-feather | diag-feather | — | PASS |
 | unit-4 | `u4-c03-dermal-derivatives` | diag-fish-scales, diag-fish-scales-1905 | diag-fish-scales, diag-fish-scales-1905 | — | PASS |
 | unit-4 | `u4-c04-axial-appendicular-skeleton` | diag-comparative-skeleton-1936 | diag-comparative-skeleton-1936 | — | PASS |
 | unit-4 | `u4-c05-jaw-suspensorium` | diag-autodiastyly | diag-autodiastyly | — | PASS |
 | unit-4 | `u4-c06-visceral-arches-ear-ossicles` | diag-visceral-arches | diag-visceral-arches | — | PASS |
+| unit-4 | `u4-c07-feathers-hair-digits-horns` | diag-feather, diag-mammalian-skin | diag-feather, diag-mammalian-skin | — | PASS |
+| unit-4 | `u4-c08-girdles-limbs-tetrapod-plan` | diag-comparative-skeleton-1936 | diag-comparative-skeleton-1936 | — | PASS |
 | unit-5 | `u5-c01-buccal-oesophagus` | diag-tooth-ls | diag-tooth-ls | — | PASS |
 | unit-5 | `u5-c02-stomach-ruminant` | diag-ruminant-mammal-stomachs, diag-bird-ruminant | diag-ruminant-mammal-stomachs, diag-bird-ruminant | — | PASS |
 | unit-5 | `u5-c03-intestine-spiral-valve-cloaca` | diag-intestinal-villi, diag-spiral-valve | diag-intestinal-villi, diag-spiral-valve | — | PASS |
 | unit-5 | `u5-c04-digestive-glands` | diag-liver-gallbladder | diag-liver-gallbladder | — | PASS |
 | unit-5 | `u5-c05-comparative-dentition` | diag-mammal-dentition, diag-tooth-attach, diag-tooth-ls | diag-mammal-dentition, diag-tooth-attach, diag-tooth-ls | — | PASS |
+| unit-5 | `u5-c06-gut-wall-embryology-absorption` | diag-intestinal-villi, diag-spiral-valve | diag-intestinal-villi, diag-spiral-valve | — | PASS |
+| unit-5 | `u5-c07-pancreas-zymogens-hormones` | diag-liver-gallbladder | diag-liver-gallbladder | — | PASS |
 | unit-6 | `u6-c01-cutaneous-respiration` | — | — | — | PASS |
 | unit-6 | `u6-c02-branchial-countercurrent` | diag-gill-types | diag-gill-types | — | PASS |
 | unit-6 | `u6-c03-pulmonary-amphibia-reptilia-mammalia` | diag-amphibian-lung, diag-mammalian-alveoli | diag-amphibian-lung, diag-mammalian-alveoli | — | PASS |

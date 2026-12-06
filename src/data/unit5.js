@@ -19,19 +19,16 @@ export const unit5 = {
           title: 'Buccal Cavity, Tongue & Pharynx',
           points: [
             {
-              text: '**Pisces:** Non-muscular, non-protrusible **primary tongue** (hyoid fold lacking intrinsic muscles, bearing sensory papillae/teeth); wide **pharynx** perforated by **4–7 pairs of gill slits** (shared respiratory & digestive passage).',
+              text: '**Six Digestive Processes & Gut Route:** `Mouth → Pharynx → Oesophagus → Stomach (where present) → Small intestine → Hindgut → Terminal outlet (anus or cloaca)`. Processes: **Ingestion → Propulsion (peristalsis) → Mechanical & Chemical breakdown → Absorption → Egestion** (distinct from renal **excretion** of metabolic wastes).',
             },
             {
-              text: '**Amphibia:** **Protrusible, bifid, sticky tongue** attached **anteriorly** at the jaw symphysis in frogs/toads (*Rana*, *Bufo*) so its free posterior tip flips outward to catch insects; **internal nares (choanae)** open anteriorly into buccal roof.',
+              text: '**Gut Wall Plan (`Mu–Sub–Mus–Sur` from Lumen Out):** **Mucosa** (luminal epithelium, **lamina propria**, muscularis mucosae) → **Submucosa** (vessels, **submucosal plexus**) → **Muscularis externa** (inner circular + outer longitudinal smooth muscle + **myenteric plexus** between them; oblique layer in stomach) → **Serosa** (mesothelium) or **Adventitia**. **Peristalsis** propels contents; **segmentation** mixes locally.',
             },
             {
-              text: '**Reptilia:** Diverse tongue adaptations — **bifid retractile sensory tongue** in snakes & monitor lizards (transfers scent molecules to **Jacobson’s / vomeronasal organ**); **sticky projectile tongue** in *Chamaeleon*; **immovable fleshy tongue** in crocodiles; **incomplete false palate** starts in turtles/crocodiles.',
+              text: '**Embryonic Gut Regions (Human Reference):** **Endoderm** forms most gut & gland lining; **splanchnic mesoderm** forms muscle/connective tissue/vessels; **neural crest** forms enteric neurons. **Foregut** (oesophagus, stomach, proximal duodenum + **hepatic & pancreatic buds**), **Midgut** (distal duodenum, jejunum, ileum, proximal colon), **Hindgut** (distal colon, upper anal canal).',
             },
             {
-              text: '**Aves:** Toothless **horny beak (rhamphotheca)** adapted to diet (seed-cracking, tearing, probing); **narrow, pointed, cornified tongue** with backward-directed papillae; **palatal folds**; short pharynx without gill slits.',
-            },
-            {
-              text: '**Mammalia:** **Secondary palate** (anterior bony **hard palate** + posterior muscular **soft palate** ending in uvula) **completely separates** nasal passage from buccal cavity, allowing **simultaneous chewing/suckling & breathing**; highly muscular **tongue** with **filiform, fungiform, foliate & circumvallate taste papillae**.',
+              text: '**Comparative Buccopharyngeal & Tongue Specialisations:** **Pisces:** primary non-muscular tongue, pharyngeal gill slits. **Amphibia:** sticky protrusible tongue in frogs; vomerine/maxillary gripping teeth (absent in toads). **Reptilia:** bifid sensory tongue (snakes/lizards → Jacobson’s organ); turtle **rhamphotheca**. **Aves:** keratinous bill, cornified tongue. **Mammalia:** complete **secondary palate** (hard + soft) + muscular tongue with taste papillae.',
             },
           ],
         },
@@ -41,22 +38,21 @@ export const unit5 = {
           tag: 'Long Answer - 15M',
           points: [
             {
-              text: '**Oesophagus:** Short & wide in fishes/amphibians; long & muscular in reptiles/birds/mammals. In **Aves** (grain-eating birds like pigeon), lower oesophagus dilates into a thin-walled **Crop** for **food storage, softening**, and secretion of **pigeon’s milk** (under **prolactin**).',
+              text: '**Simple Glandular Stomach & Agastric Variants:** Regions: **cardiac, fundic/body, pyloric** (pylorus meters **chyme** to duodenum). **Parietal cells** secrete **HCl** + **intrinsic factor**; **chief cells** secrete **pepsinogen** (converted to pepsin); surface mucus & **bicarbonate** protect mucosa. **Agastric fishes:** cyprinids like **rohu** lack a true acid-secreting stomach.',
             },
             {
-              text: '**Bird Stomach (2-Chambered):**',
-              subpoints: [
-                '**1. Proventriculus (Glandular stomach):** Anterior, thick-walled; secretes **HCl & pepsin** (chemical digestion).',
-                '**2. Gizzard / Ventriculus (Muscular stomach):** Posterior, thick-walled with tough **koilin** lining & swallowed **grit/stones**; mechanically **grinds** seeds (replaces teeth!).',
-              ],
+              text: '**Avian Digestive Tract (Chicken Reference):** `Oesophagus → Crop (if present: holds & softens; pigeon’s milk under prolactin) → Proventriculus (glandular acid + protease precursors) → Gizzard / Ventriculus (muscular grinding against tough koilin lining & grit) → Duodenal loop (enclosing pancreas) → Paired caeca → Cloaca`.',
             },
             {
-              text: '**Ruminant Stomach (4-Chambered — Cow, Sheep, Deer):** Adapted for **cellulose fermentation**:',
+              text: '**Mammalian Feeding Strategies (Dog vs. Rabbit vs. Cow):** **Monogastric (Dog/Human):** single stomach chamber, enzymatic small-bowel digestion. **Hindgut Fermenter (Rabbit/Horse):** enlarged **caecum** (and colon) ferments fibre into **short-chain fatty acids (SCFAs)**; rabbits practise **caecotrophy** (re-ingesting soft caecotrophs for a second pass—distinct from cud regurgitation).',
+            },
+            {
+              text: '**Ruminant Stomach (`R–R–O–A`, Foregut Fermentation — Cattle):**',
               subpoints: [
-                '**1. Rumen (Paunch):** Largest chamber; houses **symbiotic cellulolytic bacteria & ciliates**; food formed into **cud** for regurgitation & rumination.',
-                '**2. Reticulum (Honeycomb):** Smallest; inner wall has hexagonal honeycomb folds; traps foreign metal/stones and returns cud to mouth.',
-                '**3. Omasum (Psalterium):** Book-like muscular folds (**laminae**); absorbs **water & bicarbonates** (absent in camels/chevrotains — 3-chambered).',
-                '**4. Abomasum (True/Rennet Stomach):** Only **glandular** chamber; secretes **HCl, pepsin, rennin** for enzymatic digestion.',
+                '**1. Rumen:** Largest fermentation vat; **papillae** absorb SCFAs (**acetate, propionate, butyrate**).',
+                '**2. Reticulum:** Honeycomb-like chamber cooperating with rumen (**reticulorumen**); sorts & drives **rumination** (`Regurgitate cud → Rechew → Resalivate → Reswallow`).',
+                '**3. Omasum:** Book-like **laminae** handling fluid and solute absorption (absent in camels).',
+                '**4. Abomasum:** The **only glandular compartment**, secreting acid and enzymes.',
               ],
             },
           ],
@@ -66,13 +62,13 @@ export const unit5 = {
           title: 'Intestine, Caecum & Cloaca / Rectum',
           points: [
             {
-              text: '**Pisces:** Short intestine; **Chondrichthyes** (*Scoliodon*) possess an internal **spiral valve (scroll valve)** to increase absorptive surface area; **pyloric caeca** in teleosts.',
+              text: '**Intestinal Regions, Villus Amplification & Two Uptake Routes:** **Duodenum** receives bile & pancreatic juice; **jejunum & ileum** continue digestion/absorption via folds, **villi**, and **microvilli** (brush border). **Two routes from a villus (mammalian model):** sugars & amino acids enter **blood capillaries → hepatic portal vein → liver**; most long-chain lipids are exported as **chylomicrons → lacteal → lymph**.',
             },
             {
-              text: '**Tetrapods:** Differentiated into **small intestine** (duodenum, jejunum, ileum — longest in herbivores) and **large intestine** (colon + rectum). **Ileocaecal caecum** is huge in **herbivores** (rabbit, horse) for cellulose fermentation; **paired rectal caeca** in birds.',
+              text: '**Fishes (*Scoliodon*, Teleosts & Agastric Rohu):** Dogfish (*Scoliodon*) has an internal **spiral valve** (helical fold increasing surface in a short gut) + salt-secreting **rectal gland** (NOT a digestive enzyme gland!) opening into **cloaca**. Many stomach-bearing teleosts have external **pyloric caeca** near the proximal intestine and a separate **anus**. Agastric cyprinids (*Labeo rohita*) digest mainly in the intestine.',
             },
             {
-              text: '**Cloaca:** Common chamber receiving gut, urinary, and genital ducts in **Chondrichthyes, Amphibia, Reptilia, Aves, and Prototheria** (absent in **Eutherian mammals**, which have separate **anus** and **urinogenital aperture**).',
+              text: '**Amphibian, Reptilian & Terminal Outlets:** Adult frog route: `Buccopharyngeal cavity → oesophagus → stomach → duodenal loop (with lobed liver & pancreas) → coiled ileum → wide rectum → cloaca`. Snakes have distensible oesophagus; plant-eating reptiles have fermenting hindguts. **Cloaca** is shared by digestive/urinary/reproductive ducts in sharks, amphibians, reptiles, birds, and **monotremes**; separate **anus** in teleosts & therian mammals.',
             },
           ],
         },
@@ -90,13 +86,13 @@ export const unit5 = {
           title: 'Salivary Glands, Liver & Pancreas',
           points: [
             {
-              text: '**Salivary (Oral) Glands:** **Absent in fishes** (mucous cells only); **intermaxillary gland** in frogs; **labial/poison glands** in snakes; well-developed **parotid, submandibular, sublingual** glands in **mammals** secreting **salivary amylase (ptyalin)**.',
+              text: '**Salivary (Oral) Glands:** Absent in fishes (mucus cells only); intermaxillary in frogs; venom glands in snakes; **parotid, submandibular, sublingual** in humans (**salivary amylase** begins starch hydrolysis).',
             },
             {
-              text: '**Liver:** Largest digestive gland across all vertebrates; **2-lobed** in *Scoliodon*/birds, **3-lobed** in frog, **multilobed** in mammals. **Gall bladder** present in most, but **absent in Pigeon (*Columba*), Horse, Whale, and Rat**.',
+              text: '**Liver, Gallbladder & Bile:** **Hepatocytes** produce bile → **hepatic ducts**; **cystic duct** links **gallbladder** (stores & concentrates bile; **absent in horses, pigeons, rats, whales**); **common bile duct** enters duodenum. **Bile salts** aid lipid **emulsification** & **mixed micelles** (while **lipase** hydrolyses lipids). **Hepatic portal vein** carries nutrient-rich blood from gut to liver (not bile!).',
             },
             {
-              text: '**Pancreas:** Dual exocrine (digestive enzymes) & endocrine (**Islets of Langerhans**); compact in higher vertebrates, diffuse in some teleosts.',
+              text: '**Pancreas, Zymogens & Gut Hormones:** **Exocrine acini** secrete amylase, lipase, nucleases, and **trypsinogen** (inactive **zymogen**; activated in lumen by brush-border **enteropeptidase → trypsin**, preventing gland autodigestion). **Duct cells** secrete **bicarbonate** to buffer gastric acid. **Endocrine islets** release **insulin/glucagon** into blood. **Hormones:** **Gastrin** (supports gastric acid), **Secretin** (duodenal acid → pancreatic bicarbonate), **CCK** (fat/protein → pancreatic enzymes + gallbladder contraction).',
             },
           ],
         },
@@ -105,16 +101,13 @@ export const unit5 = {
           title: 'Comparative Dentition Across Vertebrates',
           points: [
             {
-              text: '**Pisces & Amphibia:** **Homodont, Polyphyodont, Acrodont** (attached to jaw rim); vomerine teeth in frog; absent in toads (*Bufo*) & sturgeons.',
+              text: '**Tooth Structure & Implantation (`Acro–Pleuro–Theco`):** **Crown** (**enamel**), **neck**, **root** (**cementum**), **dentine** bulk, central **pulp** (vessels/nerves), anchored in **alveolus** via **periodontal ligament**. **Acrodont** (on jaw crest — chameleons), **Pleurodont** (inner side of outer jaw wall — lizards), **Thecodont** (in sockets — crocodilians & mammals). Replacement is independent: **Polyphyodont** (sharks, crocodilians), **Diphyodont** (mammals; permanent molars lack deciduous predecessors), **Monophyodont**.',
             },
             {
-              text: '**Reptilia:** **Homodont, Polyphyodont**; **Acrodont** (*Calotes*), **Pleurodont** (attached to inner jaw shelf — lizards/snakes), or **Thecodont** (**Crocodiles**); absent in **Turtles** (horny beak).',
+              text: '**Dental Formulas (`I–C–P–M`, one side, add upper + lower & × 2):** Human permanent `2.1.2.3 / 2.1.2.3 = 32`; Human deciduous `2.1.0.2 / 2.1.0.2 = 20`; Dog `3.1.4.2 / 3.1.4.3 = 42`; Rabbit `2.0.3.3 / 1.0.2.3 = 28` (upper **peg teeth** + **diastema**); Cattle `0.0.3.3 / 3.1.3.3 = 32` (upper **dental pad**; incisor-like lower canine often written `4.0.3.3`).',
             },
             {
-              text: '**Aves:** **Absent in all modern birds** (present in extinct *Archaeopteryx* & *Hesperornis*); replaced functionally by **beak + gizzard**.',
-            },
-            {
-              text: '**Mammalia:** **Heterodont, Diphyodont, Thecodont** (specialized for herbivory, carnivory, or omnivory).',
+              text: '**Chewing Surfaces, Crown Height & Diet:** **Bunodont** (rounded cusps — Human, Pig), **Lophodont** (ridges — Tapir, Elephant), **Selenodont** (crescent enamel ridges — Ruminants), **Carnassials** (shearing upper **P4** + lower **M1**). **Brachydont** (low crown), **Hypsodont** (high crown), **Hypselodont** (continuous growth — rabbit teeth, rodent incisors). **Baleen whales** and modern birds lack functional teeth.',
             },
           ],
         },
@@ -540,6 +533,18 @@ export const unit5 = {
         { key: 'Gizzard', value: '**Muscular** grinder with **koilin** & grit' },
       ],
     },
+    {
+      id: 'mn-u5-study-guide',
+      title: 'Unit V Study-Guide Memory Shortcuts',
+      trick: '**Mu–Sub–Mus–Sur** (Gut wall) · **Spiral vs. Caeca** (Fish) · **Gastrin=acid, Secretin=buffer, CCK=enzymes**',
+      explanation: 'High-yield rapid recall cues from the Unit V Illustrated Study Guide:',
+      breakdown: [
+        { key: 'Mu–Sub–Mus–Sur', value: '**Mu**cosa → **Sub**mucosa → **Mus**cularis externa → **Ser**osa/adventitia (lumen out)' },
+        { key: 'Fish Gut', value: '**Spiral** = internal fold (*Scoliodon*); **Pyloric caeca** = side pouches (teleosts); **Rohu** = agastric' },
+        { key: 'Villus Routes', value: 'Sugars/AAs → **capillaries → portal blood**; Long-chain lipids → **chylomicrons → lacteal → lymph**' },
+        { key: 'Gut Hormones', value: '**Gastrin** = acid; **Secretin** = duodenal acid → bicarbonate; **CCK** = fat/protein → enzymes + bile' },
+      ],
+    },
   ],
   flashcards: [
     {
@@ -551,26 +556,32 @@ export const unit5 = {
     {
       id: 'u5-fc2',
       tag: 'Pisces',
-      question: 'What is the function of the Spiral (Scroll) Valve in *Scoliodon*?',
-      answer: 'Increases the **absorptive surface area** of the short intestine and slows food passage.',
+      question: 'What is the function of the Spiral (Scroll) Valve in *Scoliodon*, and what does its rectal gland do?',
+      answer: 'The **spiral valve** increases **absorptive surface area** internally; the **rectal gland** functions primarily in **salt secretion** (not digestive enzymes).',
     },
     {
       id: 'u5-fc3',
       tag: 'Aves',
-      question: 'What is "pigeon’s milk" and which hormone stimulates its secretion?',
-      answer: 'A cheesy, nutrient-rich secretion of the **crop** epithelium in pigeons/doves, stimulated by **Prolactin**.',
+      question: 'What is "pigeon’s milk" and what material lines the avian gizzard?',
+      answer: 'Pigeon’s milk is a nutrient-rich **crop** secretion (prolactin); the gizzard is lined by tough **koilin**.',
     },
     {
       id: 'u5-fc4',
       tag: 'Glands',
-      question: 'Name three vertebrates in which the Gall Bladder is naturally absent.',
-      answer: '**Pigeon (*Columba*)**, **Horse (*Equus*)**, and **Rat (*Rattus*)** (also Whale & Lamprey).',
+      question: 'Why is trypsinogen secreted as an inactive zymogen, and what activates it?',
+      answer: 'Luminal activation prevents **autodigestion** inside pancreatic acini/ducts; intestinal brush-border **enteropeptidase** activates trypsinogen into **trypsin**.',
     },
     {
       id: 'u5-fc5',
       tag: 'Dentition',
       question: 'Differentiate between Acrodont, Pleurodont, and Thecodont teeth attachment.',
-      answer: '**Acrodont:** fused to jaw crest (fishes, *Calotes*). **Pleurodont:** attached to inner side of jaw (lizards, snakes). **Thecodont:** rooted in bony sockets (crocodiles, mammals).',
+      answer: '**Acrodont:** jaw crest (chameleons). **Pleurodont:** inner side of outer jaw wall (lizards). **Thecodont:** bony sockets (crocodilians, mammals).',
+    },
+    {
+      id: 'u5-fc6',
+      tag: 'Absorption',
+      question: 'Which route takes up most long-chain dietary lipids in the mammalian intestinal villus?',
+      answer: '**Lacteals** (lymphatic capillaries) take up **chylomicrons** from absorptive epithelial cells.',
     },
   ],
 };

@@ -21,22 +21,19 @@ export const unit3 = {
           title: 'Superclass Pisces (Chondrichthyes & Osteichthyes)',
           points: [
             {
-              text: '**Chondrichthyes (Cartilaginous Fishes):** Endoskeleton cartilaginous, **placoid scales**, **5–7 pairs of gill slits without operculum**, ventral mouth, **heterocercal tail**, **claspers** in males, **no swim bladder**.',
+              text: '**Chondrichthyes (Cartilaginous Fishes):** Endoskeleton mainly cartilage (often with calcified areas), **placoid denticles**, **serial tooth replacement**, **5–7 pairs of gill slits**, **claspers** in males (internal fertilisation), **no swim bladder** (buoyancy aided by lipid-rich liver/tissues & locomotion).',
               subpoints: [
-                '**Order Selachii (Pleurotremata / Sharks):** Lateral gill slits, spindle-shaped body (*Scoliodon*, *Sphyrna*).',
-                '**Order Batoidei (Hypotremata / Rays & Skates):** Dorso-ventrally flattened, ventral gill slits (*Torpedo* [electric ray], *Trygon* [sting ray], *Pristis*).',
-                '**Order Chimaeriformes (Holocephali):** Gill slits covered by operculum, rat-like tail (*Chimaera* — King of Herrings).',
+                '**Subclass Elasmobranchii — Shark Orders (lateral gill slits, spiracle):** **Carcharhiniformes** (*Scyliorhinus* dogfish, hammerheads), **Lamniformes** (great white, basking shark), **Squaliformes** (*Squalus* spiny dogfish, dorsal spines, no anal fin), **Orectolobiformes** (whale shark, carpet sharks), **Hexanchiformes** (bluntnose sixgill — 6–7 gill slits), **Squatiniformes** (angelshark), **Pristiophoriformes** (sawshark), **Heterodontiformes** (Port Jackson shark).',
+                '**Subclass Elasmobranchii — Ray Orders (ventral gill slits, spiracle for bottom-dwelling water intake):** **Rajiformes** (skates, egg cases), **Myliobatiformes** (stingrays with tail spine, mantas), **Torpediniformes** (*Torpedo* electric ray), **Rhinopristiformes** (*Pristis* sawfish, guitarfishes).',
+                '**Subclass Holocephali:** **Chimaeriformes** (*Chimaera* — rabbitfish): fleshy gill cover (operculum-like flap), **tooth plates** replacing separate tooth rows, no scales in adults.',
               ],
             },
             {
-              text: '**Osteichthyes (Bony Fishes):** Bony endoskeleton, **cycloid/ctenoid/ganoid scales**, **4 pairs of gills covered by operculum**, **swim bladder** present, **homocercal** (or diphycercal) tail.',
+              text: '**Osteichthyes (Bony Vertebrates — Actinopterygii & Sarcopterygii):** Bony endoskeleton, **cycloid/ctenoid/ganoid scales**, **operculum** covering gills, **swim bladder** in many ray-fins (reduced/absent in some; **lungs** in lungfishes). Note: Traditional *Pisces* is **paraphyletic** because **tetrapods are nested within Sarcopterygii**.',
               subpoints: [
-                '**Order Acipenseriformes:** Ganoid scutes, heterocercal tail (*Acipenser* — Sturgeon).',
-                '**Order Cypriniformes:** Weberian ossicles, toothless jaws (*Labeo rohita*, *Catla*, *Clarias*).',
-                '**Order Anguilliformes:** Eel-like body, pelvic fins absent (*Anguilla* — Freshwater eel).',
-                '**Order Syngnathiformes:** Tubular snout, male brood pouch (*Hippocampus* — Sea horse, *Syngnathus*).',
-                '**Order Perciformes:** Spiny-rayed fins (*Anabas* — Climbing perch, *Channa*).',
-                '**Order Dipnoi (Lungfishes):** **Diphycercal** tail, internal nostrils, **lungs** (*Protopterus*, *Lepidosiren*, *Neoceratodus*).',
+                '**Earlier-Diverging Actinopterygians:** **Polypteriformes** (bichirs, dorsal finlets), **Acipenseriformes** (*Acipenser* sturgeon, paddlefish, bony scutes), **Lepisosteiformes** (gars, ganoid scales), **Amiiformes** (bowfin).',
+                '**Representative Teleosts:** **Cypriniformes** (*Labeo rohita* rohu, *Catla*, pharyngeal teeth), **Siluriformes** (*Clarias* walking catfish, barbels), **Anguilliformes** (*Anguilla* freshwater eel — **catadromous**), **Salmoniformes** (salmon, trout), **Clupeiformes** (sardine, herring), **Syngnathiformes** (*Hippocampus* seahorse, male brooding), **Tetraodontiformes** (pufferfish, triggerfish), **Elopiformes** (tarpon, leptocephalus larva), **Pleuronectiformes** (flounder, eye migration), **Cichliformes** (tilapia), **Perciformes** (narrower modern sense than older textbooks).',
+                '**Class/Branch Sarcopterygii (Lobe-Finned Fishes):** **Coelacanthiformes** (*Latimeria* — living coelacanth) and **Ceratodontiformes / Dipnoi** (**diphycercal** tail, lungs): *Neoceratodus* (Australian), *Protopterus* (African), *Lepidosiren* (South American).',
               ],
             },
           ],
@@ -46,16 +43,16 @@ export const unit3 = {
           title: 'Class Amphibia (Living Orders — Lissamphibia)',
           points: [
             {
-              text: '**General Characters:** Poikilothermic, **moist glandular skin without scales**, **3-chambered heart** (2 auricles, 1 ventricle), **dicondylic skull**, 10 pairs cranial nerves, **mesonephric kidney**.',
+              text: '**General Characters:** Ectothermic tetrapods; thin, moist, glandular, permeable skin (**mucous glands** + **granular defence glands**); **pulmocutaneous circulation** (2 atria, 1 ventricle); larval gills & adult lungs/skin/buccopharyngeal lining (**lungless salamanders** show lungs are not universal); **anamniote eggs** (external fertilisation in most frogs, internal in most salamanders/caecilians; direct development & viviparity also occur); **parental care** (e.g., male midwife toad *Alytes* carries fertilised egg strings on hindlimbs).',
             },
             {
-              text: '**Order 1. Gymnophiona (Apoda):** Limbless, worm-like, burrowing, blind, dermal scales embedded in skin annuli (*Ichthyophis*, *Uraeotyphlus*).',
+              text: '**Order 1. Gymnophiona (Apoda):** Elongate, limbless, burrowing caecilians with **ring-like annuli**, paired **sensory tentacles** (chemical sampling), and small **dermal scales** in some species (*Ichthyophis*, *Uraeotyphlus*).',
             },
             {
-              text: '**Order 2. Urodela (Caudata):** Lizard-like with **persistent tail** and 2 pairs of equal limbs (*Salamandra*, *Ambystoma* [Axolotl], *Necturus*, *Triturus*).',
+              text: '**Order 2. Caudata (Urodela):** Salamanders and newts retaining a **post-cloacal tail** as adults; limbs usually present; larvae often have conspicuous external gills (*Salamandra*, *Ambystoma*, *Tylototriton*, *Necturus*).',
             },
             {
-              text: '**Order 3. Anura (Salientia):** **Tailless** adults, hindlimbs elongated for leaping, external fertilization, **tadpole larva** (*Rana tigrina*, *Bufo*, *Hyla*, *Rhacophorus*).',
+              text: '**Order 3. Anura (Salientia):** Compact, **tailless adults** with elongated hindlimbs for jumping/swimming; **tadpole** larva in many species (*Hoplobatrachus* [formerly *Rana*], *Duttaphrynus* [formerly *Bufo*], *Hyla*, *Alytes*). Shortcut: **A–C–G** (Anura absent tail, Caudata carries tail, Gymnophiona goes limbless).',
             },
           ],
         },
@@ -64,19 +61,19 @@ export const unit3 = {
           title: 'Class Reptilia (Living Orders)',
           points: [
             {
-              text: '**General Characters:** Poikilothermic, dry cornified skin with **epidermal scales/scutes**, **monocondylic skull**, **cleidoic (amniotic) eggs**, **metanephric kidney** (uricotelic), 12 pairs cranial nerves.',
+              text: '**General Characters:** Ectothermic amniotes with **keratinised epidermal scales or scutes**, lungs (rib/body-wall ventilation), internal fertilisation, **amniotic egg** (amnion, chorion, allantois, yolk sac), **metanephric kidney** (largely uricotelic), **monocondylic skull**. Modern phylogenetics nests birds within Sauropsida (**Archosauria** = Crocodylia + Aves) and places turtles within **Diapsida** despite modified anapsid-like skulls.',
             },
             {
-              text: '**Order 1. Chelonia (Testudines):** Body encased in dorsal **carapace** & ventral **plastron**; toothless jaws with horny beak (*Testudo* [Tortoise], *Chelone* [Turtle], *Trionyx*).',
+              text: '**Order 1. Testudines (Chelonia):** Turtles and tortoises encased in dorsal **carapace** and ventral **plastron** (ribs & bones contribute to shell); toothless keratinous beak (*Testudo*, *Chelonia*).',
             },
             {
-              text: '**Order 2. Rhynchocephalia:** Living fossil with **3rd parietal eye**, amphicoelous vertebrae (*Sphenodon punctatum* — Tuatara of New Zealand).',
+              text: '**Order 2. Rhynchocephalia (Sphenodontia):** Living sister lineage of Squamata represented by the tuatara (*Sphenodon punctatum*) with **3rd parietal eye** and amphicoelous vertebrae.',
             },
             {
-              text: '**Order 3. Squamata:** Epidermal scales shed by **ecdysis**; movable **quadrate** (streptostylic skull). Suborder **Lacertilia** (Lizards: *Calotes*, *Hemidactylus*, *Chamaeleon*, *Varanus*) & Suborder **Ophidia** (Snakes: *Naja*, *Vipera*, *Python*).',
+              text: '**Order 3. Squamata:** Lizards, snakes (**Serpentes**), and amphisbaenians; periodic **ecdysis** (epidermal shedding) and **skull kinesis** (movable quadrate) (*Calotes*, *Varanus*, *Naja*).',
             },
             {
-              text: '**Order 4. Crocodilia:** **4-chambered heart**, **thecodont teeth**, muscular diaphragm-like septum (*Crocodylus*, *Gavialis* [Gharial], *Alligator*).',
+              text: '**Order 4. Crocodylia (Crocodilia):** **Dermal armour**, **secondary bony palate** (separating oral/nasal passages), **4-chambered heart** with shunting connections, **thecodont teeth** (*Crocodylus*, *Gavialis* [gharial], *Alligator*). Shortcut: **T–R–S–C**.',
             },
           ],
         },
@@ -85,15 +82,17 @@ export const unit3 = {
           title: 'Class Aves (Major Orders)',
           points: [
             {
-              text: '**General Characters:** Homeothermic, **feathers**, forelimbs modified into **wings**, **pneumatic bones**, toothless **beak**, **4-chambered heart**, **air sacs** (double respiration), **synsacrum** & **pygostyle**.',
+              text: '**General Characters (3 Fs — Feathers, Fusion, Flow-through lungs):** Endothermic feathered theropod-lineage vertebrates; forelimbs modified as wings; **remiges** (wing flight feathers), **rectrices** (tail steering/braking), **contour** & **down** feathers; **pneumatic bones**; **keeled sternum** + **furcula** (wishbone); **pectoralis** (downstroke) & **supracoracoideus** tendon (upstroke); **parabronchial lungs** ventilated by air sacs (`Trachea → Posterior sacs → Lungs → Anterior sacs → Out`, ~2 breathing cycles); toothless beak, 4-chambered heart, shelled amniotic eggs.',
             },
             {
-              text: '**Superorder Palaeognathae (Ratitae — Flightless):** Raft-like sternum **without keel**, reduced wings (*Struthio* [Ostrich], *Dromaius* [Emu], *Apteryx* [Kiwi]).',
+              text: '**Superorder Palaeognathae (Ratites & Tinamous):** Flightless ratites (**Struthioniformes** ostrich, **Rheiformes** rhea, **Apterygiformes** kiwi, **Casuariiformes** emu/cassowary) plus flying **Tinamiformes** (tinamous).',
             },
             {
-              text: '**Superorder Neognathae (Carinatae — Flying):** Keeled sternum (**carina**), well-developed flight muscles:',
+              text: '**Superorder Neognathae — Galloanserae & Neoaves (IOC Higher-Classification Scheme):**',
               subpoints: [
-                '**Columbiformes:** *Columba livia* (Pigeon); **Psittaciformes:** *Psittacula* (Parrot); **Galliformes:** *Pavo cristatus* (Peacock); **Falconiformes:** *Milvus* (Kite); **Strigiformes:** *Bubo* (Owl); **Passeriformes:** *Passer* (Sparrow), *Corvus* (Crow); **Sphenisciformes:** *Aptenodytes* (Penguin).',
+                '**Galloanserae Clade:** **Galliformes** (Indian peafowl, chicken, quail — landfowl) and **Anseriformes** (Bar-headed goose, mallard, ducks — waterfowl).',
+                '**Familiar Land & Perching Neoaves:** **Columbiformes** (rock pigeon), **Psittaciformes** (rose-ringed parakeet), **Passeriformes** (house sparrow, common myna — perching/songbirds), **Strigiformes** (barn owl), **Piciformes** (woodpeckers, barbets), **Coraciiformes** (Indian roller, common kingfisher), **Cuculiformes** (Asian koel), **Bucerotiformes** (great hornbill, hoopoe), **Caprimulgiformes** (nightjar), **Apodiformes** (swifts, hummingbirds).',
+                '**Raptor Convergence & Aquatic Neoaves:** **Accipitriformes** (black kite, golden eagle) vs. **Falconiformes** (peregrine falcon — predatory habit does NOT imply same order!); **Sphenisciformes** (penguin), **Procellariiformes** (albatross), **Charadriiformes** (Arctic tern, lapwing), **Phoenicopteriformes** (flamingo), **Pelecaniformes** (pelican, pond heron), **Suliformes** (cormorant), **Ciconiiformes** (painted stork).',
               ],
             },
           ],
@@ -103,18 +102,19 @@ export const unit3 = {
           title: 'Class Mammalia (Subclasses & Key Orders)',
           points: [
             {
-              text: '**General Characters:** Homeothermic, **hair**, **mammary glands**, **muscular diaphragm**, **7 cervical vertebrae**, **dicondylic skull**, **enucleated biconcave RBCs**, **3 ear ossicles** (malleus, incus, stapes).',
+              text: '**General Characters (H–M–3 Triad):** Endothermic; **hair** at some life stage (sparse in whales); **mammary glands** (lactation); **three middle-ear ossicles** (malleus, incus, stapes); **dentary–squamosal** lower jaw joint; **muscular diaphragm** ventilating **alveolar lungs**; 4-chambered heart; commonly **heterodont** and **diphyodont** (reduced/modified in baleen whales & anteaters).',
             },
             {
-              text: '**Subclass Prototheria (Order Monotremata):** **Egg-laying** mammals with **cloaca**, no pinna, nippleless mammary glands (*Ornithorhynchus* [Platypus], *Tachyglossus* [Echidna]).',
+              text: '**Subclass Prototheria (Order Monotremata):** **Egg-laying** mammals with **cloaca**, nippleless mammary glands (*Ornithorhynchus* platypus, *Tachyglossus* short-beaked echidna).',
             },
             {
-              text: '**Subclass Theria — Infraclass Metatheria (Order Marsupialia):** Viviparous, **marsupium (brood pouch)**, yolk-sac placenta (*Macropus* [Kangaroo], *Didelphis* [Opossum]).',
+              text: '**Subclass Theria — Marsupialia (7 Living Orders):** Early birth followed by prolonged suckling (often in a marsupium); key orders include **Diprotodontia** (kangaroo, koala), **Didelphimorphia** (Virginia opossum), **Dasyuromorphia** (Tasmanian devil, quoll), **Peramelemorphia** (bandicoot, bilby).',
             },
             {
-              text: '**Subclass Theria — Infraclass Eutheria (Placental Mammals):** True **chorioallantoic placenta**, corpus callosum present:',
+              text: '**Subclass Theria — Placentalia (Eutheria, MDD Order Scheme):** Extended intrauterine development via chorioallantoic placenta:',
               subpoints: [
-                '**Insectivora:** *Suncus*; **Chiroptera:** *Pteropus* (Bat); **Rodentia:** *Rattus*, *Funambulus*; **Lagomorpha:** *Oryctolagus* (Rabbit); **Carnivora:** *Panthera*, *Canis*; **Proboscidea:** *Elephas*; **Perissodactyla:** *Equus* (Horse); **Artiodactyla:** *Bos*, *Camelus*; **Cetacea (`[4M]`):** *Balaenoptera* (Blue Whale), *Delphinus* (Dolphin) — fish-like streamlined body, **blubber** (no hair/sweat glands), forelimbs → **flippers**, hindlimbs absent, horizontal **tail fluke**, dorsal **blowhole**, **echolocation**; **Primates:** *Macaca*, *Homo sapiens*.',
+                '**Familiar & Armoured Orders:** **Primates** (human, rhesus macaque), **Rodentia** (rat, squirrel — 1 pair continuously growing upper incisors), **Lagomorpha** (rabbit, pika — 2 pairs upper incisors), **Chiroptera** (flying fox, pipistrelle — powered flight), **Carnivora** (tiger, dog, seal), **Pholidota** (Indian pangolin — keratin scales), **Cingulata** (armadillo), **Pilosa** (sloth, giant anteater), **Eulipotyphla** (hedgehog, mole, shrew).',
+                '**Ungulates, Whales & Sirenians:** **Proboscidea** (Asian elephant), **Perissodactyla** (horse, tapir, Indian rhinoceros — odd-toed), **Artiodactyla** (deer, cattle — even-toed ungulates, **and Cetacea in the Mammal Diversity Database**; traditional exams often list **Cetacea** separately: *Balaenoptera* mysticete baleen whale vs. *Delphinus* odontocete toothed whale with flippers, horizontal **tail flukes**, dorsal **blowholes**), **Sirenia** (dugong, manatee — distinct aquatic herbivores).',
               ],
             },
           ],
@@ -292,18 +292,13 @@ export const unit3 = {
           title: 'Identification Key: Poisonous vs. Non-Poisonous Snakes',
           points: [
             {
-              text: '**1. Tail:** **Laterally compressed (oar-like)** → Always **Poisonous Sea Snake** (*Hydrophis*). **Cylindrical/tapering** → check belly scales.',
+              text: '**Venom vs. Poison & Field Caveat:** **Venom** is an active secretion delivered into a target via injury/bite (the precise term for "poisonous" snakes), whereas **poison** acts via ingestion, inhalation, or absorption. **Envenoming** is the clinical effect of venom; a **dry bite** delivers no clinically significant venom. **Important field caveat:** Head shape (e.g., broad triangular head), colour, and fang marks alone are unreliable tests because shapes overlap and change with posture.',
             },
             {
-              text: '**2. Ventral (Belly) Scales:** **Small, narrow** (do not span full belly width) → **Non-Poisonous** (*Python*, *Typhlops*, *Eryx*). **Broad transverse plates** spanning full belly width → check head scales.',
+              text: '**Indian Big Four (C–K–R–S) & Nonvenomous Contrasts:** **Elapidae:** Indian cobra (*Naja naja* — 3rd supralabial touches eye & nostril) and common krait (*Bungarus caeruleus* — hexagonal mid-dorsal scales & largest 4th infralabial). **Viperidae:** Russell’s viper (*Daboia russelii*) and saw-scaled viper (*Echis carinatus*). **Nonvenomous Indian examples:** Indian rat snake (*Ptyas mucosa*) and Indian rock python (*Python molurus*) lack specialised venom-delivery apparatus, though ordinary teeth can still injure.',
             },
             {
-              text: '**3. Head Scales (when belly plates are broad):**',
-              subpoints: [
-                '**Small scales on triangular head + Loreal Pit** (between eye & nostril) → **Pit Viper** (Poisonous, *Trimeresurus*).',
-                '**Small scales on triangular head, NO Loreal Pit** → **Pitless Viper** (Poisonous, *Vipera russelli*, *Echis*).',
-                '**Large Head Shields:** Check **3rd supralabial** touching eye & nostril → **Cobra** (*Naja*); check **enlarged hexagonal vertebral scales + largest 4th infralabial** → **Krait** (*Bungarus*); otherwise mostly **Non-Poisonous** (*Ptyas*, *Natrix*).',
-              ],
+              text: '**Laboratory Tail & Belly Key:** (1) Laterally compressed oar-like tail → Sea snake (*Hydrophis*, venomous). (2) Narrow belly scales not spanning body width → Nonvenomous (*Python*, *Typhlops*, *Eryx*). (3) Broad belly plates → check head shields/scales (small scales + loreal pit → pit viper *Trimeresurus*; small scales without loreal pit → *Daboia*/*Echis*; large shields → check cobra 3rd supralabial & krait hexagonal dorsals).',
             },
           ],
         },
@@ -313,19 +308,19 @@ export const unit3 = {
           tag: 'Short Note - 5M',
           points: [
             {
-              text: '**Venom Glands:** Pair of modified **superior labial (parotid) salivary glands** behind eyes; duct opens at the base of the fang. Venom is **neurotoxic** (Cobra, Krait, Sea snake) or **hemotoxic/vasculotoxic** (Vipers).',
+              text: '**G–D–F Delivery Apparatus & Natural Bite Sequence:** Specialised oral **venom gland** behind the eye + **compressor muscle** → **venom duct** → modified maxillary **fang** (grooved or enclosed canal, with replacement fangs behind functional ones). **Natural sequence:** `Jaw opens → Fang position changes → Contact → Possible venom release` (a bite need not inject venom).',
             },
             {
-              text: '**1. Solenoglyphous:** Single pair of **long, hollow, movable/foldable fangs** on short rotatable maxilla (e.g., **Vipers** — *Vipera*, *Crotalus*).',
+              text: '**1. Solenoglyphous (Vipers):** Long canal-bearing anterior fangs on a **highly mobile, rotatable maxilla**; folded back at rest, swinging forward on mouth opening (*Daboia*, *Echis*, *Crotalus*).',
             },
             {
-              text: '**2. Proteroglyphous:** Short, **permanently erect, grooved/tubular fangs** at the **anterior** end of maxilla (e.g., **Cobra, Krait, Sea Snakes**).',
+              text: '**2. Proteroglyphous (Elapids):** Short, **relatively fixed/erect** anterior maxillary fangs without extreme maxilla rotation (*Naja*, *Bungarus*, *Hydrophis*).',
             },
             {
-              text: '**3. Opisthoglyphous:** Enlarged grooved fangs at the **posterior** end of maxilla (mildly venomous rear-fanged colubrids, e.g., *Dryophis*, *Boiga*).',
+              text: '**3. Opisthoglyphous (Rear-Fanged):** Enlarged, often grooved **posterior maxillary teeth** (*Dryophis*, *Boiga*).',
             },
             {
-              text: '**4. Aglyphous:** All teeth solid, uniform, ungrooved; **no fangs** (Non-poisonous snakes, e.g., *Python*, *Ptyas*).',
+              text: '**4. Aglyphous:** All teeth solid/ungrooved; no specialised venom fangs (*Python molurus*, *Ptyas mucosa*).',
             },
           ],
         },
@@ -343,19 +338,16 @@ export const unit3 = {
           title: 'Definitions & Types of Neoteny (Kollmann, 1884)',
           points: [
             {
-              text: '**Neoteny:** Retention of **larval/juvenile somatic characters** beyond the normal period of metamorphosis (slowing of somatic development relative to reproductive development).',
+              text: '**Heterochrony & Two-Clock Model:** Evolutionary change in developmental timing or rate comparing **somatic development** vs. **reproductive maturation**. **Paedomorphosis** is the *outcome* (retention of ancestral juvenile traits in a reproductive adult).',
             },
             {
-              text: '**Paedogenesis:** Attainment of **sexual maturity and reproduction in the larval stage** itself (e.g., **Axolotl larva** of *Ambystoma tigrinum* reproduces while retaining external gills and tail fin).',
+              text: '**Neoteny vs. Progenesis vs. Paedogenesis:** **Neoteny** *slows the somatic (body) clock* relative to reproduction. **Progenesis** *advances the reproductive clock* (earlier sexual maturation). **Paedogenesis** literally means reproduction in a larval/juvenile form (historically used in older texts for progenesis or in **Axolotl** exam questions). Demonstrating neoteny vs. progenesis rigorously requires developmental timing comparisons.',
             },
             {
-              text: '**1. Partial Neoteny:** Temporary delay in metamorphosis due to harsh winter or drought (e.g., *Rana* tadpoles wintering before metamorphosing).',
+              text: '**Axolotl (*Ambystoma mexicanum*):** Classic Mexican salamander retaining **external gills**, tail fin, and aquatic habit at sexual maturity; standard exam example of paedomorphosis/paedogenesis.',
             },
             {
-              text: '**2. Intermediate Neoteny:** Larva reproduces sexually (**paedogenesis**) but **can metamorphose** into adult if treated with **thyroxine** or iodine (e.g., **Axolotl larva** of *Ambystoma*).',
-            },
-            {
-              text: '**3. Total (Obligate) Neoteny:** Permanent retention of larval gills throughout life; **never metamorphoses** even with thyroxine due to tissue insensitivity (e.g., *Necturus*, *Proteus*, *Siren*).',
+              text: '**Kollmann’s (1884) Categories:** **Partial neoteny** (temporary delay due to cold/drought, e.g., *Rana* tadpoles), **Intermediate/Facultative neoteny** (*Ambystoma mexicanum* — reproduces as larva, metamorphoses with **thyroxine T4**/iodine), **Total/Obligate neoteny** (*Necturus*, *Proteus*, *Siren* — tissue insensitivity to T4).',
             },
           ],
         },
@@ -388,13 +380,13 @@ export const unit3 = {
           title: 'Types & Causes of Bird Migration',
           points: [
             {
-              text: '**Types:** **Latitudinal** (North–South, e.g., Arctic Tern *Sterna paradisaea* — 35,000+ km/yr, Siberian Crane to Bharatpur), **Altitudinal** (mountain slopes to valleys in winter), **Longitudinal** (East–West), and **Vagrant/Irregular**.',
+              text: '**Direction, Elevation & Participation Types:** **Latitudinal** (North–South, e.g., **Arctic tern** between northern breeding and Antarctic waters; **Bar-headed goose** from Central Asia to Indian subcontinent), **Altitudinal** (between elevations), **Complete** (nearly all individuals migrate), **Partial** (migrants and residents coexist in same population), **Differential** (ages/sexes differ in timing, route, or distance), vs. **Dispersal** (one-way movement without return phase).',
             },
             {
-              text: '**Proximate Causes (Triggers):** **Photoperiod** (day-length changes detected by hypothalamus → **pituitary gonadotropins** → gonadal maturation + **premigratory fat deposition** / *Zugunruhe* restlessness).',
+              text: '**Annual Cycle & Flyways:** `Breeding range → Autumn passage (stopovers to rest & refuel) → Nonbreeding range → Spring passage (stopovers) → Breeding range`. **Flyways** are broad movement corridors; protecting chains of **stopover** refuelling sites is vital for conservation.',
             },
             {
-              text: '**Ultimate Causes:** Scarcity of food, extreme cold, and reduced daylight hours for foraging in winter.',
+              text: '**Timing & Proximate/Ultimate Causes:** **Photoperiod** (daily light duration) + **endogenous biological clock** trigger fat storage, muscle changes, and ***Zugunruhe*** (captive nocturnal migratory restlessness); local weather shapes departure. Ultimate causes include seasonal food availability, breeding opportunities, and climate.',
             },
           ],
         },
@@ -403,10 +395,10 @@ export const unit3 = {
           title: 'Navigation Mechanisms & Significance',
           points: [
             {
-              text: '**Navigation Cues:** **Sun compass** (diurnal migrants), **Star/Celestial compass** (nocturnal migrants), **Geomagnetic field** (cryptochrome/magnetite receptors), **Topographical landmarks** (rivers, coastlines), and **Olfactory cues**.',
+              text: '**Orientation vs. Navigation:** **Orientation** = choosing/maintaining a compass heading (**sun** [often time-compensated], **stars**, **geomagnetic** cues). **Navigation** = establishing position and correcting a route after displacement using **map cues** (magnetic gradients, landmarks, odour) and experience.',
             },
             {
-              text: '**Significance:** Ensures **continuous food supply**, **favourable breeding climate**, **longer daylight hours** for feeding chicks, and reduces interspecific competition.',
+              text: '**Research Methods & Conservation:** **Ringing/banding** (marked re-encounter endpoints), **radar** (large-scale movement aloft), **geolocators** (light-level position estimates), and **GPS/satellite tags** (individual tracks & stopovers).',
             },
           ],
         },
@@ -424,16 +416,13 @@ export const unit3 = {
           title: 'Classification of Mammalian Teeth',
           points: [
             {
-              text: '**Morphology:** **Heterodont** (4 distinct types: Incisors, Canines, Premolars, Molars) in most mammals; **Homodont** in toothed whales (*Delphinus*) & armadillos.',
+              text: '**H–T–D Triad & Tooth Structure:** Typical mammalian dentition is **Heterodont** (4 types: Incisors nip/cut, Canines grasp/puncture, Premolars & Molars crush/grind/shear), **Thecodont** (roots anchored in bony **alveolar sockets** via **periodontal ligament** & **cementum**), and **Diphyodont** (deciduous/milk set + permanent set; note human **permanent molars have NO deciduous predecessors**). Tooth regions: **crown** (covered by **enamel**), **neck**, **root** (covered by **cementum**), **dentine** bulk, central **pulp** (vessels & nerves). Compare **pleurodont** (inner jaw wall, lizards) and **acrodont** (jaw crest, chameleons) vs. **polyphyodont** (sharks, crocodilians) and **monophyodont**.',
             },
             {
-              text: '**Attachment:** **Thecodont** (roots firmly embedded in bony **alveolar sockets** of jawbones).',
+              text: '**Dental Formulas (I–C–P–M, one half-jaw, add upper + lower & × 2):** **Human permanent:** `2.1.2.3 / 2.1.2.3 = 32` (`2 × (8 + 8)`); **Human deciduous:** `2.1.0.2 / 2.1.0.2 = 20`; **Dog:** `3.1.4.2 / 3.1.4.3 = 42`; **Rabbit:** `2.0.3.3 / 1.0.2.3 = 28` (with small upper **peg teeth** behind 1st incisors + **diastema**); **Cattle:** `0.0.3.3 / 3.1.3.3 = 32` (upper **dental pad** replaces upper incisors; incisor-like lower canine often written `4.0.3.3`).',
             },
             {
-              text: '**Succession:** **Diphyodont** (two sets: deciduous/milk teeth replaced by permanent teeth); **Monophyodont** in marsupials/toothed whales; **Polyphyodont** in lower vertebrates.',
-            },
-            {
-              text: '**Cusp Patterns (Cheek Teeth):** **Bunodont** (rounded cusps — Human, Pig), **Secodont** (cutting carnassials — Dog, Cat), **Selenodont** (crescentic ridges — Cow, Deer), **Lophodont** (transverse ridges — Elephant, Horse).',
+              text: '**Chewing Surfaces, Crown Height & Diet:** **Bunodont** (rounded cusps — Human, Pig), **Lophodont** (transverse ridges — Tapir, Elephant), **Selenodont** (crescentic enamel ridges — Cattle/ruminants), **Carnassials** (shearing upper **P4** + lower **M1** in carnivorans). Crown height: **Brachydont** (low crown), **Hypsodont** (high crown for abrasive wear), **Hypselodont** (continuous growth — rodent incisors, rabbit teeth). **Baleen whales** lose functional teeth and filter with keratinous baleen.',
             },
           ],
         },
@@ -1005,6 +994,19 @@ export const unit3 = {
         { key: 'Viper', value: '**Triangular** head with small scales + **Loreal pit** (pit vipers)' },
       ],
     },
+    {
+      id: 'mn-u3-study-guide',
+      title: 'Unit III Study-Guide Memory Shortcuts',
+      trick: '**A–C–G** (Amphibians) · **T–R–S–C** (Reptiles) · **3 Fs** (Bird Flight) · **H–M–3** (Mammals) · **G–D–F** (Venom)',
+      explanation: 'High-yield rapid recall cues from the Unit III Illustrated Study Guide:',
+      breakdown: [
+        { key: 'A–C–G', value: '**A**nura (absent tail), **C**audata (carries tail), **G**ymnophiona (goes limbless)' },
+        { key: 'T–R–S–C', value: '**T**estudines (shell), **R**hynchocephalia (tuatara), **S**quamata (shedder), **C**rocodylia (armour)' },
+        { key: '3 Fs', value: '**F**eathers (surfaces), **F**usion (support), **F**low-through lungs (parabronchi)' },
+        { key: 'H–M–3', value: '**H**air, **M**ilk (mammary glands), **3** middle-ear ossicles + dentary jaw' },
+        { key: 'Two Clocks', value: '**Neoteny** slows body clock; **Progenesis** advances reproductive clock; **Paedomorphosis** is the outcome' },
+      ],
+    },
   ],
   flashcards: [
     {
@@ -1029,13 +1031,31 @@ export const unit3 = {
       id: 'u3-fc4',
       tag: 'Dentition',
       question: 'What is a diastema, and which mammal exhibits it prominently?',
-      answer: 'A **diastema** is a toothless gap between incisors and premolars due to the **absence of canines**, prominently seen in **Rabbit** (*Oryctolagus*, I 2/1, C 0/0, PM 3/2, M 3/3).',
+      answer: 'A **diastema** is a toothless gap between incisors and premolars due to the **absence of canines**, prominently seen in **Rabbit** (*Oryctolagus*, 2.0.3.3 / 1.0.2.3 = 28, with upper peg teeth).',
     },
     {
       id: 'u3-fc5',
       tag: 'Bird Migration',
       question: 'What is *Zugunruhe* in migratory birds?',
       answer: 'Premigratory **nocturnal restlessness** triggered by **photoperiod-induced** hormonal changes and fat deposition prior to migration.',
+    },
+    {
+      id: 'u3-fc6',
+      tag: 'Dentition',
+      question: 'Which permanent human teeth have no milk-tooth (deciduous) predecessors?',
+      answer: 'The **permanent molars** (erupt behind the primary series; deciduous 2.1.0.2/2.1.0.2 = 20 vs. permanent 2.1.2.3/2.1.2.3 = 32).',
+    },
+    {
+      id: 'u3-fc7',
+      tag: 'Aves',
+      question: 'Where does gas exchange mainly occur in birds—in the air sacs or the lungs?',
+      answer: 'In the **lungs** (across **parabronchi** and air capillaries); the **air sacs** mainly act as ventilatory bellows.',
+    },
+    {
+      id: 'u3-fc8',
+      tag: 'Snakes',
+      question: 'What is a dry bite, and why is head shape an unreliable test for venomous snakes?',
+      answer: 'A **dry bite** is a bite by a venomous snake that delivers no clinically significant venom. Head shapes overlap between groups and change with defensive posture.',
     },
   ],
 };
