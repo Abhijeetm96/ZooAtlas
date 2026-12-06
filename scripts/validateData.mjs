@@ -189,22 +189,34 @@ console.log('Updated COVERAGE_REPORT.md');
 
 // Write auto-generated IMAGE_COVERAGE_REPORT.md
 const imgUnitRows = UNITS.map((u) => {
-  const concepts = ALL_CONCEPTS.filter((c) => c.unitId === u.id).length;
+  const unitConcepts = ALL_CONCEPTS.filter((c) => c.unitId === u.id);
+  const withDiag = unitConcepts.filter((c) => (CONCEPT_OVERRIDES[c.id]?.diagrams?.length || 0) > 0).length;
+  const missingDiag = unitConcepts.length - withDiag;
   const curated = scientificIllustrations.filter((i) => i.unitId === u.id);
-  const reviewed = curated.filter((i) => i.verificationStatus === 'scientifically-reviewed').length;
-  const pending = curated.length - reviewed;
+  const checked = curated.filter((i) => i.verificationStatus === 'anatomy-checked-against-source').length;
+  const metaOnly = curated.length - checked;
   const keyCount = curated.reduce((acc, i) => acc + (i.anatomicalKey?.length || 0), 0);
-  return `| Unit ${u.number} | ${concepts} | ${curated.length} | ${(u.diagrams || []).length} | ${reviewed} | ${pending} | ${keyCount} |`;
+  return `| Unit ${u.number} | ${unitConcepts.length} | ${withDiag} | ${missingDiag} | ${curated.length} | ${checked} | ${metaOnly} | ${keyCount} |`;
 });
 
+const missingConceptRows = ALL_CONCEPTS
+  .filter((c) => !(CONCEPT_OVERRIDES[c.id]?.diagrams?.length))
+  .map((c) => `| ${c.unitId} | \`${c.id}\` | ${c.title} | Dedicated open-licensed figure pending |`);
+
 const imgMd = [
-  '# ZooAtlas V9 — Scientific Illustration Coverage & Licensing Audit',
+  '# ZooAtlas V10 — Scientific Illustration Coverage & Relevance Audit',
   '',
-  'Generated directly from `src/data/scientificIllustrations.json` and `src/data/figureManifest.js`.',
+  'Generated directly from `src/data/scientificIllustrations.json`, `src/data/conceptMap.js`, and `src/data/concepts/`.',
   '',
-  '| Unit | Concepts | Curated Wikimedia Plates | Unit Diagram Slots | Scientifically Reviewed | Metadata-Verified (Pending Review) | Numbered Key Labels |',
-  '|---|---:|---:|---:|---:|---:|---:|',
+  '| Unit | Concepts | With Relevant Figure | Missing Dedicated Figure | Curated Wikimedia Plates | Anatomy Checked vs. Source | Metadata-Verified | Numbered Key Labels |',
+  '|---|---:|---:|---:|---:|---:|---:|---:|',
   ...imgUnitRows,
+  '',
+  '## Concepts Pending Dedicated Open-Licensed Illustrations',
+  '',
+  missingConceptRows.length > 0
+    ? '| Unit | Concept ID | Concept Title | Status |\n|---|---|---|---|\n' + missingConceptRows.join('\n')
+    : 'All concepts have relevant illustrations assigned.',
   '',
   '## Imported Curated Figures (Wikimedia Commons)',
   '',
@@ -213,9 +225,6 @@ const imgMd = [
   ...scientificIllustrations.map((i) =>
     `| \`${i.id}\` | ${i.unitId} | \`${i.conceptId}\` | [${i.title}](${i.sourcePageUrl}) | ${i.author} | ${i.license} | ${i.width}×${i.height} | \`public/${i.localImagePath}\` | ${i.verificationStatus} |`
   ),
-  '',
-  '## Honest Remaining Gaps',
-  '- Specialized plates for *Herdmania* internal anatomy (distinguished from generic tunicates), Indian air-breathing fish accessory organs (*Anabas*, *Clarias*, *Heteropneustes*), kidney succession, and mammalian uterine types remain backed by existing schematic/study-guide diagrams until additional open-licensed species-specific figures are acquired.',
 ];
 
 fs.writeFileSync('IMAGE_COVERAGE_REPORT.md', imgMd.join('\n') + '\n');

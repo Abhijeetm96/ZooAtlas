@@ -22,6 +22,7 @@ import { ComparisonWorkspace } from './ComparisonWorkspace';
 import { ClassificationExplorer } from '../Explore/ClassificationExplorer';
 import { FormattedText } from '../common/FormattedText';
 import { TOPIC_MAPPINGS } from '../../data/conceptMap';
+import scientificIllustrations from '../../data/scientificIllustrations.json' with { type: 'json' };
 
 const SUB_TABS = [
   { id: 'anatomy', label: 'Anatomy & Diagrams', icon: Eye },
@@ -57,19 +58,30 @@ export function ExploreWorkspace({
   const [unitFilter, setUnitFilter] = useState('all');
   const [onlySaved, setOnlySaved] = useState(false);
 
-  const allDiagrams = useMemo(
-    () =>
-      units.flatMap((u) =>
-        (u.diagrams || []).map((d) => ({
-          ...d,
-          unitId: u.id,
-          unitNumber: u.number,
-          unitTitle: u.shortTitle,
-          related: findRelatedTopic(units, d.id),
-        }))
-      ),
-    [units]
-  );
+  const allDiagrams = useMemo(() => {
+    const base = units.flatMap((u) =>
+      (u.diagrams || []).map((d) => ({
+        ...d,
+        unitId: u.id,
+        unitNumber: u.number,
+        unitTitle: u.shortTitle,
+        related: findRelatedTopic(units, d.id),
+      }))
+    );
+    const seenIds = new Set(base.map((d) => d.id));
+    for (const ill of scientificIllustrations) {
+      if (seenIds.has(ill.id)) continue;
+      const u = units.find((x) => x.id === ill.unitId);
+      base.push({
+        ...ill,
+        imageUrl: ill.localImagePath,
+        unitNumber: u?.number || Number(ill.unitId.replace('unit-', '')),
+        unitTitle: u?.shortTitle || ill.unitId,
+        related: findRelatedTopic(units, ill.id),
+      });
+    }
+    return base;
+  }, [units]);
 
   const filteredDiagrams = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();

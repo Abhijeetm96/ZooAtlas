@@ -1,7 +1,9 @@
 import fs from 'fs';
 
-const wiki = JSON.parse(fs.readFileSync('scripts/cache/wikimedia_metadata.json', 'utf8'));
-const byFile = Object.fromEntries(wiki.map((w) => [w.fileName, w]));
+const wiki1 = JSON.parse(fs.readFileSync('scripts/cache/wikimedia_metadata.json', 'utf8'));
+const wiki2 = JSON.parse(fs.readFileSync('scripts/cache/wikimedia_v10_resolved.json', 'utf8'));
+const byFile = Object.fromEntries(wiki1.map((w) => [w.fileName, w]));
+const byIdV10 = Object.fromEntries(wiki2.map((w) => [w.id, w]));
 
 const AMPHIOXUS_32_KEY = [
   { number: 1, structure: 'Buccal cirrus', note: 'Sensory & straining tentacles fringing the oral hood' },
@@ -39,8 +41,8 @@ const AMPHIOXUS_32_KEY = [
 ];
 
 function wikiEntry(cfg) {
-  const m = byFile[cfg.fileName];
-  if (!m) throw new Error(`Missing Wikimedia cache for ${cfg.fileName}`);
+  const m = cfg.v10 ? byIdV10[cfg.id] : byFile[cfg.fileName];
+  if (!m) throw new Error(`Missing Wikimedia cache for ${cfg.id || cfg.fileName}`);
   return {
     id: cfg.id,
     unitId: cfg.unitId,
@@ -58,16 +60,16 @@ function wikiEntry(cfg) {
     author: m.author || 'See source page',
     license: m.license,
     licenseUrl: m.licenseUrl,
-    attribution: m.attribution || `${m.author} (${m.license})`,
+    attribution: m.attribution || `${m.author || 'Wikimedia Commons'} (${m.license})`,
     width: m.width,
     height: m.height,
     figureNumber: cfg.figureNumber,
     embeddedLabels: cfg.embeddedLabels ?? true,
-    verificationStatus: cfg.verificationStatus || 'metadata-verified-pending-review',
+    verificationStatus: cfg.verificationStatus || 'metadata-verified',
     verificationEvidence: `Wikimedia Commons MediaWiki API (${m.sourcePageUrl})`,
     anatomicalKey: cfg.anatomicalKey || [],
     hotspots: cfg.hotspots || [],
-    limitations: cfg.limitations || (m.width < 500 ? 'Low-resolution source asset; retain for thumbnail/schematic reference only.' : ''),
+    limitations: cfg.limitations || (m.width < 500 && m.mime !== 'image/svg+xml' ? 'Compact raster resolution; supplement with textbook figure.' : ''),
   };
 }
 
@@ -85,8 +87,7 @@ const MANIFEST = [
     organism: 'Generalized Chordate',
     anatomicalSubject: 'Diagnostic chordate hallmarks',
     figureNumber: 'Fig. 1.1',
-    verificationStatus: 'scientifically-reviewed',
-    limitations: 'Compact schematic (469x219 px); supplement with Unit I Study Guide diagrams.',
+    verificationStatus: 'metadata-verified',
   }),
   wikiEntry({
     id: 'diag-acorn-worm-wikimedia',
@@ -113,7 +114,7 @@ const MANIFEST = [
     organism: 'Balanoglossus',
     anatomicalSubject: 'Anterior complex, stomochord, and branchial region',
     figureNumber: 'Fig. 1.3',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
     id: 'diag-tornaria-wikimedia',
@@ -127,7 +128,7 @@ const MANIFEST = [
     organism: 'Balanoglossus (Tornaria larva)',
     anatomicalSubject: 'Tornaria larval anatomy and development',
     figureNumber: 'Fig. 1.4',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
     id: 'diag-ascidians-balano-1905',
@@ -156,7 +157,7 @@ const MANIFEST = [
     organism: 'Branchiostoma lanceolatum',
     anatomicalSubject: 'Complete internal and external anatomy (32 structures)',
     figureNumber: 'Fig. 2.1',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
     anatomicalKey: AMPHIOXUS_32_KEY,
   }),
   wikiEntry({
@@ -172,7 +173,7 @@ const MANIFEST = [
     anatomicalSubject: 'Whole-mount external and axial anatomy',
     imageType: 'specimen-photograph',
     figureNumber: 'Fig. 2.2',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
     id: 'diag-amphioxus-ts',
@@ -186,7 +187,7 @@ const MANIFEST = [
     organism: 'Branchiostoma',
     anatomicalSubject: 'Transverse cross-sectional anatomy',
     figureNumber: 'Fig. 2.3',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
     id: 'diag-amphioxus-pharynx-cs',
@@ -201,7 +202,7 @@ const MANIFEST = [
     anatomicalSubject: 'Pharyngeal cross-section',
     imageType: 'micrograph',
     figureNumber: 'Fig. 2.4',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
     id: 'diag-amphioxus-endostyle-cs',
@@ -216,14 +217,14 @@ const MANIFEST = [
     anatomicalSubject: 'Endostyle and ventral pharynx',
     imageType: 'micrograph',
     figureNumber: 'Fig. 2.5',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
     id: 'diag-amphioxus-dorsal-cs',
     fileName: 'Amphioxus_pharyngeal_top_CS.jpg',
     unitId: 'unit-2',
     topicId: 'u2-cephalochordata',
-    conceptId: 'u2-c09-amphioxus-excretion',
+    conceptId: 'u2-c11-amphioxus-nervous-sensory',
     sectionId: 'u2-amphioxus-anat',
     title: 'Amphioxus — Dorsal Pharynx, Notochord & Nerve Cord (Enlarged)',
     caption: 'Enlarged dorsal pharyngeal section showing the dorsal hollow nerve cord, vacuolated notochord, epipharyngeal groove, and myotomes.',
@@ -231,7 +232,7 @@ const MANIFEST = [
     anatomicalSubject: 'Dorsal nerve cord, notochord, and epipharyngeal region',
     imageType: 'micrograph',
     figureNumber: 'Fig. 2.6',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
     id: 'diag-amphioxus-1911-dissection',
@@ -250,18 +251,18 @@ const MANIFEST = [
   // UNIT 3
   wikiEntry({
     id: 'diag-axolotl',
-    fileName: 'Axolotl.jpg',
+    v10: true,
     unitId: 'unit-3',
     topicId: 'u3-neoteny',
     conceptId: 'u3-c09-neoteny-paedogenesis',
     sectionId: 'u3-neoteny-def',
-    title: 'Ambystoma mexicanum (Axolotl) — Neotenic Adult',
-    caption: 'Neotenic salamander retaining external feathery gills and aquatic tail fin while sexually mature.',
+    title: 'Ambystoma mexicanum (Axolotl) — External Gills & Neotenic Morphology',
+    caption: 'High-resolution photograph (3264×1840 px) of Ambystoma mexicanum displaying persistent feathery external gills.',
     organism: 'Ambystoma mexicanum',
-    anatomicalSubject: 'Neotenic external gills and paedomorphic morphology',
+    anatomicalSubject: 'Neotenic external gills',
     imageType: 'specimen-photograph',
     figureNumber: 'Fig. 3.1',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
     id: 'diag-axolotl-dev',
@@ -289,7 +290,20 @@ const MANIFEST = [
     anatomicalSubject: 'Maxillary fang morphology',
     imageType: 'specimen-photograph',
     figureNumber: 'Fig. 3.3',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
+    id: 'diag-bird-migration-flyways',
+    v10: true,
+    unitId: 'unit-3',
+    topicId: 'u3-migration',
+    conceptId: 'u3-c10-bird-migration-dentition',
+    sectionId: 'u3-mig-types',
+    title: 'Global Avian Migration Flyways',
+    caption: 'Vector map of major international avian migration flyways including the Central Asian / Indian flyway.',
+    organism: 'Aves',
+    anatomicalSubject: 'Avian migration flyways',
+    figureNumber: 'Fig. 3.4',
   }),
 
   // UNIT 4
@@ -305,7 +319,7 @@ const MANIFEST = [
     organism: 'Pisces',
     anatomicalSubject: 'Dermal scale morphology',
     figureNumber: 'Fig. 4.1',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
     id: 'diag-fish-scales-1905',
@@ -321,6 +335,19 @@ const MANIFEST = [
     figureNumber: 'Fig. 4.2',
   }),
   wikiEntry({
+    id: 'diag-comparative-skeleton-1936',
+    v10: true,
+    unitId: 'unit-4',
+    topicId: 'u4-skeletal',
+    conceptId: 'u4-c04-axial-appendicular-skeleton',
+    sectionId: 'u4-skel-overview',
+    title: 'Comparative Vertebrate Axial & Appendicular Skeleton (1936 Plate)',
+    caption: 'Public-domain comparative skeletal plate illustrating homologous limb and axial osteology.',
+    organism: 'Tetrapoda / Vertebrata',
+    anatomicalSubject: 'Comparative skeletal anatomy',
+    figureNumber: 'Fig. 4.3',
+  }),
+  wikiEntry({
     id: 'diag-autodiastyly',
     fileName: 'Autodiastyly_diagram.png',
     unitId: 'unit-4',
@@ -331,7 +358,124 @@ const MANIFEST = [
     caption: 'High-resolution diagram illustrating palatoquadrate, Meckel’s cartilage, and hyoid arch jaw suspension relationships.',
     organism: 'Gnathostomata',
     anatomicalSubject: 'Jaw suspensorium and visceral arches',
-    figureNumber: 'Fig. 4.3',
+    figureNumber: 'Fig. 4.4',
+  }),
+
+  // UNIT 5
+  wikiEntry({
+    id: 'diag-ruminant-mammal-stomachs',
+    v10: true,
+    unitId: 'unit-5',
+    topicId: 'u5-alimentary',
+    conceptId: 'u5-c02-stomach-ruminant',
+    sectionId: 'u5-oesophagus-stomach',
+    title: 'Comparative Mammalian & Ruminant Stomachs',
+    caption: 'High-resolution comparative diagram showing monogastric vs. four-chambered ruminant (rumen, reticulum, omasum, abomasum) stomachs.',
+    organism: 'Mammalia (Ruminantia)',
+    anatomicalSubject: 'Ruminant stomach chambers',
+    figureNumber: 'Fig. 5.1',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
+    id: 'diag-intestinal-villi',
+    v10: true,
+    unitId: 'unit-5',
+    topicId: 'u5-alimentary',
+    conceptId: 'u5-c03-intestine-spiral-valve-cloaca',
+    sectionId: 'u5-intestine-cloaca',
+    title: 'Intestinal Mucosa & Absorptive Villi',
+    caption: 'Open-access diagram illustrating intestinal villi, microvilli, lacteals, and capillary absorption.',
+    organism: 'Vertebrata',
+    anatomicalSubject: 'Intestinal villi histology',
+    figureNumber: 'Fig. 5.2',
+  }),
+  wikiEntry({
+    id: 'diag-liver-gallbladder',
+    v10: true,
+    unitId: 'unit-5',
+    topicId: 'u5-glands-dentition',
+    conceptId: 'u5-c04-digestive-glands',
+    sectionId: 'u5-glands',
+    title: 'Hepatic & Biliary Anatomy (Liver, Gallbladder & Duodenum)',
+    caption: 'Scalable SVG diagram showing the anatomical relationship of liver lobes, gallbladder, bile duct, and duodenum.',
+    organism: 'Vertebrata (Mammalia)',
+    anatomicalSubject: 'Associated digestive glands (liver & gallbladder)',
+    figureNumber: 'Fig. 5.3',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
+    id: 'diag-mammal-dentition',
+    v10: true,
+    unitId: 'unit-5',
+    topicId: 'u5-glands-dentition',
+    conceptId: 'u5-c05-comparative-dentition',
+    sectionId: 'u5-comp-dentition',
+    title: 'Mammalian Heterodont Dentition (Skull Specimen)',
+    caption: 'High-resolution specimen photograph showing differentiated incisors, canines, premolars, and molars in situ.',
+    organism: 'Mammalia',
+    anatomicalSubject: 'Heterodont mammalian dentition',
+    imageType: 'specimen-photograph',
+    figureNumber: 'Fig. 5.4',
+  }),
+
+  // UNIT 6
+  wikiEntry({
+    id: 'diag-mammalian-alveoli',
+    v10: true,
+    unitId: 'unit-6',
+    topicId: 'u6-comp-resp',
+    conceptId: 'u6-c03-pulmonary-amphibia-reptilia-mammalia',
+    sectionId: 'u6-pulmonary',
+    title: 'Mammalian Pulmonary Alveoli & Capillary Gas Exchange',
+    caption: 'High-resolution CC0 anatomical plate (2000×1493 px) illustrating terminal bronchioles, alveolar sacs, and pulmonary capillary networks.',
+    organism: 'Mammalia',
+    anatomicalSubject: 'Alveolar lung gas exchange',
+    figureNumber: 'Fig. 6.1',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+
+  // UNIT 7
+  wikiEntry({
+    id: 'diag-foramen-panizza',
+    v10: true,
+    unitId: 'unit-7',
+    topicId: 'u7-circulatory',
+    conceptId: 'u7-c01-heart-evolution',
+    sectionId: 'u7-heart-evol',
+    title: 'Crocodilian Four-Chambered Heart & Foramen of Panizza',
+    caption: 'Vector schematic illustrating complete ventricular septation and right-to-left shunt via the Foramen of Panizza.',
+    organism: 'Crocodilia (Reptilia)',
+    anatomicalSubject: 'Crocodilian heart & aortic shunt',
+    figureNumber: 'Fig. 7.1',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
+    id: 'diag-hepatic-portal-vein',
+    v10: true,
+    unitId: 'unit-7',
+    topicId: 'u7-circulatory',
+    conceptId: 'u7-c03-portal-systems',
+    sectionId: 'u7-heart-evol',
+    title: 'Hepatic Portal Vein System (OpenStax Anatomy & Physiology)',
+    caption: 'High-resolution OpenStax illustration (1583×1021 px, CC BY 3.0) tracing venous drainage from the gastrointestinal tract through the hepatic portal vein to the liver.',
+    organism: 'Vertebrata (Mammalia)',
+    anatomicalSubject: 'Hepatic portal system',
+    figureNumber: 'Fig. 7.2',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
+    id: 'diag-embryo-pronephros-metanephros',
+    v10: true,
+    unitId: 'unit-7',
+    topicId: 'u7-urinogenital',
+    conceptId: 'u7-c04-kidney-succession',
+    sectionId: 'u7-kidney-succ',
+    title: 'Vertebrate Kidney Succession & Urinogenital Ducts (Pronephros–Mesonephros–Metanephros)',
+    caption: 'Public-domain embryological plate showing pronephros, mesonephros, metanephros, Wolffian/Müllerian ducts, and genital ridge.',
+    organism: 'Vertebrata',
+    anatomicalSubject: 'Kidney succession and urinogenital ducts',
+    figureNumber: 'Fig. 7.3',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
 
   // UNIT 8
@@ -347,7 +491,7 @@ const MANIFEST = [
     organism: 'Vertebrata',
     anatomicalSubject: 'Embryonic and regional brain plan',
     figureNumber: 'Fig. 8.1',
-    verificationStatus: 'scientifically-reviewed',
+    verificationStatus: 'metadata-verified',
   }),
   wikiEntry({
     id: 'diag-brain-morph-units',

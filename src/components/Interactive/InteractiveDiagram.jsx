@@ -67,6 +67,7 @@ export function InteractiveDiagram({
   const [panStart, setPanStart] = useState({ x: 0, y: 0 });
   const [showPins, setShowPins] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
+  const [showCredits, setShowCredits] = useState(false);
 
   const [quizMode, setQuizMode] = useState(false);
   const [quizQueue, setQuizQueue] = useState([]);
@@ -103,6 +104,7 @@ export function InteractiveDiagram({
     setKeyFilter('');
     setZoom(1);
     setPan({ x: 0, y: 0 });
+    setShowCredits(false);
     onView?.(diagram);
   }, [activeIdx, diagram.id]);
 
@@ -552,7 +554,70 @@ export function InteractiveDiagram({
           )
         )}
 
-        <div className="pt-1" />
+        <div className="pt-2 border-t border-[var(--za-border)]/60">
+          <button
+            type="button"
+            onClick={() => setShowCredits((c) => !c)}
+            className="no-print inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--za-muted)] hover:text-[#123E33] dark:hover:text-[#D8EDB9] cursor-pointer"
+          >
+            <Info className="w-3.5 h-3.5 text-[#40976D]" />
+            <span>Image credits &amp; license</span>
+          </button>
+
+          {showCredits && (
+            <div className="mt-2 rounded-xl bg-[var(--za-bg)] border border-[var(--za-border)] p-3 text-[11px] text-[var(--za-muted)] space-y-1">
+              <div>
+                <strong className="text-[var(--za-text)]">Author / Attribution:</strong> {attribution}
+              </div>
+              {diagram.license && (
+                <div>
+                  <strong className="text-[var(--za-text)]">License:</strong>{' '}
+                  {diagram.licenseUrl ? (
+                    <a
+                      href={diagram.licenseUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[#40976D] hover:underline"
+                    >
+                      {diagram.license}
+                    </a>
+                  ) : (
+                    diagram.license
+                  )}
+                </div>
+              )}
+              {(diagram.sourcePageUrl || diagram.originalImageUrl) && (
+                <div className="flex flex-wrap gap-3 pt-0.5">
+                  {diagram.sourcePageUrl && (
+                    <a
+                      href={diagram.sourcePageUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[#40976D] hover:underline font-semibold inline-flex items-center gap-1"
+                    >
+                      Source page <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                  {diagram.originalImageUrl && (
+                    <a
+                      href={diagram.originalImageUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[#40976D] hover:underline font-semibold inline-flex items-center gap-1"
+                    >
+                      Original file <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </div>
+              )}
+              {diagram.verificationStatus && (
+                <div>
+                  <strong className="text-[var(--za-text)]">Verification:</strong> {diagram.verificationStatus}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
