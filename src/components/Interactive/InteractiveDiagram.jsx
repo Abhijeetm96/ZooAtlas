@@ -145,10 +145,14 @@ export function InteractiveDiagram({
         <div className="min-w-0 flex-1">
           <div className="text-[10px] font-bold uppercase tracking-wider text-[#40976D]">
             {hotspots.length > 0
-              ? 'Interactive Anatomical Diagram'
+              ? 'Interactive Anatomy'
+              : diagram.imageType === 'specimen-photograph'
+              ? 'Specimen Photograph'
+              : diagram.imageType === 'conceptual-schematic' || (!diagram.imageUrl && hotspots.length === 0)
+              ? 'Conceptual Schematic'
               : anatomicalKey.length > 0
-              ? 'Scientific Reference Plate + Key'
-              : 'Scientific Reference Plate'}
+              ? `Scientific Illustration · ${anatomicalKey.length}-Label Key`
+              : 'Scientific Illustration'}
           </div>
           <h3 className="font-heading text-sm sm:text-base font-bold text-[var(--za-text)] leading-snug">
             <FormattedText text={diagram.title} />

@@ -15,6 +15,7 @@ import { GLOSSARY_ENTRIES } from '../src/data/glossary.js';
 import { TOPIC_MAPPINGS, SECTION_OVERRIDES, CONCEPT_OVERRIDES, resolveConceptResources } from '../src/data/conceptMap.js';
 import { V5_TOPIC_MODULES } from '../src/data/v5Modules.js';
 import { MODERN_PHYLOGENETIC_CLADES, CONVENTIONAL_CLASSIFICATION } from '../src/data/classificationTree.js';
+import { CONCEPT_REQUIRED_SUBJECTS } from '../src/data/conceptSubjects.js';
 
 const scientificIllustrations = JSON.parse(
   fs.readFileSync(new URL('../src/data/scientificIllustrations.json', import.meta.url), 'utf8')
@@ -57,12 +58,32 @@ for (const u of UNITS) {
   for (const q of UNIT_EXTRAS[u.id]?.quiz || []) checkUnique(quizIds, q.id, 'quizId');
 }
 
-// Register curated Wikimedia illustrations & verify local asset files exist
+// Register curated Wikimedia illustrations & verify 1:1 reconciliation with public/illustrations/
+const expectedLocalPaths = new Set();
 for (const ill of scientificIllustrations) {
   diagramIds.add(ill.id);
+  expectedLocalPaths.add(`public/${ill.localImagePath}`.replace(/\\/g, '/'));
   const fullPath = new URL(`../public/${ill.localImagePath}`, import.meta.url);
   if (!fs.existsSync(fullPath)) {
     errors.push(`Missing local illustration file: public/${ill.localImagePath}`);
+  }
+}
+
+// Reconcile actual files on disk under public/illustrations/ against scientificIllustrations.json
+function walkFiles(dir) {
+  const results = [];
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) results.push(...walkFiles(p));
+    else results.push(p);
+  }
+  return results;
+}
+const actualDiskFiles = walkFiles('public/illustrations').map((p) => p.replace(/\\/g, '/'));
+for (const diskFile of actualDiskFiles) {
+  if (!expectedLocalPaths.has(diskFile)) {
+    errors.push(`Unregistered file in public/illustrations/: ${diskFile}`);
   }
 }
 
@@ -160,12 +181,8 @@ for (const u of UNITS) {
 }
 
 console.table(rows);
-console.log(`Total concepts: ${ALL_CONCEPTS.length} | Figures: ${FIGURE_MANIFEST.length} | Glossary: ${GLOSSARY_ENTRIES.length} | Refs: ${Object.keys(SCIENTIFIC_REFERENCES).length}`);
-console.log(`Validation errors: ${errors.length}`);
-if (errors.length > 0) {
-  console.error(errors.join('\n'));
-  process.exit(1);
-}
+console.log(`Total concepts: ${ALL_CONCEPTS.length} | Figures: ${FIGURE_MANIFEST.length} | Curated files on disk: ${actualDiskFiles.length} | Glossary: ${GLOSSARY_ENTRIES.length} | Refs: ${Object.keys(SCIENTIFIC_REFERENCES).length}`);
+console.log(`Initial schema errors: ${errors.length}`);
 
 // Write auto-generated COVERAGE_REPORT.md
 const mdLines = [
@@ -216,20 +233,36 @@ for (const c of ALL_CONCEPTS) {
   });
 }
 
-// Generate CONCEPT_IMAGE_REQUIREMENTS.json
+// Generate CONCEPT_IMAGE_REQUIREMENTS.json (true visual-subject-level matrix)
 const conceptReqs = ALL_CONCEPTS.map((c) => {
   const rr = resolverResults.find((r) => r.conceptId === c.id);
   const resolved = rr.resolvedDiagramIds;
   const hasCurated = resolved.some((id) => Boolean(ILL_BY_ID[id]));
   const hasLegacy = resolved.some((id) => !ILL_BY_ID[id]);
-  const subjects = (c.anatomicalSubjects && c.anatomicalSubjects.length > 0)
-    ? c.anatomicalSubjects
-    : [c.title];
+  const explicitSubjects = CONCEPT_REQUIRED_SUBJECTS[c.id] || [
+    { subject: c.title, taxon: c.unitId, type: 'scientific-illustration' },
+  ];
+
+  const subjectRows = explicitSubjects.map((sub, idx) => ({
+    requirementId: `req-${c.id}-${idx + 1}`,
+    conceptId: c.id,
+    anatomicalSubject: sub.subject,
+    requiredTaxon: sub.taxon,
+    requiredIllustrationType: sub.type,
+    assignedFigureIds: rr.expectedDiagramIds,
+    resolvedFigureIds: resolved,
+    completionStatus: resolved.length === 0
+      ? 'pending-open-source'
+      : hasCurated
+      ? 'curated-plate-assigned'
+      : 'legacy-schematic-only',
+  }));
+
   return {
     conceptId: c.id,
     unitId: c.unitId,
     title: c.title,
-    requiredVisualSubjects: subjects,
+    requiredVisualSubjects: subjectRows,
     assignedDiagramIds: rr.expectedDiagramIds,
     resolvedDiagramIds: resolved,
     hasCuratedPlate: hasCurated,
@@ -242,6 +275,19 @@ const conceptReqs = ALL_CONCEPTS.map((c) => {
   };
 });
 fs.writeFileSync('CONCEPT_IMAGE_REQUIREMENTS.json', JSON.stringify(conceptReqs, null, 2));
+
+const allSubjects = conceptReqs.flatMap((c) => c.requiredVisualSubjects);
+const curatedSubjects = allSubjects.filter((s) => s.completionStatus === 'curated-plate-assigned').length;
+const legacySubjects = allSubjects.filter((s) => s.completionStatus === 'legacy-schematic-only').length;
+const pendingSubjects = allSubjects.filter((s) => s.completionStatus === 'pending-open-source').length;
+
+// Final validation gate AFTER resolver & file reconciliation tests
+console.log(`Visual subjects: ${allSubjects.length} | Curated: ${curatedSubjects} | Legacy-only: ${legacySubjects} | Pending: ${pendingSubjects}`);
+console.log(`Final validation errors: ${errors.length}`);
+if (errors.length > 0) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
 
 // Write IMAGE_MAPPING_TEST_REPORT.md
 const mappingMd = [

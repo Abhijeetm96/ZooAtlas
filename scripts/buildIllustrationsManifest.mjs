@@ -3,9 +3,11 @@ import fs from 'fs';
 const wiki1 = JSON.parse(fs.readFileSync('scripts/cache/wikimedia_metadata.json', 'utf8'));
 const wiki2 = JSON.parse(fs.readFileSync('scripts/cache/wikimedia_v10_resolved.json', 'utf8'));
 const wiki3 = JSON.parse(fs.readFileSync('scripts/cache/wikimedia_v11_resolved.json', 'utf8'));
+const wiki4 = JSON.parse(fs.readFileSync('scripts/cache/wikimedia_v12_resolved.json', 'utf8'));
 const byFile = Object.fromEntries(wiki1.map((w) => [w.fileName, w]));
 const byIdV10 = Object.fromEntries(wiki2.map((w) => [w.id, w]));
 const byIdV11 = Object.fromEntries(wiki3.map((w) => [w.id, w]));
+const byIdV12 = Object.fromEntries(wiki4.map((w) => [w.id, w]));
 
 const AMPHIOXUS_32_KEY = [
   { number: 1, structure: 'Buccal cirrus', note: 'Sensory & straining tentacles fringing the oral hood' },
@@ -43,7 +45,7 @@ const AMPHIOXUS_32_KEY = [
 ];
 
 function wikiEntry(cfg) {
-  const m = cfg.v11 ? byIdV11[cfg.id] : cfg.v10 ? byIdV10[cfg.id] : byFile[cfg.fileName];
+  const m = cfg.v12 ? byIdV12[cfg.id] : cfg.v11 ? byIdV11[cfg.id] : cfg.v10 ? byIdV10[cfg.id] : byFile[cfg.fileName];
   if (!m) throw new Error(`Missing Wikimedia cache for ${cfg.id || cfg.fileName}`);
   return {
     id: cfg.id,
@@ -131,6 +133,20 @@ const MANIFEST = [
     organism: 'Balanoglossus (Tornaria larva)',
     anatomicalSubject: 'Tornaria larval anatomy and development',
     figureNumber: 'Fig. 1.4',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
+    id: 'diag-pikaia-fossil',
+    v12: true,
+    unitId: 'unit-1',
+    topicId: 'u1-origin',
+    conceptId: 'u1-c05-paedomorphosis-fossils',
+    sectionId: 'u1-origin-fossils',
+    title: 'Pikaia gracilens — Burgess Shale Stem Chordate Reconstruction',
+    caption: 'Vector anatomical reconstruction (1264×430, CC BY-SA 3.0) of Middle Cambrian Pikaia gracilens showing myomeres and dorsal axial organ.',
+    organism: 'Pikaia gracilens',
+    anatomicalSubject: 'Cambrian stem-chordate anatomy',
+    figureNumber: 'Fig. 1.6',
     verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
@@ -238,6 +254,20 @@ const MANIFEST = [
     verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
+    id: 'diag-tunicate-internal',
+    v12: true,
+    unitId: 'unit-2',
+    topicId: 'u2-urochordata',
+    conceptId: 'u2-c13-uro-classification',
+    sectionId: 'u2-uro-gen',
+    title: 'Ascidia — Tunicate Internal & Branchial Anatomy',
+    caption: 'Public-domain anatomical plate of Ascidia illustrating branchial basket, endostyle, siphons, and U-shaped digestive tract (comparative reference for Urochordata; not species-specific to Herdmania).',
+    organism: 'Ascidia (Urochordata)',
+    anatomicalSubject: 'General ascidian internal anatomy',
+    figureNumber: 'Fig. 2.8',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
     id: 'diag-amphioxus-1911-dissection',
     fileName: '1911_Britannica_-_Amphioxus_lauceolatus.png',
     unitId: 'unit-2',
@@ -322,6 +352,20 @@ const MANIFEST = [
     anatomicalSubject: 'Transitional theropod-avian fossil anatomy',
     imageType: 'specimen-photograph',
     figureNumber: 'Fig. 3.5',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
+    id: 'diag-mammalia-phylogeny',
+    v12: true,
+    unitId: 'unit-3',
+    topicId: 'u3-classification',
+    conceptId: 'u3-c06-mammalia-classification',
+    sectionId: 'u3-class-mammalia',
+    title: 'Class Mammalia — Phylogenetic Classification (Prototheria, Metatheria, Eutheria)',
+    caption: 'English-labelled phylogenetic classification diagram of Mammalia showing Monotremata, Marsupialia, and major Placentalia clades.',
+    organism: 'Mammalia',
+    anatomicalSubject: 'Mammalian phylogeny and classification',
+    figureNumber: 'Fig. 3.6',
     verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
@@ -453,6 +497,20 @@ const MANIFEST = [
 
   // UNIT 6
   wikiEntry({
+    id: 'diag-amphibian-lung',
+    v12: true,
+    unitId: 'unit-6',
+    topicId: 'u6-comp-resp',
+    conceptId: 'u6-c03-pulmonary-amphibia-reptilia-mammalia',
+    sectionId: 'u6-pulmonary',
+    title: 'Amphibian (Frog) Internal Anatomy & Simple Saccular Lungs',
+    caption: 'Labelled anatomical diagram (1248×1668 px, CC BY 2.0) showing the simple saccular lungs and visceral layout of an anuran amphibian.',
+    organism: 'Anura (Amphibia)',
+    anatomicalSubject: 'Amphibian pulmonary anatomy',
+    figureNumber: 'Fig. 6.2',
+    verificationStatus: 'anatomy-checked-against-source',
+  }),
+  wikiEntry({
     id: 'diag-mammalian-alveoli',
     v10: true,
     unitId: 'unit-6',
@@ -539,6 +597,20 @@ const MANIFEST = [
     organism: 'Vertebrata',
     anatomicalSubject: 'Prosomeric and vesicular brain organization',
     figureNumber: 'Fig. 8.2',
+  }),
+  wikiEntry({
+    id: 'diag-bird-brain',
+    v12: true,
+    unitId: 'unit-8',
+    topicId: 'u8-brain-comparative',
+    conceptId: 'u8-c04-brain-aves-mammalia',
+    sectionId: 'u8-brain-mammalia',
+    title: 'Avian Brain Anatomy (Passerine Pallium, Cerebellum & Brainstem)',
+    caption: 'Sagittal avian brain illustration (885×583 px, CC BY-SA 3.0) showing nidopallium, hyperpallium, cerebellum, and brainstem pathways.',
+    organism: 'Aves (Passeriformes)',
+    anatomicalSubject: 'Avian brain anatomy',
+    figureNumber: 'Fig. 8.4',
+    verificationStatus: 'anatomy-checked-against-source',
   }),
   wikiEntry({
     id: 'diag-encephalon',

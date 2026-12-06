@@ -4,7 +4,20 @@
     "unitId": "unit-1",
     "title": "The Chordate Body Plan (4 Hallmarks + Endostyle)",
     "requiredVisualSubjects": [
-      "The Chordate Body Plan (4 Hallmarks + Endostyle)"
+      {
+        "requirementId": "req-u1-c01-chordate-body-plan-1",
+        "conceptId": "u1-c01-chordate-body-plan",
+        "anatomicalSubject": "Notochord, dorsal hollow nerve cord, pharyngeal slits, post-anal tail & endostyle (lateral)",
+        "requiredTaxon": "Generalized Chordate",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-chordate-plan"
+        ],
+        "resolvedFigureIds": [
+          "diag-chordate-plan"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-chordate-plan"
@@ -21,51 +34,70 @@
     "unitId": "unit-1",
     "title": "Reading the Phylogenetic Tree: Olfactores vs. Ambulacraria",
     "requiredVisualSubjects": [
-      "Reading the Phylogenetic Tree: Olfactores vs. Ambulacraria"
+      {
+        "requirementId": "req-u1-c02-phylogenetic-tree-1",
+        "conceptId": "u1-c02-phylogenetic-tree",
+        "anatomicalSubject": "Deuterostome phylogenetic tree (Ambulacraria vs. Olfactores)",
+        "requiredTaxon": "Deuterostomia",
+        "requiredIllustrationType": "phylogenetic-tree",
+        "assignedFigureIds": [],
+        "resolvedFigureIds": [],
+        "completionStatus": "pending-open-source"
+      }
     ],
-    "assignedDiagramIds": [
-      "diag-chordate-plan"
-    ],
-    "resolvedDiagramIds": [
-      "diag-chordate-plan"
-    ],
-    "hasCuratedPlate": true,
+    "assignedDiagramIds": [],
+    "resolvedDiagramIds": [],
+    "hasCuratedPlate": false,
     "hasLegacySchematic": false,
-    "status": "curated-plate-resolved"
+    "status": "missing-illustration"
   },
   {
     "conceptId": "u1-c03-embryology-pax",
     "unitId": "unit-1",
     "title": "Embryology & Developmental Evidence (Pax1/9 & Enterocoely)",
     "requiredVisualSubjects": [
-      "Embryology & Developmental Evidence (Pax1/9 & Enterocoely)"
+      {
+        "requirementId": "req-u1-c03-embryology-pax-1",
+        "conceptId": "u1-c03-embryology-pax",
+        "anatomicalSubject": "Radial cleavage, enterocoely & pharyngeal Pax1/9 expression",
+        "requiredTaxon": "Deuterostomia",
+        "requiredIllustrationType": "embryological-diagram",
+        "assignedFigureIds": [],
+        "resolvedFigureIds": [],
+        "completionStatus": "pending-open-source"
+      }
     ],
-    "assignedDiagramIds": [
-      "diag-tornaria-wikimedia",
-      "diag-chordate-plan"
-    ],
-    "resolvedDiagramIds": [
-      "diag-tornaria-wikimedia",
-      "diag-chordate-plan"
-    ],
-    "hasCuratedPlate": true,
+    "assignedDiagramIds": [],
+    "resolvedDiagramIds": [],
+    "hasCuratedPlate": false,
     "hasLegacySchematic": false,
-    "status": "curated-plate-resolved"
+    "status": "missing-illustration"
   },
   {
     "conceptId": "u1-c04-historical-theories",
     "unitId": "unit-1",
     "title": "Historical Origin Theories (Annelid Inversion, Garstang, Romer)",
     "requiredVisualSubjects": [
-      "Historical Origin Theories (Annelid Inversion, Garstang, Romer)"
+      {
+        "requirementId": "req-u1-c04-historical-theories-1",
+        "conceptId": "u1-c04-historical-theories",
+        "anatomicalSubject": "Historical Origin Theories (Annelid Inversion, Garstang, Romer)",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-ascidians-balano-1905"
+        ],
+        "resolvedFigureIds": [
+          "diag-ascidians-balano-1905"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
-      "diag-ascidians-balano-1905",
-      "diag-chordate-plan"
+      "diag-ascidians-balano-1905"
     ],
     "resolvedDiagramIds": [
-      "diag-ascidians-balano-1905",
-      "diag-chordate-plan"
+      "diag-ascidians-balano-1905"
     ],
     "hasCuratedPlate": true,
     "hasLegacySchematic": false,
@@ -76,13 +108,26 @@
     "unitId": "unit-1",
     "title": "Paedomorphosis & Fossil Evidence (Pikaia gracilens)",
     "requiredVisualSubjects": [
-      "Paedomorphosis & Fossil Evidence (Pikaia gracilens)"
+      {
+        "requirementId": "req-u1-c05-paedomorphosis-fossils-1",
+        "conceptId": "u1-c05-paedomorphosis-fossils",
+        "anatomicalSubject": "Pikaia gracilens Burgess Shale stem-chordate anatomy",
+        "requiredTaxon": "Pikaia gracilens",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-pikaia-fossil"
+        ],
+        "resolvedFigureIds": [
+          "diag-pikaia-fossil"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
-      "diag-chordate-plan"
+      "diag-pikaia-fossil"
     ],
     "resolvedDiagramIds": [
-      "diag-chordate-plan"
+      "diag-pikaia-fossil"
     ],
     "hasCuratedPlate": true,
     "hasLegacySchematic": false,
@@ -93,15 +138,26 @@
     "unitId": "unit-1",
     "title": "Protochordates: Tunicates & Cephalochordates Overview",
     "requiredVisualSubjects": [
-      "Protochordates: Tunicates & Cephalochordates Overview"
+      {
+        "requirementId": "req-u1-c06-protochordates-overview-1",
+        "conceptId": "u1-c06-protochordates-overview",
+        "anatomicalSubject": "Protochordates: Tunicates & Cephalochordates Overview",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-ascidians-balano-1905"
+        ],
+        "resolvedFigureIds": [
+          "diag-ascidians-balano-1905"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
-      "diag-ascidians-balano-1905",
-      "diag-chordate-plan"
+      "diag-ascidians-balano-1905"
     ],
     "resolvedDiagramIds": [
-      "diag-ascidians-balano-1905",
-      "diag-chordate-plan"
+      "diag-ascidians-balano-1905"
     ],
     "hasCuratedPlate": true,
     "hasLegacySchematic": false,
@@ -112,24 +168,42 @@
     "unitId": "unit-1",
     "title": "Vertebrate & Tetrapod Classes Overview",
     "requiredVisualSubjects": [
-      "Vertebrate & Tetrapod Classes Overview"
+      {
+        "requirementId": "req-u1-c07-vertebrate-classes-1",
+        "conceptId": "u1-c07-vertebrate-classes",
+        "anatomicalSubject": "Vertebrate & Tetrapod Classes Overview",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [],
+        "resolvedFigureIds": [],
+        "completionStatus": "pending-open-source"
+      }
     ],
-    "assignedDiagramIds": [
-      "diag-chordate-plan"
-    ],
-    "resolvedDiagramIds": [
-      "diag-chordate-plan"
-    ],
-    "hasCuratedPlate": true,
+    "assignedDiagramIds": [],
+    "resolvedDiagramIds": [],
+    "hasCuratedPlate": false,
     "hasLegacySchematic": false,
-    "status": "curated-plate-resolved"
+    "status": "missing-illustration"
   },
   {
     "conceptId": "u1-c08-hemichordata-status",
     "unitId": "unit-1",
     "title": "Phylum Hemichordata: Independent Phylum Status",
     "requiredVisualSubjects": [
-      "Phylum Hemichordata: Independent Phylum Status"
+      {
+        "requirementId": "req-u1-c08-hemichordata-status-1",
+        "conceptId": "u1-c08-hemichordata-status",
+        "anatomicalSubject": "Phylum Hemichordata: Independent Phylum Status",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-acorn-worm-wikimedia"
+        ],
+        "resolvedFigureIds": [
+          "diag-acorn-worm-wikimedia"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-acorn-worm-wikimedia"
@@ -146,7 +220,20 @@
     "unitId": "unit-1",
     "title": "Enteropneusta vs. Pterobranchia & Rhabdopleura Graptolites",
     "requiredVisualSubjects": [
-      "Enteropneusta vs. Pterobranchia & Rhabdopleura Graptolites"
+      {
+        "requirementId": "req-u1-c09-enteropneusta-pterobranchia-1",
+        "conceptId": "u1-c09-enteropneusta-pterobranchia",
+        "anatomicalSubject": "Enteropneusta vs. Pterobranchia & Rhabdopleura Graptolites",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-acorn-worm-wikimedia"
+        ],
+        "resolvedFigureIds": [
+          "diag-acorn-worm-wikimedia"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-acorn-worm-wikimedia"
@@ -163,7 +250,20 @@
     "unitId": "unit-1",
     "title": "Stomochord vs. Notochord: Structural & Developmental Proof",
     "requiredVisualSubjects": [
-      "Stomochord vs. Notochord: Structural & Developmental Proof"
+      {
+        "requirementId": "req-u1-c10-stomochord-vs-notochord-1",
+        "conceptId": "u1-c10-stomochord-vs-notochord",
+        "anatomicalSubject": "Stomochord vs. Notochord: Structural & Developmental Proof",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "resolvedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-balano-ls"
@@ -180,18 +280,29 @@
     "unitId": "unit-1",
     "title": "Balanoglossus: Habit, Habitat & External Morphology",
     "requiredVisualSubjects": [
-      "Balanoglossus: Habit, Habitat & External Morphology"
+      {
+        "requirementId": "req-u1-c11-balano-habitat-morphology-1",
+        "conceptId": "u1-c11-balano-habitat-morphology",
+        "anatomicalSubject": "Balanoglossus external morphology (proboscis, collar, trunk)",
+        "requiredTaxon": "Enteropneusta",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-acorn-worm-wikimedia"
+        ],
+        "resolvedFigureIds": [
+          "diag-acorn-worm-wikimedia"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
-      "diag-balanoglossus",
       "diag-acorn-worm-wikimedia"
     ],
     "resolvedDiagramIds": [
-      "diag-balanoglossus",
       "diag-acorn-worm-wikimedia"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": true,
+    "hasLegacySchematic": false,
     "status": "curated-plate-resolved"
   },
   {
@@ -199,24 +310,42 @@
     "unitId": "unit-1",
     "title": "Balanoglossus: Tripartite Enterocoelic Coelom",
     "requiredVisualSubjects": [
-      "Balanoglossus: Tripartite Enterocoelic Coelom"
+      {
+        "requirementId": "req-u1-c12-balano-coelom-1",
+        "conceptId": "u1-c12-balano-coelom",
+        "anatomicalSubject": "Tripartite coelom (protocoel, mesocoel, metacoel) sections",
+        "requiredTaxon": "Balanoglossus",
+        "requiredIllustrationType": "anatomical-section",
+        "assignedFigureIds": [],
+        "resolvedFigureIds": [],
+        "completionStatus": "pending-open-source"
+      }
     ],
-    "assignedDiagramIds": [
-      "diag-balanoglossus"
-    ],
-    "resolvedDiagramIds": [
-      "diag-balanoglossus"
-    ],
+    "assignedDiagramIds": [],
+    "resolvedDiagramIds": [],
     "hasCuratedPlate": false,
-    "hasLegacySchematic": true,
-    "status": "legacy-schematic-resolved"
+    "hasLegacySchematic": false,
+    "status": "missing-illustration"
   },
   {
     "conceptId": "u1-c13-balano-anterior-complex",
     "unitId": "unit-1",
     "title": "Balanoglossus: Proboscis Skeleton & Anterior Complex",
     "requiredVisualSubjects": [
-      "Balanoglossus: Proboscis Skeleton & Anterior Complex"
+      {
+        "requirementId": "req-u1-c13-balano-anterior-complex-1",
+        "conceptId": "u1-c13-balano-anterior-complex",
+        "anatomicalSubject": "Balanoglossus: Proboscis Skeleton & Anterior Complex",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "resolvedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-balano-ls"
@@ -233,7 +362,20 @@
     "unitId": "unit-1",
     "title": "Balanoglossus: Digestive Tract, Hepatic Caeca & Pygochord",
     "requiredVisualSubjects": [
-      "Balanoglossus: Digestive Tract, Hepatic Caeca & Pygochord"
+      {
+        "requirementId": "req-u1-c14-balano-digestive-1",
+        "conceptId": "u1-c14-balano-digestive",
+        "anatomicalSubject": "Balanoglossus: Digestive Tract, Hepatic Caeca & Pygochord",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "resolvedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-balano-ls"
@@ -250,7 +392,20 @@
     "unitId": "unit-1",
     "title": "Balanoglossus: Ciliary Mucus & Deposit Feeding",
     "requiredVisualSubjects": [
-      "Balanoglossus: Ciliary Mucus & Deposit Feeding"
+      {
+        "requirementId": "req-u1-c15-balano-feeding-1",
+        "conceptId": "u1-c15-balano-feeding",
+        "anatomicalSubject": "Balanoglossus: Ciliary Mucus & Deposit Feeding",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "resolvedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-balano-ls"
@@ -267,7 +422,20 @@
     "unitId": "unit-1",
     "title": "Balanoglossus: Branchial Apparatus & Respiration",
     "requiredVisualSubjects": [
-      "Balanoglossus: Branchial Apparatus & Respiration"
+      {
+        "requirementId": "req-u1-c16-balano-branchial-1",
+        "conceptId": "u1-c16-balano-branchial",
+        "anatomicalSubject": "Balanoglossus: Branchial Apparatus & Respiration",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-balano-ts"
+        ],
+        "resolvedFigureIds": [
+          "diag-balano-ts"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-balano-ts"
@@ -284,7 +452,20 @@
     "unitId": "unit-1",
     "title": "Balanoglossus: Open-Lacunar Blood Vascular System",
     "requiredVisualSubjects": [
-      "Balanoglossus: Open-Lacunar Blood Vascular System"
+      {
+        "requirementId": "req-u1-c17-balano-circulation-1",
+        "conceptId": "u1-c17-balano-circulation",
+        "anatomicalSubject": "Balanoglossus: Open-Lacunar Blood Vascular System",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "resolvedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-balano-ls"
@@ -301,7 +482,20 @@
     "unitId": "unit-1",
     "title": "Balanoglossus: Proboscis Glomerulus & Podocytes",
     "requiredVisualSubjects": [
-      "Balanoglossus: Proboscis Glomerulus & Podocytes"
+      {
+        "requirementId": "req-u1-c18-balano-excretion-1",
+        "conceptId": "u1-c18-balano-excretion",
+        "anatomicalSubject": "Proboscis glomerulus, central sinus, heart vesicle & podocyte ultrafiltration",
+        "requiredTaxon": "Balanoglossus",
+        "requiredIllustrationType": "anatomical-diagram",
+        "assignedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "resolvedFigureIds": [
+          "diag-balano-ls"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-balano-ls"
@@ -318,7 +512,20 @@
     "unitId": "unit-1",
     "title": "Balanoglossus: Nervous System & Hollow Collar Cord",
     "requiredVisualSubjects": [
-      "Balanoglossus: Nervous System & Hollow Collar Cord"
+      {
+        "requirementId": "req-u1-c19-balano-nervous-1",
+        "conceptId": "u1-c19-balano-nervous",
+        "anatomicalSubject": "Balanoglossus: Nervous System & Hollow Collar Cord",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-balano-ts"
+        ],
+        "resolvedFigureIds": [
+          "diag-balano-ts"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-balano-ts"
@@ -335,35 +542,59 @@
     "unitId": "unit-1",
     "title": "Balanoglossus: Reproduction & Early Embryology",
     "requiredVisualSubjects": [
-      "Balanoglossus: Reproduction & Early Embryology"
+      {
+        "requirementId": "req-u1-c20-balano-reproduction-1",
+        "conceptId": "u1-c20-balano-reproduction",
+        "anatomicalSubject": "Balanoglossus: Reproduction & Early Embryology",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-acorn-worm-wikimedia"
+        ],
+        "resolvedFigureIds": [
+          "diag-acorn-worm-wikimedia"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
-      "diag-balanoglossus"
+      "diag-acorn-worm-wikimedia"
     ],
     "resolvedDiagramIds": [
-      "diag-balanoglossus"
+      "diag-acorn-worm-wikimedia"
     ],
-    "hasCuratedPlate": false,
-    "hasLegacySchematic": true,
-    "status": "legacy-schematic-resolved"
+    "hasCuratedPlate": true,
+    "hasLegacySchematic": false,
+    "status": "curated-plate-resolved"
   },
   {
     "conceptId": "u1-c21-tornaria-anatomy",
     "unitId": "unit-1",
     "title": "Tornaria Larva: External & Internal Anatomy",
     "requiredVisualSubjects": [
-      "Tornaria Larva: External & Internal Anatomy"
+      {
+        "requirementId": "req-u1-c21-tornaria-anatomy-1",
+        "conceptId": "u1-c21-tornaria-anatomy",
+        "anatomicalSubject": "Tornaria larva external & internal anatomy (neotroch, telotroch, apical plate)",
+        "requiredTaxon": "Balanoglossus",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-tornaria-wikimedia"
+        ],
+        "resolvedFigureIds": [
+          "diag-tornaria-wikimedia"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
-      "diag-tornaria",
       "diag-tornaria-wikimedia"
     ],
     "resolvedDiagramIds": [
-      "diag-tornaria",
       "diag-tornaria-wikimedia"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": true,
+    "hasLegacySchematic": false,
     "status": "curated-plate-resolved"
   },
   {
@@ -371,18 +602,29 @@
     "unitId": "unit-1",
     "title": "Tornaria Metamorphosis (6 Stages & B. misakiensis Exception)",
     "requiredVisualSubjects": [
-      "Tornaria Metamorphosis (6 Stages & B. misakiensis Exception)"
+      {
+        "requirementId": "req-u1-c22-tornaria-metamorphosis-1",
+        "conceptId": "u1-c22-tornaria-metamorphosis",
+        "anatomicalSubject": "Tornaria Metamorphosis (6 Stages & B. misakiensis Exception)",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-tornaria-wikimedia"
+        ],
+        "resolvedFigureIds": [
+          "diag-tornaria-wikimedia"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
-      "diag-tornaria",
       "diag-tornaria-wikimedia"
     ],
     "resolvedDiagramIds": [
-      "diag-tornaria",
       "diag-tornaria-wikimedia"
     ],
     "hasCuratedPlate": true,
-    "hasLegacySchematic": true,
+    "hasLegacySchematic": false,
     "status": "curated-plate-resolved"
   },
   {
@@ -390,7 +632,20 @@
     "unitId": "unit-1",
     "title": "Phylogenetic Affinities of Balanoglossus",
     "requiredVisualSubjects": [
-      "Phylogenetic Affinities of Balanoglossus"
+      {
+        "requirementId": "req-u1-c23-balano-affinities-1",
+        "conceptId": "u1-c23-balano-affinities",
+        "anatomicalSubject": "Phylogenetic Affinities of Balanoglossus",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-ascidians-balano-1905"
+        ],
+        "resolvedFigureIds": [
+          "diag-ascidians-balano-1905"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-ascidians-balano-1905"
@@ -407,7 +662,20 @@
     "unitId": "unit-1",
     "title": "Comparative Synthesis: Chordates vs. Non-Chordates",
     "requiredVisualSubjects": [
-      "Comparative Synthesis: Chordates vs. Non-Chordates"
+      {
+        "requirementId": "req-u1-c24-chordate-vs-nonchordate-1",
+        "conceptId": "u1-c24-chordate-vs-nonchordate",
+        "anatomicalSubject": "Comparative Synthesis: Chordates vs. Non-Chordates",
+        "requiredTaxon": "unit-1",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-chordate-plan"
+        ],
+        "resolvedFigureIds": [
+          "diag-chordate-plan"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-chordate-plan"
@@ -424,7 +692,20 @@
     "unitId": "unit-2",
     "title": "Subphylum Cephalochordata: Diagnostic Characters & Classification",
     "requiredVisualSubjects": [
-      "Subphylum Cephalochordata: Diagnostic Characters & Classification"
+      {
+        "requirementId": "req-u2-c01-ceph-general-1",
+        "conceptId": "u2-c01-ceph-general",
+        "anatomicalSubject": "Subphylum Cephalochordata: Diagnostic Characters & Classification",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphioxus-external"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus-external"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus-external"
@@ -441,7 +722,22 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Habit, Habitat & External Morphology",
     "requiredVisualSubjects": [
-      "Branchiostoma: Habit, Habitat & External Morphology"
+      {
+        "requirementId": "req-u2-c02-amphioxus-habitat-morph-1",
+        "conceptId": "u2-c02-amphioxus-habitat-morph",
+        "anatomicalSubject": "Branchiostoma complete internal & external anatomy (32-label plate)",
+        "requiredTaxon": "Branchiostoma lanceolatum",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphioxus",
+          "diag-amphioxus-external"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus",
+          "diag-amphioxus-external"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus",
@@ -460,7 +756,22 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Head-to-Tail Notochord & V-Shaped Myotomes",
     "requiredVisualSubjects": [
-      "Branchiostoma: Head-to-Tail Notochord & V-Shaped Myotomes"
+      {
+        "requirementId": "req-u2-c03-amphioxus-axial-myotomes-1",
+        "conceptId": "u2-c03-amphioxus-axial-myotomes",
+        "anatomicalSubject": "Branchiostoma: Head-to-Tail Notochord & V-Shaped Myotomes",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphioxus-external",
+          "diag-amphioxus-dorsal-cs"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus-external",
+          "diag-amphioxus-dorsal-cs"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus-external",
@@ -479,7 +790,22 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Digestive Anatomy & Ileo-Colon Ring",
     "requiredVisualSubjects": [
-      "Branchiostoma: Digestive Anatomy & Ileo-Colon Ring"
+      {
+        "requirementId": "req-u2-c04-amphioxus-digestive-anatomy-1",
+        "conceptId": "u2-c04-amphioxus-digestive-anatomy",
+        "anatomicalSubject": "Amphioxus transverse sections (pharynx, gonads, hepatic caecum)",
+        "requiredTaxon": "Branchiostoma",
+        "requiredIllustrationType": "anatomical-section",
+        "assignedFigureIds": [
+          "diag-amphioxus",
+          "diag-amphioxus-ts"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus",
+          "diag-amphioxus-ts"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus",
@@ -498,7 +824,22 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Ciliary Filter-Feeding Mechanism",
     "requiredVisualSubjects": [
-      "Branchiostoma: Ciliary Filter-Feeding Mechanism"
+      {
+        "requirementId": "req-u2-c05-amphioxus-feeding-1",
+        "conceptId": "u2-c05-amphioxus-feeding",
+        "anatomicalSubject": "Pharyngeal cross-section & ventral endostyle",
+        "requiredTaxon": "Branchiostoma",
+        "requiredIllustrationType": "micrograph",
+        "assignedFigureIds": [
+          "diag-amphioxus-pharynx-cs",
+          "diag-amphioxus-endostyle-cs"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus-pharynx-cs",
+          "diag-amphioxus-endostyle-cs"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus-pharynx-cs",
@@ -517,7 +858,20 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Respiration & Gas Exchange",
     "requiredVisualSubjects": [
-      "Branchiostoma: Respiration & Gas Exchange"
+      {
+        "requirementId": "req-u2-c06-amphioxus-respiration-1",
+        "conceptId": "u2-c06-amphioxus-respiration",
+        "anatomicalSubject": "Branchiostoma: Respiration & Gas Exchange",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphioxus-pharynx-cs"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus-pharynx-cs"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus-pharynx-cs"
@@ -534,7 +888,22 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Closed Circulation & Bulbilli",
     "requiredVisualSubjects": [
-      "Branchiostoma: Closed Circulation & Bulbilli"
+      {
+        "requirementId": "req-u2-c07-amphioxus-circulation-1",
+        "conceptId": "u2-c07-amphioxus-circulation",
+        "anatomicalSubject": "Branchiostoma: Closed Circulation & Bulbilli",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphioxus-circ",
+          "diag-amphioxus-1911-dissection"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus-circ",
+          "diag-amphioxus-1911-dissection"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus-circ",
@@ -553,7 +922,22 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Hepatic Portal-Like Circulation",
     "requiredVisualSubjects": [
-      "Branchiostoma: Hepatic Portal-Like Circulation"
+      {
+        "requirementId": "req-u2-c08-amphioxus-hepatic-portal-1",
+        "conceptId": "u2-c08-amphioxus-hepatic-portal",
+        "anatomicalSubject": "Branchiostoma: Hepatic Portal-Like Circulation",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphioxus-circ",
+          "diag-amphioxus"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus-circ",
+          "diag-amphioxus"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus-circ",
@@ -572,7 +956,20 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Excretion — Cyrtopodocytes vs. Solenocytes",
     "requiredVisualSubjects": [
-      "Branchiostoma: Excretion — Cyrtopodocytes vs. Solenocytes"
+      {
+        "requirementId": "req-u2-c09-amphioxus-excretion-1",
+        "conceptId": "u2-c09-amphioxus-excretion",
+        "anatomicalSubject": "Cyrtopodocytes vs. classical solenocytes ultrastructure",
+        "requiredTaxon": "Branchiostoma",
+        "requiredIllustrationType": "anatomical-diagram",
+        "assignedFigureIds": [
+          "diag-amphioxus-ts"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus-ts"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus-ts"
@@ -589,7 +986,20 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Branchial Nephridia & Hatschek’s Nephridium vs. Pit",
     "requiredVisualSubjects": [
-      "Branchiostoma: Branchial Nephridia & Hatschek’s Nephridium vs. Pit"
+      {
+        "requirementId": "req-u2-c10-amphioxus-branchial-nephridia-1",
+        "conceptId": "u2-c10-amphioxus-branchial-nephridia",
+        "anatomicalSubject": "Segmental branchial nephridia & Hatschek’s nephridium",
+        "requiredTaxon": "Branchiostoma",
+        "requiredIllustrationType": "anatomical-diagram",
+        "assignedFigureIds": [
+          "diag-amphioxus-ts"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus-ts"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus-ts"
@@ -606,7 +1016,22 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Nervous System & Sense Organs",
     "requiredVisualSubjects": [
-      "Branchiostoma: Nervous System & Sense Organs"
+      {
+        "requirementId": "req-u2-c11-amphioxus-nervous-sensory-1",
+        "conceptId": "u2-c11-amphioxus-nervous-sensory",
+        "anatomicalSubject": "Branchiostoma: Nervous System & Sense Organs",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphioxus",
+          "diag-amphioxus-dorsal-cs"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus",
+          "diag-amphioxus-dorsal-cs"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus",
@@ -625,7 +1050,20 @@
     "unitId": "unit-2",
     "title": "Branchiostoma: Reproduction & Larval Asymmetry",
     "requiredVisualSubjects": [
-      "Branchiostoma: Reproduction & Larval Asymmetry"
+      {
+        "requirementId": "req-u2-c12-amphioxus-reproduction-1",
+        "conceptId": "u2-c12-amphioxus-reproduction",
+        "anatomicalSubject": "Branchiostoma: Reproduction & Larval Asymmetry",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphioxus-1911-dissection"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphioxus-1911-dissection"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-amphioxus-1911-dissection"
@@ -642,24 +1080,54 @@
     "unitId": "unit-2",
     "title": "Urochordata (Tunicata): Classification & Oikopleura House",
     "requiredVisualSubjects": [
-      "Urochordata (Tunicata): Classification & Oikopleura House"
+      {
+        "requirementId": "req-u2-c13-uro-classification-1",
+        "conceptId": "u2-c13-uro-classification",
+        "anatomicalSubject": "Urochordata (Tunicata): Classification & Oikopleura House",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-tunicate-internal",
+          "diag-ascidian-tadpole"
+        ],
+        "resolvedFigureIds": [
+          "diag-tunicate-internal",
+          "diag-ascidian-tadpole"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
+      "diag-tunicate-internal",
       "diag-ascidian-tadpole"
     ],
     "resolvedDiagramIds": [
+      "diag-tunicate-internal",
       "diag-ascidian-tadpole"
     ],
-    "hasCuratedPlate": false,
+    "hasCuratedPlate": true,
     "hasLegacySchematic": true,
-    "status": "legacy-schematic-resolved"
+    "status": "curated-plate-resolved"
   },
   {
     "conceptId": "u2-c14-herdmania-morphology",
     "unitId": "unit-2",
     "title": "Herdmania pallida: Taxonomy, Habit & External Morphology",
     "requiredVisualSubjects": [
-      "Herdmania pallida: Taxonomy, Habit & External Morphology"
+      {
+        "requirementId": "req-u2-c14-herdmania-morphology-1",
+        "conceptId": "u2-c14-herdmania-morphology",
+        "anatomicalSubject": "Herdmania pallida: Taxonomy, Habit & External Morphology",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-herdmania"
+        ],
+        "resolvedFigureIds": [
+          "diag-herdmania"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-herdmania"
@@ -676,7 +1144,20 @@
     "unitId": "unit-2",
     "title": "Herdmania: Cellulose-Like Tunicin Test, Spicules & Mantle",
     "requiredVisualSubjects": [
-      "Herdmania: Cellulose-Like Tunicin Test, Spicules & Mantle"
+      {
+        "requirementId": "req-u2-c15-herdmania-tunic-mantle-1",
+        "conceptId": "u2-c15-herdmania-tunic-mantle",
+        "anatomicalSubject": "Herdmania: Cellulose-Like Tunicin Test, Spicules & Mantle",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-herdmania"
+        ],
+        "resolvedFigureIds": [
+          "diag-herdmania"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-herdmania"
@@ -693,7 +1174,20 @@
     "unitId": "unit-2",
     "title": "Herdmania: Branchial Basket & U-Shaped Digestive Tract",
     "requiredVisualSubjects": [
-      "Herdmania: Branchial Basket & U-Shaped Digestive Tract"
+      {
+        "requirementId": "req-u2-c16-herdmania-branchial-digestive-1",
+        "conceptId": "u2-c16-herdmania-branchial-digestive",
+        "anatomicalSubject": "Herdmania: Branchial Basket & U-Shaped Digestive Tract",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-herdmania"
+        ],
+        "resolvedFigureIds": [
+          "diag-herdmania"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-herdmania"
@@ -710,7 +1204,16 @@
     "unitId": "unit-2",
     "title": "Herdmania: Open/Lacunar Circulation & Heartbeat Reversal",
     "requiredVisualSubjects": [
-      "Herdmania: Open/Lacunar Circulation & Heartbeat Reversal"
+      {
+        "requirementId": "req-u2-c17-herdmania-circulation-1",
+        "conceptId": "u2-c17-herdmania-circulation",
+        "anatomicalSubject": "Herdmania tubular heart & advisceral/abvisceral circulation",
+        "requiredTaxon": "Herdmania pallida",
+        "requiredIllustrationType": "anatomical-diagram",
+        "assignedFigureIds": [],
+        "resolvedFigureIds": [],
+        "completionStatus": "pending-open-source"
+      }
     ],
     "assignedDiagramIds": [],
     "resolvedDiagramIds": [],
@@ -723,7 +1226,16 @@
     "unitId": "unit-2",
     "title": "Herdmania: Neural Complex, Dorsal Tubercle & Excretory Uncertainty",
     "requiredVisualSubjects": [
-      "Herdmania: Neural Complex, Dorsal Tubercle & Excretory Uncertainty"
+      {
+        "requirementId": "req-u2-c18-herdmania-neural-complex-1",
+        "conceptId": "u2-c18-herdmania-neural-complex",
+        "anatomicalSubject": "Herdmania cerebral ganglion, neural gland & dorsal tubercle",
+        "requiredTaxon": "Herdmania pallida",
+        "requiredIllustrationType": "anatomical-diagram",
+        "assignedFigureIds": [],
+        "resolvedFigureIds": [],
+        "completionStatus": "pending-open-source"
+      }
     ],
     "assignedDiagramIds": [],
     "resolvedDiagramIds": [],
@@ -736,7 +1248,20 @@
     "unitId": "unit-2",
     "title": "Herdmania: Protogynous Ovotestes & Ascidian Tadpole Larva",
     "requiredVisualSubjects": [
-      "Herdmania: Protogynous Ovotestes & Ascidian Tadpole Larva"
+      {
+        "requirementId": "req-u2-c19-herdmania-reproduction-tadpole-1",
+        "conceptId": "u2-c19-herdmania-reproduction-tadpole",
+        "anatomicalSubject": "Herdmania: Protogynous Ovotestes & Ascidian Tadpole Larva",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-ascidian-tadpole"
+        ],
+        "resolvedFigureIds": [
+          "diag-ascidian-tadpole"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-ascidian-tadpole"
@@ -753,7 +1278,20 @@
     "unitId": "unit-2",
     "title": "Retrogressive Metamorphosis & Amphioxus vs. Herdmania",
     "requiredVisualSubjects": [
-      "Retrogressive Metamorphosis & Amphioxus vs. Herdmania"
+      {
+        "requirementId": "req-u2-c20-retrogressive-metamorphosis-1",
+        "conceptId": "u2-c20-retrogressive-metamorphosis",
+        "anatomicalSubject": "Retrogressive Metamorphosis & Amphioxus vs. Herdmania",
+        "requiredTaxon": "unit-2",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-ascidian-tadpole"
+        ],
+        "resolvedFigureIds": [
+          "diag-ascidian-tadpole"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-ascidian-tadpole"
@@ -770,7 +1308,34 @@
     "unitId": "unit-3",
     "title": "Agnatha & Cyclostomata (Lampreys & Hagfishes)",
     "requiredVisualSubjects": [
-      "Agnatha & Cyclostomata (Lampreys & Hagfishes)"
+      {
+        "requirementId": "req-u3-c01-agnatha-cyclostomata-1",
+        "conceptId": "u3-c01-agnatha-cyclostomata",
+        "anatomicalSubject": "Lamprey (Petromyzon) suctorial oral disc & anatomy",
+        "requiredTaxon": "Petromyzon marinus",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-lamprey-anatomy"
+        ],
+        "resolvedFigureIds": [
+          "diag-lamprey-anatomy"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      },
+      {
+        "requirementId": "req-u3-c01-agnatha-cyclostomata-2",
+        "conceptId": "u3-c01-agnatha-cyclostomata",
+        "anatomicalSubject": "Hagfish (Myxine) anatomy",
+        "requiredTaxon": "Myxiniformes",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-lamprey-anatomy"
+        ],
+        "resolvedFigureIds": [
+          "diag-lamprey-anatomy"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-lamprey-anatomy"
@@ -787,7 +1352,22 @@
     "unitId": "unit-3",
     "title": "Pisces: Chondrichthyes, Osteichthyes & Osmoregulation",
     "requiredVisualSubjects": [
-      "Pisces: Chondrichthyes, Osteichthyes & Osmoregulation"
+      {
+        "requirementId": "req-u3-c02-pisces-classification-osmo-1",
+        "conceptId": "u3-c02-pisces-classification-osmo",
+        "anatomicalSubject": "Pisces: Chondrichthyes, Osteichthyes & Osmoregulation",
+        "requiredTaxon": "unit-3",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-fish-scales",
+          "diag-gill-types"
+        ],
+        "resolvedFigureIds": [
+          "diag-fish-scales",
+          "diag-gill-types"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-fish-scales",
@@ -806,7 +1386,22 @@
     "unitId": "unit-3",
     "title": "Class Amphibia: Gymnophiona, Caudata & Anura",
     "requiredVisualSubjects": [
-      "Class Amphibia: Gymnophiona, Caudata & Anura"
+      {
+        "requirementId": "req-u3-c03-amphibia-classification-1",
+        "conceptId": "u3-c03-amphibia-classification",
+        "anatomicalSubject": "Class Amphibia: Gymnophiona, Caudata & Anura",
+        "requiredTaxon": "unit-3",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-axolotl",
+          "diag-axolotl-dev"
+        ],
+        "resolvedFigureIds": [
+          "diag-axolotl",
+          "diag-axolotl-dev"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-axolotl",
@@ -825,7 +1420,22 @@
     "unitId": "unit-3",
     "title": "Class Reptilia: Orders, Temporal Fenestrae & Sauropsida",
     "requiredVisualSubjects": [
-      "Class Reptilia: Orders, Temporal Fenestrae & Sauropsida"
+      {
+        "requirementId": "req-u3-c04-reptilia-classification-skulls-1",
+        "conceptId": "u3-c04-reptilia-classification-skulls",
+        "anatomicalSubject": "Class Reptilia: Orders, Temporal Fenestrae & Sauropsida",
+        "requiredTaxon": "unit-3",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-snake-skull",
+          "diag-snake-fangs"
+        ],
+        "resolvedFigureIds": [
+          "diag-snake-skull",
+          "diag-snake-fangs"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-snake-skull",
@@ -844,7 +1454,24 @@
     "unitId": "unit-3",
     "title": "Class Aves: Palaeognathae, Neognathae & Flight Adaptations",
     "requiredVisualSubjects": [
-      "Class Aves: Palaeognathae, Neognathae & Flight Adaptations"
+      {
+        "requirementId": "req-u3-c05-aves-flight-archaeopteryx-1",
+        "conceptId": "u3-c05-aves-flight-archaeopteryx",
+        "anatomicalSubject": "Class Aves: Palaeognathae, Neognathae & Flight Adaptations",
+        "requiredTaxon": "unit-3",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-archaeopteryx-fossil",
+          "diag-feather",
+          "diag-avian-airsacs"
+        ],
+        "resolvedFigureIds": [
+          "diag-archaeopteryx-fossil",
+          "diag-feather",
+          "diag-avian-airsacs"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-archaeopteryx-fossil",
@@ -865,20 +1492,50 @@
     "unitId": "unit-3",
     "title": "Class Mammalia: Prototheria, Metatheria & Eutheria",
     "requiredVisualSubjects": [
-      "Class Mammalia: Prototheria, Metatheria & Eutheria"
+      {
+        "requirementId": "req-u3-c06-mammalia-classification-1",
+        "conceptId": "u3-c06-mammalia-classification",
+        "anatomicalSubject": "Mammalian phylogeny (Prototheria, Metatheria, Eutheria)",
+        "requiredTaxon": "Mammalia",
+        "requiredIllustrationType": "phylogenetic-tree",
+        "assignedFigureIds": [
+          "diag-mammalia-phylogeny"
+        ],
+        "resolvedFigureIds": [
+          "diag-mammalia-phylogeny"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
-    "assignedDiagramIds": [],
-    "resolvedDiagramIds": [],
-    "hasCuratedPlate": false,
+    "assignedDiagramIds": [
+      "diag-mammalia-phylogeny"
+    ],
+    "resolvedDiagramIds": [
+      "diag-mammalia-phylogeny"
+    ],
+    "hasCuratedPlate": true,
     "hasLegacySchematic": false,
-    "status": "missing-illustration"
+    "status": "curated-plate-resolved"
   },
   {
     "conceptId": "u3-c07-snake-identification",
     "unitId": "unit-3",
     "title": "Poisonous vs. Non-Poisonous Snakes (Key Characters & Safety)",
     "requiredVisualSubjects": [
-      "Poisonous vs. Non-Poisonous Snakes (Key Characters & Safety)"
+      {
+        "requirementId": "req-u3-c07-snake-identification-1",
+        "conceptId": "u3-c07-snake-identification",
+        "anatomicalSubject": "Poisonous vs. Non-Poisonous Snakes (Key Characters & Safety)",
+        "requiredTaxon": "unit-3",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-snake-scales"
+        ],
+        "resolvedFigureIds": [
+          "diag-snake-scales"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-snake-scales"
@@ -895,7 +1552,38 @@
     "unitId": "unit-3",
     "title": "Snake Fang Dentition & Viperid Biting Mechanism",
     "requiredVisualSubjects": [
-      "Snake Fang Dentition & Viperid Biting Mechanism"
+      {
+        "requirementId": "req-u3-c08-snake-biting-mechanism-1",
+        "conceptId": "u3-c08-snake-biting-mechanism",
+        "anatomicalSubject": "Comparative snake fang types (aglyphous, opisthoglyphous, proteroglyphous, solenoglyphous)",
+        "requiredTaxon": "Serpentes",
+        "requiredIllustrationType": "specimen-photograph",
+        "assignedFigureIds": [
+          "diag-snake-fangs",
+          "diag-snake-skull"
+        ],
+        "resolvedFigureIds": [
+          "diag-snake-fangs",
+          "diag-snake-skull"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      },
+      {
+        "requirementId": "req-u3-c08-snake-biting-mechanism-2",
+        "conceptId": "u3-c08-snake-biting-mechanism",
+        "anatomicalSubject": "Viperid cranial kinesis & biting lever mechanism",
+        "requiredTaxon": "Viperidae",
+        "requiredIllustrationType": "conceptual-schematic",
+        "assignedFigureIds": [
+          "diag-snake-fangs",
+          "diag-snake-skull"
+        ],
+        "resolvedFigureIds": [
+          "diag-snake-fangs",
+          "diag-snake-skull"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-snake-fangs",
@@ -914,7 +1602,22 @@
     "unitId": "unit-3",
     "title": "Neoteny, Progenesis & Paedogenesis (Axolotl Larva)",
     "requiredVisualSubjects": [
-      "Neoteny, Progenesis & Paedogenesis (Axolotl Larva)"
+      {
+        "requirementId": "req-u3-c09-neoteny-paedogenesis-1",
+        "conceptId": "u3-c09-neoteny-paedogenesis",
+        "anatomicalSubject": "Neoteny, Progenesis & Paedogenesis (Axolotl Larva)",
+        "requiredTaxon": "unit-3",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-axolotl",
+          "diag-axolotl-dev"
+        ],
+        "resolvedFigureIds": [
+          "diag-axolotl",
+          "diag-axolotl-dev"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-axolotl",
@@ -933,7 +1636,22 @@
     "unitId": "unit-3",
     "title": "Avian Migration (Types, Indian Flyways & Navigation)",
     "requiredVisualSubjects": [
-      "Avian Migration (Types, Indian Flyways & Navigation)"
+      {
+        "requirementId": "req-u3-c10-bird-migration-dentition-1",
+        "conceptId": "u3-c10-bird-migration-dentition",
+        "anatomicalSubject": "Avian Migration (Types, Indian Flyways & Navigation)",
+        "requiredTaxon": "unit-3",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-bird-migration-flyways",
+          "diag-bird-migration"
+        ],
+        "resolvedFigureIds": [
+          "diag-bird-migration-flyways",
+          "diag-bird-migration"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-bird-migration-flyways",
@@ -952,7 +1670,20 @@
     "unitId": "unit-4",
     "title": "Comparative Vertebrate Integument (Epidermis & Dermis)",
     "requiredVisualSubjects": [
-      "Comparative Vertebrate Integument (Epidermis & Dermis)"
+      {
+        "requirementId": "req-u4-c01-integument-structure-1",
+        "conceptId": "u4-c01-integument-structure",
+        "anatomicalSubject": "Comparative Vertebrate Integument (Epidermis & Dermis)",
+        "requiredTaxon": "unit-4",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-mammalian-skin"
+        ],
+        "resolvedFigureIds": [
+          "diag-mammalian-skin"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-mammalian-skin"
@@ -969,7 +1700,20 @@
     "unitId": "unit-4",
     "title": "Epidermal Derivatives: Scales, Feathers, Hair, Claws & True Horns",
     "requiredVisualSubjects": [
-      "Epidermal Derivatives: Scales, Feathers, Hair, Claws & True Horns"
+      {
+        "requirementId": "req-u4-c02-epidermal-derivatives-1",
+        "conceptId": "u4-c02-epidermal-derivatives",
+        "anatomicalSubject": "Epidermal Derivatives: Scales, Feathers, Hair, Claws & True Horns",
+        "requiredTaxon": "unit-4",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-feather"
+        ],
+        "resolvedFigureIds": [
+          "diag-feather"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-feather"
@@ -986,7 +1730,22 @@
     "unitId": "unit-4",
     "title": "Dermal Derivatives: Fish Scales, Osteoderms & Antlers",
     "requiredVisualSubjects": [
-      "Dermal Derivatives: Fish Scales, Osteoderms & Antlers"
+      {
+        "requirementId": "req-u4-c03-dermal-derivatives-1",
+        "conceptId": "u4-c03-dermal-derivatives",
+        "anatomicalSubject": "Dermal Derivatives: Fish Scales, Osteoderms & Antlers",
+        "requiredTaxon": "unit-4",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-fish-scales",
+          "diag-fish-scales-1905"
+        ],
+        "resolvedFigureIds": [
+          "diag-fish-scales",
+          "diag-fish-scales-1905"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-fish-scales",
@@ -1005,7 +1764,20 @@
     "unitId": "unit-4",
     "title": "Axial & Appendicular Skeleton Overview",
     "requiredVisualSubjects": [
-      "Axial & Appendicular Skeleton Overview"
+      {
+        "requirementId": "req-u4-c04-axial-appendicular-skeleton-1",
+        "conceptId": "u4-c04-axial-appendicular-skeleton",
+        "anatomicalSubject": "Axial & Appendicular Skeleton Overview",
+        "requiredTaxon": "unit-4",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-comparative-skeleton-1936"
+        ],
+        "resolvedFigureIds": [
+          "diag-comparative-skeleton-1936"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-comparative-skeleton-1936"
@@ -1022,7 +1794,20 @@
     "unitId": "unit-4",
     "title": "Evolution of Jaw Suspensorium",
     "requiredVisualSubjects": [
-      "Evolution of Jaw Suspensorium"
+      {
+        "requirementId": "req-u4-c05-jaw-suspensorium-1",
+        "conceptId": "u4-c05-jaw-suspensorium",
+        "anatomicalSubject": "Evolution of Jaw Suspensorium",
+        "requiredTaxon": "unit-4",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-autodiastyly"
+        ],
+        "resolvedFigureIds": [
+          "diag-autodiastyly"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-autodiastyly"
@@ -1039,7 +1824,20 @@
     "unitId": "unit-4",
     "title": "Visceral Arches I–VII & Reichert-Gaupp Middle Ear Ossicles",
     "requiredVisualSubjects": [
-      "Visceral Arches I–VII & Reichert-Gaupp Middle Ear Ossicles"
+      {
+        "requirementId": "req-u4-c06-visceral-arches-ear-ossicles-1",
+        "conceptId": "u4-c06-visceral-arches-ear-ossicles",
+        "anatomicalSubject": "Visceral Arches I–VII & Reichert-Gaupp Middle Ear Ossicles",
+        "requiredTaxon": "unit-4",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-visceral-arches"
+        ],
+        "resolvedFigureIds": [
+          "diag-visceral-arches"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-visceral-arches"
@@ -1056,7 +1854,20 @@
     "unitId": "unit-5",
     "title": "Buccopharyngeal Cavity & Oesophageal Specializations",
     "requiredVisualSubjects": [
-      "Buccopharyngeal Cavity & Oesophageal Specializations"
+      {
+        "requirementId": "req-u5-c01-buccal-oesophagus-1",
+        "conceptId": "u5-c01-buccal-oesophagus",
+        "anatomicalSubject": "Buccopharyngeal Cavity & Oesophageal Specializations",
+        "requiredTaxon": "unit-5",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-tooth-ls"
+        ],
+        "resolvedFigureIds": [
+          "diag-tooth-ls"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-tooth-ls"
@@ -1073,7 +1884,38 @@
     "unitId": "unit-5",
     "title": "Comparative Stomachs: Avian Proventriculus/Gizzard & Ruminant Stomach",
     "requiredVisualSubjects": [
-      "Comparative Stomachs: Avian Proventriculus/Gizzard & Ruminant Stomach"
+      {
+        "requirementId": "req-u5-c02-stomach-ruminant-1",
+        "conceptId": "u5-c02-stomach-ruminant",
+        "anatomicalSubject": "Four-chambered ruminant stomach (rumen, reticulum, omasum, abomasum)",
+        "requiredTaxon": "Ruminantia",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-ruminant-mammal-stomachs",
+          "diag-bird-ruminant"
+        ],
+        "resolvedFigureIds": [
+          "diag-ruminant-mammal-stomachs",
+          "diag-bird-ruminant"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      },
+      {
+        "requirementId": "req-u5-c02-stomach-ruminant-2",
+        "conceptId": "u5-c02-stomach-ruminant",
+        "anatomicalSubject": "Avian crop, proventriculus & muscular gizzard",
+        "requiredTaxon": "Aves",
+        "requiredIllustrationType": "conceptual-schematic",
+        "assignedFigureIds": [
+          "diag-ruminant-mammal-stomachs",
+          "diag-bird-ruminant"
+        ],
+        "resolvedFigureIds": [
+          "diag-ruminant-mammal-stomachs",
+          "diag-bird-ruminant"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-ruminant-mammal-stomachs",
@@ -1092,7 +1934,22 @@
     "unitId": "unit-5",
     "title": "Intestine, Spiral Valve, Caeca & Cloaca Evolution",
     "requiredVisualSubjects": [
-      "Intestine, Spiral Valve, Caeca & Cloaca Evolution"
+      {
+        "requirementId": "req-u5-c03-intestine-spiral-valve-cloaca-1",
+        "conceptId": "u5-c03-intestine-spiral-valve-cloaca",
+        "anatomicalSubject": "Intestine, Spiral Valve, Caeca & Cloaca Evolution",
+        "requiredTaxon": "unit-5",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-intestinal-villi",
+          "diag-spiral-valve"
+        ],
+        "resolvedFigureIds": [
+          "diag-intestinal-villi",
+          "diag-spiral-valve"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-intestinal-villi",
@@ -1111,7 +1968,34 @@
     "unitId": "unit-5",
     "title": "Associated Digestive Glands (Salivary, Liver & Pancreas)",
     "requiredVisualSubjects": [
-      "Associated Digestive Glands (Salivary, Liver & Pancreas)"
+      {
+        "requirementId": "req-u5-c04-digestive-glands-1",
+        "conceptId": "u5-c04-digestive-glands",
+        "anatomicalSubject": "Liver, gallbladder & bile duct anatomy",
+        "requiredTaxon": "Vertebrata",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-liver-gallbladder"
+        ],
+        "resolvedFigureIds": [
+          "diag-liver-gallbladder"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      },
+      {
+        "requirementId": "req-u5-c04-digestive-glands-2",
+        "conceptId": "u5-c04-digestive-glands",
+        "anatomicalSubject": "Pancreas (exocrine/endocrine) & salivary glands",
+        "requiredTaxon": "Vertebrata",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-liver-gallbladder"
+        ],
+        "resolvedFigureIds": [
+          "diag-liver-gallbladder"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-liver-gallbladder"
@@ -1128,7 +2012,24 @@
     "unitId": "unit-5",
     "title": "Comparative Dentition (Attachment, Replacement & Crown Types)",
     "requiredVisualSubjects": [
-      "Comparative Dentition (Attachment, Replacement & Crown Types)"
+      {
+        "requirementId": "req-u5-c05-comparative-dentition-1",
+        "conceptId": "u5-c05-comparative-dentition",
+        "anatomicalSubject": "Comparative Dentition (Attachment, Replacement & Crown Types)",
+        "requiredTaxon": "unit-5",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-mammal-dentition",
+          "diag-tooth-attach",
+          "diag-tooth-ls"
+        ],
+        "resolvedFigureIds": [
+          "diag-mammal-dentition",
+          "diag-tooth-attach",
+          "diag-tooth-ls"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-mammal-dentition",
@@ -1149,7 +2050,16 @@
     "unitId": "unit-6",
     "title": "Cutaneous Respiration & External vs. Cellular Respiration",
     "requiredVisualSubjects": [
-      "Cutaneous Respiration & External vs. Cellular Respiration"
+      {
+        "requirementId": "req-u6-c01-cutaneous-respiration-1",
+        "conceptId": "u6-c01-cutaneous-respiration",
+        "anatomicalSubject": "Amphibian vascularized skin diffusion pathway",
+        "requiredTaxon": "Lissamphibia",
+        "requiredIllustrationType": "anatomical-diagram",
+        "assignedFigureIds": [],
+        "resolvedFigureIds": [],
+        "completionStatus": "pending-open-source"
+      }
     ],
     "assignedDiagramIds": [],
     "resolvedDiagramIds": [],
@@ -1162,7 +2072,20 @@
     "unitId": "unit-6",
     "title": "Branchial Respiration & Counter-Current Exchange",
     "requiredVisualSubjects": [
-      "Branchial Respiration & Counter-Current Exchange"
+      {
+        "requirementId": "req-u6-c02-branchial-countercurrent-1",
+        "conceptId": "u6-c02-branchial-countercurrent",
+        "anatomicalSubject": "Branchial Respiration & Counter-Current Exchange",
+        "requiredTaxon": "unit-6",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-gill-types"
+        ],
+        "resolvedFigureIds": [
+          "diag-gill-types"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-gill-types"
@@ -1179,12 +2102,61 @@
     "unitId": "unit-6",
     "title": "Pulmonary Evolution: Buccal Pump to Alveolar Diaphragm",
     "requiredVisualSubjects": [
-      "Pulmonary Evolution: Buccal Pump to Alveolar Diaphragm"
+      {
+        "requirementId": "req-u6-c03-pulmonary-amphibia-reptilia-mammalia-1",
+        "conceptId": "u6-c03-pulmonary-amphibia-reptilia-mammalia",
+        "anatomicalSubject": "Amphibian simple saccular lungs",
+        "requiredTaxon": "Amphibia",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphibian-lung",
+          "diag-mammalian-alveoli"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphibian-lung",
+          "diag-mammalian-alveoli"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      },
+      {
+        "requirementId": "req-u6-c03-pulmonary-amphibia-reptilia-mammalia-2",
+        "conceptId": "u6-c03-pulmonary-amphibia-reptilia-mammalia",
+        "anatomicalSubject": "Reptilian faveolar/septate lungs",
+        "requiredTaxon": "Reptilia",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphibian-lung",
+          "diag-mammalian-alveoli"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphibian-lung",
+          "diag-mammalian-alveoli"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      },
+      {
+        "requirementId": "req-u6-c03-pulmonary-amphibia-reptilia-mammalia-3",
+        "conceptId": "u6-c03-pulmonary-amphibia-reptilia-mammalia",
+        "anatomicalSubject": "Mammalian alveolar lungs & capillary gas exchange",
+        "requiredTaxon": "Mammalia",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-amphibian-lung",
+          "diag-mammalian-alveoli"
+        ],
+        "resolvedFigureIds": [
+          "diag-amphibian-lung",
+          "diag-mammalian-alveoli"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
+      "diag-amphibian-lung",
       "diag-mammalian-alveoli"
     ],
     "resolvedDiagramIds": [
+      "diag-amphibian-lung",
       "diag-mammalian-alveoli"
     ],
     "hasCuratedPlate": true,
@@ -1196,7 +2168,20 @@
     "unitId": "unit-6",
     "title": "Avian Parabronchial Lung & Two-Cycle Air Sac Ventilation",
     "requiredVisualSubjects": [
-      "Avian Parabronchial Lung & Two-Cycle Air Sac Ventilation"
+      {
+        "requirementId": "req-u6-c04-avian-parabronchial-lungs-1",
+        "conceptId": "u6-c04-avian-parabronchial-lungs",
+        "anatomicalSubject": "Avian Parabronchial Lung & Two-Cycle Air Sac Ventilation",
+        "requiredTaxon": "unit-6",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-avian-airsacs"
+        ],
+        "resolvedFigureIds": [
+          "diag-avian-airsacs"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-avian-airsacs"
@@ -1213,7 +2198,20 @@
     "unitId": "unit-6",
     "title": "Accessory Air-Breathing Organs & Swim Bladders in Fishes",
     "requiredVisualSubjects": [
-      "Accessory Air-Breathing Organs & Swim Bladders in Fishes"
+      {
+        "requirementId": "req-u6-c05-accessory-fish-swim-bladder-1",
+        "conceptId": "u6-c05-accessory-fish-swim-bladder",
+        "anatomicalSubject": "Anabas labyrinth organ, Clarias arborescent organ & Heteropneustes air sac",
+        "requiredTaxon": "Air-breathing Teleostei",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-fish-accessory"
+        ],
+        "resolvedFigureIds": [
+          "diag-fish-accessory"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-fish-accessory"
@@ -1230,7 +2228,22 @@
     "unitId": "unit-7",
     "title": "Evolution of the Vertebrate Heart (2-, 3- & 4-Chambered Plans)",
     "requiredVisualSubjects": [
-      "Evolution of the Vertebrate Heart (2-, 3- & 4-Chambered Plans)"
+      {
+        "requirementId": "req-u7-c01-heart-evolution-1",
+        "conceptId": "u7-c01-heart-evolution",
+        "anatomicalSubject": "Evolution of the Vertebrate Heart (2-, 3- & 4-Chambered Plans)",
+        "requiredTaxon": "unit-7",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-heart-evol",
+          "diag-foramen-panizza"
+        ],
+        "resolvedFigureIds": [
+          "diag-heart-evol",
+          "diag-foramen-panizza"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-heart-evol",
@@ -1249,7 +2262,16 @@
     "unitId": "unit-7",
     "title": "Evolution of Aortic Arches (I–VI) Across Vertebrates",
     "requiredVisualSubjects": [
-      "Evolution of Aortic Arches (I–VI) Across Vertebrates"
+      {
+        "requirementId": "req-u7-c02-aortic-arches-evolution-1",
+        "conceptId": "u7-c02-aortic-arches-evolution",
+        "anatomicalSubject": "Comparative aortic arches I–VI across Pisces, Amphibia, Reptilia, Aves & Mammalia",
+        "requiredTaxon": "Vertebrata",
+        "requiredIllustrationType": "comparative-diagram",
+        "assignedFigureIds": [],
+        "resolvedFigureIds": [],
+        "completionStatus": "pending-open-source"
+      }
     ],
     "assignedDiagramIds": [],
     "resolvedDiagramIds": [],
@@ -1262,7 +2284,20 @@
     "unitId": "unit-7",
     "title": "Hepatic & Renal Portal Systems",
     "requiredVisualSubjects": [
-      "Hepatic & Renal Portal Systems"
+      {
+        "requirementId": "req-u7-c03-portal-systems-1",
+        "conceptId": "u7-c03-portal-systems",
+        "anatomicalSubject": "Hepatic & Renal Portal Systems",
+        "requiredTaxon": "unit-7",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-hepatic-portal-vein"
+        ],
+        "resolvedFigureIds": [
+          "diag-hepatic-portal-vein"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-hepatic-portal-vein"
@@ -1279,7 +2314,22 @@
     "unitId": "unit-7",
     "title": "Tripartite Kidney Succession (Pronephros, Opisthonephros, Metanephros)",
     "requiredVisualSubjects": [
-      "Tripartite Kidney Succession (Pronephros, Opisthonephros, Metanephros)"
+      {
+        "requirementId": "req-u7-c04-kidney-succession-1",
+        "conceptId": "u7-c04-kidney-succession",
+        "anatomicalSubject": "Pronephros, mesonephros/opisthonephros & metanephros succession",
+        "requiredTaxon": "Vertebrata",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-embryo-pronephros-metanephros",
+          "diag-kidney-succession"
+        ],
+        "resolvedFigureIds": [
+          "diag-embryo-pronephros-metanephros",
+          "diag-kidney-succession"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-embryo-pronephros-metanephros",
@@ -1298,7 +2348,20 @@
     "unitId": "unit-7",
     "title": "Wolffian & Müllerian Ducts in Anamniotes vs. Amniotes",
     "requiredVisualSubjects": [
-      "Wolffian & Müllerian Ducts in Anamniotes vs. Amniotes"
+      {
+        "requirementId": "req-u7-c05-urinogenital-ducts-1",
+        "conceptId": "u7-c05-urinogenital-ducts",
+        "anatomicalSubject": "Comparative male & female Wolffian & Müllerian ducts",
+        "requiredTaxon": "Vertebrata",
+        "requiredIllustrationType": "comparative-diagram",
+        "assignedFigureIds": [
+          "diag-embryo-pronephros-metanephros"
+        ],
+        "resolvedFigureIds": [
+          "diag-embryo-pronephros-metanephros"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-embryo-pronephros-metanephros"
@@ -1315,7 +2378,20 @@
     "unitId": "unit-7",
     "title": "Types of Mammalian Uteri (Duplex to Simplex)",
     "requiredVisualSubjects": [
-      "Types of Mammalian Uteri (Duplex to Simplex)"
+      {
+        "requirementId": "req-u7-c06-mammalian-uteri-1",
+        "conceptId": "u7-c06-mammalian-uteri",
+        "anatomicalSubject": "Duplex, bipartite, bicornuate & simplex uterine types",
+        "requiredTaxon": "Eutheria",
+        "requiredIllustrationType": "comparative-diagram",
+        "assignedFigureIds": [
+          "diag-mammalian-uteri"
+        ],
+        "resolvedFigureIds": [
+          "diag-mammalian-uteri"
+        ],
+        "completionStatus": "legacy-schematic-only"
+      }
     ],
     "assignedDiagramIds": [
       "diag-mammalian-uteri"
@@ -1332,7 +2408,22 @@
     "unitId": "unit-8",
     "title": "Embryonic Brain Vesicles (3 Primary -> 5 Secondary) & Ventricles",
     "requiredVisualSubjects": [
-      "Embryonic Brain Vesicles (3 Primary -> 5 Secondary) & Ventricles"
+      {
+        "requirementId": "req-u8-c01-brain-vesicles-ventricles-1",
+        "conceptId": "u8-c01-brain-vesicles-ventricles",
+        "anatomicalSubject": "Embryonic Brain Vesicles (3 Primary -> 5 Secondary) & Ventricles",
+        "requiredTaxon": "unit-8",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-brain-ventricles",
+          "diag-brain-morph-units"
+        ],
+        "resolvedFigureIds": [
+          "diag-brain-ventricles",
+          "diag-brain-morph-units"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-brain-ventricles",
@@ -1351,26 +2442,42 @@
     "unitId": "unit-8",
     "title": "Cranial Nerves (10 Pairs in Anamniotes vs. 12 Pairs in Amniotes)",
     "requiredVisualSubjects": [
-      "Cranial Nerves (10 Pairs in Anamniotes vs. 12 Pairs in Amniotes)"
+      {
+        "requirementId": "req-u8-c02-cranial-nerves-1",
+        "conceptId": "u8-c02-cranial-nerves",
+        "anatomicalSubject": "Cranial nerves I–X (anamniotes) vs. I–XII (amniotes)",
+        "requiredTaxon": "Vertebrata",
+        "requiredIllustrationType": "anatomical-diagram",
+        "assignedFigureIds": [],
+        "resolvedFigureIds": [],
+        "completionStatus": "pending-open-source"
+      }
     ],
-    "assignedDiagramIds": [
-      "diag-brain-ventricles",
-      "diag-mammal-brain-sagittal"
-    ],
-    "resolvedDiagramIds": [
-      "diag-brain-ventricles",
-      "diag-mammal-brain-sagittal"
-    ],
-    "hasCuratedPlate": true,
-    "hasLegacySchematic": true,
-    "status": "curated-plate-resolved"
+    "assignedDiagramIds": [],
+    "resolvedDiagramIds": [],
+    "hasCuratedPlate": false,
+    "hasLegacySchematic": false,
+    "status": "missing-illustration"
   },
   {
     "conceptId": "u8-c03-brain-pisces-amphibia-reptilia",
     "unitId": "unit-8",
     "title": "Brains of Pisces, Amphibia & Reptilia",
     "requiredVisualSubjects": [
-      "Brains of Pisces, Amphibia & Reptilia"
+      {
+        "requirementId": "req-u8-c03-brain-pisces-amphibia-reptilia-1",
+        "conceptId": "u8-c03-brain-pisces-amphibia-reptilia",
+        "anatomicalSubject": "Brains of Pisces, Amphibia & Reptilia",
+        "requiredTaxon": "unit-8",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-encephalon"
+        ],
+        "resolvedFigureIds": [
+          "diag-encephalon"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-encephalon"
@@ -1387,24 +2494,72 @@
     "unitId": "unit-8",
     "title": "Brains of Aves & Mammalia (Cerebellum, Neocortex & Corpus Callosum)",
     "requiredVisualSubjects": [
-      "Brains of Aves & Mammalia (Cerebellum, Neocortex & Corpus Callosum)"
+      {
+        "requirementId": "req-u8-c04-brain-aves-mammalia-1",
+        "conceptId": "u8-c04-brain-aves-mammalia",
+        "anatomicalSubject": "Avian brain (cerebellum & hyperpallium)",
+        "requiredTaxon": "Aves",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-bird-brain",
+          "diag-mammal-brain-sagittal"
+        ],
+        "resolvedFigureIds": [
+          "diag-bird-brain",
+          "diag-mammal-brain-sagittal"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      },
+      {
+        "requirementId": "req-u8-c04-brain-aves-mammalia-2",
+        "conceptId": "u8-c04-brain-aves-mammalia",
+        "anatomicalSubject": "Mammalian sagittal brain (neocortex & corpus callosum)",
+        "requiredTaxon": "Mammalia",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-bird-brain",
+          "diag-mammal-brain-sagittal"
+        ],
+        "resolvedFigureIds": [
+          "diag-bird-brain",
+          "diag-mammal-brain-sagittal"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
+      "diag-bird-brain",
       "diag-mammal-brain-sagittal"
     ],
     "resolvedDiagramIds": [
+      "diag-bird-brain",
       "diag-mammal-brain-sagittal"
     ],
-    "hasCuratedPlate": false,
+    "hasCuratedPlate": true,
     "hasLegacySchematic": true,
-    "status": "legacy-schematic-resolved"
+    "status": "curated-plate-resolved"
   },
   {
     "conceptId": "u8-c05-encephalization-allometry",
     "unitId": "unit-8",
     "title": "Encephalization Quotient (EQ) & Allometric Caveats",
     "requiredVisualSubjects": [
-      "Encephalization Quotient (EQ) & Allometric Caveats"
+      {
+        "requirementId": "req-u8-c05-encephalization-allometry-1",
+        "conceptId": "u8-c05-encephalization-allometry",
+        "anatomicalSubject": "Encephalization Quotient (EQ) & Allometric Caveats",
+        "requiredTaxon": "unit-8",
+        "requiredIllustrationType": "scientific-illustration",
+        "assignedFigureIds": [
+          "diag-mammal-brain-sagittal",
+          "diag-encephalon"
+        ],
+        "resolvedFigureIds": [
+          "diag-mammal-brain-sagittal",
+          "diag-encephalon"
+        ],
+        "completionStatus": "curated-plate-assigned"
+      }
     ],
     "assignedDiagramIds": [
       "diag-mammal-brain-sagittal",
