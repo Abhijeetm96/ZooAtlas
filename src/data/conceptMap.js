@@ -171,19 +171,54 @@ export const TOPIC_MAPPINGS = {
 
   // UNIT 6
   'u6-comp-resp': {
-    diagrams: ['diag-avian-airsacs', 'diag-gill-types'],
+    diagrams: [
+      'diag-fick-cutaneous',
+      'diag-gill-types',
+      'diag-countercurrent-gill',
+      'diag-swimbladder-lung-buds',
+      'diag-buccal-pump-faveolar',
+      'diag-avian-airsacs',
+      'diag-bohr-haldane',
+      'diag-amphibian-lung',
+      'diag-mammalian-alveoli',
+    ],
     sims: ['sim-gill-exchange'],
     walkthroughs: ['wt-avian-respiration'],
-    tables: ['u6-comp-resp-table'],
-    flashcardIds: ['u6-fc2', 'u6-fc3', 'u6-fc4'],
-    quizIds: ['u6-q2', 'u6-q3'],
+    mindMaps: ['mm-respiration'],
+    tables: ['u6-comp-resp-table', 'u6-comp-bird-pathways'],
+    mnemonics: ['mn-u6-vdtu', 'mn-u6-bohr-haldane'],
+    flashcardIds: [
+      'u6-fc2',
+      'u6-fc3',
+      'u6-fc4',
+      'u6-fc5',
+      'u6-fc6',
+      'u6-fc7',
+      'u6-fc8',
+      'u6-fc9',
+      'u6-fc10',
+      'u6-fc11',
+    ],
+    quizIds: [
+      'u6-q2',
+      'u6-q3',
+      'u6-q4',
+      'u6-q5',
+      'u6-q6',
+      'u6-q7',
+      'u6-q8',
+      'u6-q9',
+      'u6-q10',
+      'u6-q11',
+    ],
   },
   'u6-accessory-fish': {
-    diagrams: ['diag-fish-accessory'],
+    diagrams: ['diag-fish-accessory', 'diag-swimbladder-lung-buds'],
     mindMaps: ['mm-respiration'],
+    tables: ['u6-comp-accessory-organs'],
     mnemonics: ['mn-u6-fish'],
-    flashcardIds: ['u6-fc1'],
-    quizIds: ['u6-q1'],
+    flashcardIds: ['u6-fc1', 'u6-fc6', 'u6-fc12'],
+    quizIds: ['u6-q1', 'u6-q12'],
   },
 
   // UNIT 7
@@ -270,9 +305,11 @@ export const SECTION_OVERRIDES = {
   'u5-comp-dentition': { diagrams: ['diag-tooth-attach', 'diag-tooth-ls'], flashcardIds: ['u5-fc4', 'u5-fc5'], quizIds: ['u5-q3'] },
 
   // Unit 6 subtopics
-  'u6-branchial': { diagrams: ['diag-gill-types'], sims: ['sim-gill-exchange'], flashcardIds: ['u6-fc2'], quizIds: ['u6-q2'] },
-  'u6-pulmonary': { diagrams: ['diag-avian-airsacs'], walkthroughs: ['wt-avian-respiration'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc3', 'u6-fc4'], quizIds: ['u6-q3'] },
-  'u6-acc-types': { diagrams: ['diag-fish-accessory'], mnemonics: ['mn-u6-fish'], flashcardIds: ['u6-fc1'], quizIds: ['u6-q1'] },
+  'u6-cutaneous': { diagrams: ['diag-fick-cutaneous', 'diag-amphibian-lung'], tables: ['u6-comp-resp-table'], mnemonics: ['mn-u6-vdtu'], flashcardIds: ['u6-fc7'], quizIds: ['u6-q6'] },
+  'u6-branchial': { diagrams: ['diag-gill-types', 'diag-countercurrent-gill', 'diag-swimbladder-lung-buds'], sims: ['sim-gill-exchange'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc4', 'u6-fc6', 'u6-fc8'], quizIds: ['u6-q3', 'u6-q7', 'u6-q8'] },
+  'u6-pulmonary': { diagrams: ['diag-buccal-pump-faveolar', 'diag-amphibian-lung', 'diag-avian-airsacs', 'diag-mammalian-alveoli'], walkthroughs: ['wt-avian-respiration'], tables: ['u6-comp-resp-table', 'u6-comp-bird-pathways'], mnemonics: ['mn-u6-bohr-haldane'], flashcardIds: ['u6-fc2', 'u6-fc3', 'u6-fc5', 'u6-fc9', 'u6-fc10'], quizIds: ['u6-q2', 'u6-q4', 'u6-q5', 'u6-q9', 'u6-q10'] },
+  'u6-gas-transport': { diagrams: ['diag-bohr-haldane'], mindMaps: ['mm-respiration'], mnemonics: ['mn-u6-bohr-haldane'], flashcardIds: ['u6-fc11'], quizIds: ['u6-q11'] },
+  'u6-acc-types': { diagrams: ['diag-fish-accessory', 'diag-swimbladder-lung-buds'], mindMaps: ['mm-respiration'], tables: ['u6-comp-accessory-organs'], mnemonics: ['mn-u6-fish'], flashcardIds: ['u6-fc1', 'u6-fc6', 'u6-fc12'], quizIds: ['u6-q1', 'u6-q12'] },
 
   // Unit 7 subtopics
   'u7-heart-evol': { diagrams: ['diag-heart-evol'], sims: ['sim-heart-mixing'], walkthroughs: ['wt-heart-evolution'], flashcardIds: ['u7-fc1'], quizIds: ['u7-q1'] },
@@ -368,15 +405,16 @@ export const CONCEPT_OVERRIDES = {
   'u5-c06-gut-wall-embryology-absorption': { diagrams: ['diag-intestinal-villi', 'diag-spiral-valve'], mnemonics: ['mn-u5-study-guide'], flashcardIds: ['u5-fc6'] },
   'u5-c07-pancreas-zymogens-hormones': { diagrams: [], mnemonics: ['mn-u5-study-guide'], flashcardIds: ['u5-fc4'] },
 
-  // Unit 6 (8 concepts)
-  'u6-c01-cutaneous-respiration': { diagrams: [], tables: ['u6-comp-resp-table'] },
-  'u6-c02-branchial-countercurrent': { diagrams: ['diag-gill-types'], sims: ['sim-gill-exchange'], flashcardIds: ['u6-fc2', 'u6-fc4'], quizIds: ['u6-q2'] },
-  'u6-c03-pulmonary-amphibia-reptilia-mammalia': { diagrams: ['diag-amphibian-lung'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc5'], quizIds: ['u6-q5'] },
-  'u6-c04-avian-parabronchial-lungs': { diagrams: ['diag-avian-airsacs'], walkthroughs: ['wt-avian-respiration'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc2', 'u6-fc3'], quizIds: ['u6-q3'] },
-  'u6-c05-accessory-fish-swim-bladder': { diagrams: ['diag-fish-accessory'], mindMaps: ['mm-respiration'], mnemonics: ['mn-u6-fish'], flashcardIds: ['u6-fc1', 'u6-fc6'], quizIds: ['u6-q1'] },
-  'u6-c06-respiratory-surface-mechanics': { diagrams: [], tables: ['u6-comp-resp-table'] },
-  'u6-c07-chondrichthyes-vs-teleost-gills': { diagrams: ['diag-gill-types'], sims: ['sim-gill-exchange'], flashcardIds: ['u6-fc4', 'u6-fc6'] },
-  'u6-c08-mammalian-alveoli-diaphragm': { diagrams: ['diag-mammalian-alveoli'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc5'], quizIds: ['u6-q4'] },
+  // Unit 6 (9 concepts)
+  'u6-c06-respiratory-surface-mechanics': { diagrams: ['diag-fick-cutaneous'], tables: ['u6-comp-resp-table'], mnemonics: ['mn-u6-vdtu'], flashcardIds: ['u6-fc7'], quizIds: ['u6-q6'] },
+  'u6-c01-cutaneous-respiration': { diagrams: ['diag-fick-cutaneous', 'diag-amphibian-lung'], tables: ['u6-comp-resp-table'], mnemonics: ['mn-u6-vdtu'], flashcardIds: ['u6-fc7'], quizIds: ['u6-q6'] },
+  'u6-c02-branchial-countercurrent': { diagrams: ['diag-countercurrent-gill', 'diag-gill-types'], sims: ['sim-gill-exchange'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc4', 'u6-fc8'], quizIds: ['u6-q3', 'u6-q7'] },
+  'u6-c07-chondrichthyes-vs-teleost-gills': { diagrams: ['diag-gill-types', 'diag-swimbladder-lung-buds'], sims: ['sim-gill-exchange'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc6', 'u6-fc8'], quizIds: ['u6-q7', 'u6-q8'] },
+  'u6-c03-pulmonary-amphibia-reptilia-mammalia': { diagrams: ['diag-buccal-pump-faveolar', 'diag-amphibian-lung'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc5', 'u6-fc9'], quizIds: ['u6-q5', 'u6-q9'] },
+  'u6-c04-avian-parabronchial-lungs': { diagrams: ['diag-avian-airsacs'], walkthroughs: ['wt-avian-respiration'], tables: ['u6-comp-bird-pathways', 'u6-comp-resp-table'], mnemonics: ['mn-u6-bohr-haldane'], flashcardIds: ['u6-fc2', 'u6-fc3'], quizIds: ['u6-q2', 'u6-q10'] },
+  'u6-c08-mammalian-alveoli-diaphragm': { diagrams: ['diag-mammalian-alveoli'], tables: ['u6-comp-resp-table'], flashcardIds: ['u6-fc5', 'u6-fc10'], quizIds: ['u6-q4'] },
+  'u6-c09-blood-gas-transport': { diagrams: ['diag-bohr-haldane'], mindMaps: ['mm-respiration'], mnemonics: ['mn-u6-bohr-haldane'], flashcardIds: ['u6-fc11'], quizIds: ['u6-q11'] },
+  'u6-c05-accessory-fish-swim-bladder': { diagrams: ['diag-fish-accessory', 'diag-swimbladder-lung-buds'], mindMaps: ['mm-respiration'], tables: ['u6-comp-accessory-organs'], mnemonics: ['mn-u6-fish'], flashcardIds: ['u6-fc1', 'u6-fc6', 'u6-fc12'], quizIds: ['u6-q1', 'u6-q12'] },
 
   // Unit 7 (8 concepts)
   'u7-c01-heart-evolution': { diagrams: ['diag-heart-evol'], sims: ['sim-heart-mixing'], walkthroughs: ['wt-heart-evolution'], flashcardIds: ['u7-fc1'], quizIds: ['u7-q1'] },

@@ -1,6 +1,6 @@
 # ZooAtlas V14 — Concept-Specific Examination Coverage Report
 
-Generated from `resolveConceptResources()` across **94** concepts.
+Generated from `resolveConceptResources()` across **95** concepts.
 
 | Unit | Concept ID | Concept MCQs | Concept Flashcards | 2M Answers | 4M Answers | 8M Answers |
 |---|---|---:|---:|---:|---:|---:|
@@ -75,14 +75,15 @@ Generated from `resolveConceptResources()` across **94** concepts.
 | unit-5 | `u5-c05-comparative-dentition` | 1 | 2 | 4 | 3 | 0 |
 | unit-5 | `u5-c06-gut-wall-embryology-absorption` | 3 | 1 | 4 | 3 | 1 |
 | unit-5 | `u5-c07-pancreas-zymogens-hormones` | 3 | 1 | 4 | 3 | 0 |
-| unit-6 | `u6-c01-cutaneous-respiration` | 5 | 6 | 3 | 2 | 1 |
-| unit-6 | `u6-c02-branchial-countercurrent` | 1 | 2 | 3 | 2 | 1 |
-| unit-6 | `u6-c03-pulmonary-amphibia-reptilia-mammalia` | 1 | 1 | 3 | 2 | 1 |
-| unit-6 | `u6-c04-avian-parabronchial-lungs` | 1 | 2 | 3 | 2 | 1 |
-| unit-6 | `u6-c05-accessory-fish-swim-bladder` | 1 | 2 | 1 | 2 | 0 |
-| unit-6 | `u6-c06-respiratory-surface-mechanics` | 5 | 6 | 3 | 2 | 1 |
-| unit-6 | `u6-c07-chondrichthyes-vs-teleost-gills` | 5 | 2 | 3 | 2 | 1 |
-| unit-6 | `u6-c08-mammalian-alveoli-diaphragm` | 1 | 1 | 3 | 2 | 1 |
+| unit-6 | `u6-c01-cutaneous-respiration` | 1 | 1 | 7 | 4 | 2 |
+| unit-6 | `u6-c02-branchial-countercurrent` | 2 | 2 | 7 | 4 | 2 |
+| unit-6 | `u6-c03-pulmonary-amphibia-reptilia-mammalia` | 2 | 2 | 7 | 4 | 2 |
+| unit-6 | `u6-c04-avian-parabronchial-lungs` | 2 | 2 | 7 | 4 | 2 |
+| unit-6 | `u6-c05-accessory-fish-swim-bladder` | 2 | 3 | 1 | 2 | 1 |
+| unit-6 | `u6-c06-respiratory-surface-mechanics` | 1 | 1 | 7 | 4 | 2 |
+| unit-6 | `u6-c07-chondrichthyes-vs-teleost-gills` | 2 | 2 | 7 | 4 | 2 |
+| unit-6 | `u6-c08-mammalian-alveoli-diaphragm` | 1 | 2 | 7 | 4 | 2 |
+| unit-6 | `u6-c09-blood-gas-transport` | 1 | 1 | 7 | 4 | 2 |
 | unit-7 | `u7-c01-heart-evolution` | 1 | 1 | 2 | 2 | 1 |
 | unit-7 | `u7-c02-aortic-arches-evolution` | 1 | 1 | 2 | 2 | 1 |
 | unit-7 | `u7-c03-portal-systems` | 5 | 1 | 2 | 2 | 1 |

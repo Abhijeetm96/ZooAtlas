@@ -1,8 +1,8 @@
 # ZooAtlas V14 — Automated Image Resolver Test Report
 
-Executed `resolveConceptResources()` across all **94** normalized concepts.
+Executed `resolveConceptResources()` across all **95** normalized concepts.
 
-- **Resolver passes:** 94 / 94
+- **Resolver passes:** 95 / 95
 - **Cross-unit legacy diagrams resolved via GLOBAL_DIAGRAMS_BY_ID:** 3 concepts
 - **Unresolved diagram references:** 0
 
@@ -79,14 +79,15 @@ Executed `resolveConceptResources()` across all **94** normalized concepts.
 | unit-5 | `u5-c05-comparative-dentition` | diag-mammal-dentition, diag-tooth-attach, diag-tooth-ls | diag-mammal-dentition, diag-tooth-attach, diag-tooth-ls | — | PASS |
 | unit-5 | `u5-c06-gut-wall-embryology-absorption` | diag-intestinal-villi, diag-spiral-valve | diag-intestinal-villi, diag-spiral-valve | — | PASS |
 | unit-5 | `u5-c07-pancreas-zymogens-hormones` | — | — | — | PASS |
-| unit-6 | `u6-c01-cutaneous-respiration` | — | — | — | PASS |
-| unit-6 | `u6-c02-branchial-countercurrent` | diag-gill-types | diag-gill-types | — | PASS |
-| unit-6 | `u6-c03-pulmonary-amphibia-reptilia-mammalia` | diag-amphibian-lung | diag-amphibian-lung | — | PASS |
+| unit-6 | `u6-c01-cutaneous-respiration` | diag-fick-cutaneous, diag-amphibian-lung | diag-fick-cutaneous, diag-amphibian-lung | — | PASS |
+| unit-6 | `u6-c02-branchial-countercurrent` | diag-countercurrent-gill, diag-gill-types | diag-countercurrent-gill, diag-gill-types | — | PASS |
+| unit-6 | `u6-c03-pulmonary-amphibia-reptilia-mammalia` | diag-buccal-pump-faveolar, diag-amphibian-lung | diag-buccal-pump-faveolar, diag-amphibian-lung | — | PASS |
 | unit-6 | `u6-c04-avian-parabronchial-lungs` | diag-avian-airsacs | diag-avian-airsacs | — | PASS |
-| unit-6 | `u6-c05-accessory-fish-swim-bladder` | diag-fish-accessory | diag-fish-accessory | — | PASS |
-| unit-6 | `u6-c06-respiratory-surface-mechanics` | — | — | — | PASS |
-| unit-6 | `u6-c07-chondrichthyes-vs-teleost-gills` | diag-gill-types | diag-gill-types | — | PASS |
+| unit-6 | `u6-c05-accessory-fish-swim-bladder` | diag-fish-accessory, diag-swimbladder-lung-buds | diag-fish-accessory, diag-swimbladder-lung-buds | — | PASS |
+| unit-6 | `u6-c06-respiratory-surface-mechanics` | diag-fick-cutaneous | diag-fick-cutaneous | — | PASS |
+| unit-6 | `u6-c07-chondrichthyes-vs-teleost-gills` | diag-gill-types, diag-swimbladder-lung-buds | diag-gill-types, diag-swimbladder-lung-buds | — | PASS |
 | unit-6 | `u6-c08-mammalian-alveoli-diaphragm` | diag-mammalian-alveoli | diag-mammalian-alveoli | — | PASS |
+| unit-6 | `u6-c09-blood-gas-transport` | diag-bohr-haldane | diag-bohr-haldane | — | PASS |
 | unit-7 | `u7-c01-heart-evolution` | diag-heart-evol | diag-heart-evol | — | PASS |
 | unit-7 | `u7-c02-aortic-arches-evolution` | — | — | — | PASS |
 | unit-7 | `u7-c03-portal-systems` | diag-hepatic-portal-vein | diag-hepatic-portal-vein | — | PASS |

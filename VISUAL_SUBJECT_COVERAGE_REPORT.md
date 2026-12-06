@@ -1,10 +1,10 @@
 # ZooAtlas V14 — Visual Subject Coverage Report
 
-Tracked **103** independent anatomical visual requirements across **94** concepts.
+Tracked **107** independent anatomical visual requirements across **95** concepts.
 
 - **Curated plate assigned:** 59
-- **Legacy schematic only:** 26
-- **Pending dedicated open-licensed figure:** 18
+- **Legacy schematic only:** 33
+- **Pending dedicated open-licensed figure:** 15
 
 ## Independent Anatomical Subjects Pending Open-Licensed Plates
 
@@ -21,9 +21,6 @@ Tracked **103** independent anatomical visual requirements across **94** concept
 | `req-u4-c08-girdles-limbs-tetrapod-plan-2` | `u4-c08-girdles-limbs-tetrapod-plan` | Pectoral/pelvic girdles & tetrapod limb homology (stylopod, zeugopod, autopod) | Tetrapoda | partial-supporting-only |
 | `req-u5-c04-digestive-glands-2` | `u5-c04-digestive-glands` | Salivary glands & biliary variations across vertebrates | Vertebrata | missing-dedicated-figure |
 | `req-u5-c07-pancreas-zymogens-hormones-1` | `u5-c07-pancreas-zymogens-hormones` | Pancreatic exocrine acini, endocrine islets & enteropeptidase zymogen activation | Vertebrata | missing-dedicated-figure |
-| `req-u6-c01-cutaneous-respiration-1` | `u6-c01-cutaneous-respiration` | Amphibian vascularized skin diffusion pathway | Lissamphibia | missing-dedicated-figure |
-| `req-u6-c03-pulmonary-amphibia-reptilia-mammalia-2` | `u6-c03-pulmonary-amphibia-reptilia-mammalia` | Reptilian faveolar/septate lungs | Reptilia | missing-dedicated-figure |
-| `req-u6-c06-respiratory-surface-mechanics-1` | `u6-c06-respiratory-surface-mechanics` | Fick’s Law diffusion barrier schematic | Vertebrata | missing-dedicated-figure |
 | `req-u7-c02-aortic-arches-evolution-1` | `u7-c02-aortic-arches-evolution` | Comparative aortic arches I–VI across Pisces, Amphibia, Reptilia, Aves & Mammalia | Vertebrata | missing-dedicated-figure |
 | `req-u7-c08-nephron-osmoregulation-excretion-1` | `u7-c08-nephron-osmoregulation-excretion` | Vertebrate nephron & Loop of Henle water conservation | Vertebrata | partial-supporting-only |
 | `req-u8-c02-cranial-nerves-1` | `u8-c02-cranial-nerves` | Cranial nerves I–X (anamniotes) vs. I–XII (amniotes) & Nerve 0 | Vertebrata | missing-dedicated-figure |
