@@ -1,12 +1,33 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, FlaskConical, Search } from 'lucide-react';
 import { PHASE_ONE_MODELS, filterInteractiveModels } from '../../data/interactiveModels';
+import scientificIllustrations from '../../data/scientificIllustrations.json' with { type: 'json' };
 import { InteractiveModelViewer } from '../Interactive/InteractiveModelViewer';
+import { InteractiveDiagram } from '../Interactive/InteractiveDiagram';
 import { InteractiveSimulation } from '../Interactive/InteractiveSimulation';
 import { AorticArchesExplorer } from '../Interactive/AorticArchesExplorer';
 import { BrainComparisonViewer } from '../Interactive/BrainComparisonViewer';
 import { DentalFormulaExplorer } from '../Interactive/DentalFormulaExplorer';
 import { ClassificationExplorer } from '../Explore/ClassificationExplorer';
+
+function ModelFigure({ model, units }) {
+  const diagramId = model.illustrationId || model.diagramId;
+  if (!diagramId) return null;
+
+  const diagram =
+    scientificIllustrations.find((item) => item.id === diagramId) ||
+    units.flatMap((unit) => unit.diagrams || []).find((item) => item.id === diagramId);
+
+  if (!diagram) {
+    return (
+      <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        The referenced figure is missing from the illustration and lesson data.
+      </div>
+    );
+  }
+
+  return <InteractiveDiagram diagrams={[diagram]} />;
+}
 
 function NativeModel({ model, units }) {
   if (model.native.type === 'simulation') {
@@ -93,11 +114,9 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
             <p className="mt-3 text-xs leading-relaxed text-[var(--za-muted)]">{activeModel.note}</p>
           )}
         </article>
-        {activeModel.native ? (
-          <NativeModel model={activeModel} units={units} />
-        ) : (
-          <InteractiveModelViewer model={activeModel} />
-        )}
+        <ModelFigure model={activeModel} units={units} />
+        {activeModel.native && <NativeModel model={activeModel} units={units} />}
+        {activeModel.mode && <InteractiveModelViewer model={activeModel} />}
       </div>
     );
   }
@@ -112,7 +131,7 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
           Interactive Model Library
         </h2>
         <p className="max-w-3xl text-sm text-[var(--za-muted)]">
-          Phase 1 brings together 20 interactive models across all eight syllabus units. Anatomical drawings are conceptual schematics, not verified 3D plates; 3D assets are deferred until appropriately licensed models are available.
+          Phase 1 brings together 20 interactive models across all eight syllabus units. Source-backed figures are distinguished from conceptual process models and lesson diagrams; 3D assets are deferred until appropriately licensed models are available.
         </p>
       </header>
 
@@ -163,6 +182,18 @@ export function InteractiveModelLibrary({ units, onSelectTopic }) {
                   <span>Unit {model.unit}</span>
                   <span aria-hidden="true">·</span>
                   <span>{model.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {model.illustrationId
+                      ? 'Source-backed figure'
+                      : model.diagramId
+                        ? 'Interactive lesson diagram'
+                        : model.native?.type === 'simulation'
+                          ? 'Interactive simulation'
+                          : model.native?.type === 'explorer'
+                            ? 'Interactive explorer'
+                            : 'Conceptual model'}
+                  </span>
                 </div>
                 <h3 className="font-heading text-sm font-bold text-[var(--za-text)]">{model.title}</h3>
                 <p className="text-xs leading-relaxed text-[var(--za-muted)]">{model.summary}</p>
