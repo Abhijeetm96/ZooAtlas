@@ -13,15 +13,21 @@ import {
 import { FormattedText } from '../common/FormattedText';
 import { ALL_CONCEPTS } from '../../data/concepts/index';
 
-const EXPANDED_STORAGE_KEY = 'zoo_atlas_expanded_tree_v1';
+const EXPANDED_STORAGE_KEY = 'zoo_atlas_expanded_tree_v2';
 
-function loadExpanded() {
+function loadExpanded(units) {
   try {
     const raw = localStorage.getItem(EXPANDED_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  const all = {};
+  for (const u of units || []) {
+    all[u.id] = true;
+    for (const t of u.topics || []) {
+      all[t.id] = true;
+    }
   }
+  return all;
 }
 
 export function ChapterSidebar({
@@ -41,14 +47,7 @@ export function ChapterSidebar({
   onToggleDesktopCollapse,
 }) {
   const [treeQuery, setTreeQuery] = useState('');
-  const [expanded, setExpanded] = useState(() => {
-    const saved = loadExpanded();
-    if (Object.keys(saved).length > 0) return saved;
-    const init = {};
-    if (activeUnit?.id) init[activeUnit.id] = true;
-    if (activeTopicId) init[activeTopicId] = true;
-    return init;
-  });
+  const [expanded, setExpanded] = useState(() => loadExpanded(units));
 
   // Automatically expand active unit & topic when navigating
   useEffect(() => {
