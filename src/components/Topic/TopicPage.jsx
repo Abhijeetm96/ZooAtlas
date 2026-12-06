@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import {
   BookOpen,
   Clock,
@@ -26,18 +26,29 @@ import { getConceptsForTopic } from '../../data/concepts/index';
 import { SCIENTIFIC_REFERENCES } from '../../data/references';
 import { GLOSSARY_ENTRIES } from '../../data/glossary';
 import { InteractiveDiagram } from '../Interactive/InteractiveDiagram';
-import { InteractiveSimulation } from '../Interactive/InteractiveSimulation';
 import { StepWalkthrough } from '../Interactive/StepWalkthrough';
 import { MindMapViewer } from '../Interactive/MindMapViewer';
 import { ComparativeTable } from '../Interactive/ComparativeTable';
 import { MnemonicCard } from '../Interactive/MnemonicCard';
 import { FlashcardDeck } from '../Interactive/FlashcardDeck';
 import { ExamQuizPanel } from '../Interactive/ExamQuizPanel';
-import { SnakeIdentificationKey } from '../Interactive/SnakeIdentificationKey';
-import { DentalFormulaExplorer } from '../Interactive/DentalFormulaExplorer';
-import { AorticArchesExplorer } from '../Interactive/AorticArchesExplorer';
-import { BrainComparisonViewer } from '../Interactive/BrainComparisonViewer';
 import { AcademicContentRenderer } from './AcademicContentRenderer';
+
+const InteractiveSimulation = lazy(() =>
+  import('../Interactive/InteractiveSimulation').then((m) => ({ default: m.InteractiveSimulation }))
+);
+const SnakeIdentificationKey = lazy(() =>
+  import('../Interactive/SnakeIdentificationKey').then((m) => ({ default: m.SnakeIdentificationKey }))
+);
+const DentalFormulaExplorer = lazy(() =>
+  import('../Interactive/DentalFormulaExplorer').then((m) => ({ default: m.DentalFormulaExplorer }))
+);
+const AorticArchesExplorer = lazy(() =>
+  import('../Interactive/AorticArchesExplorer').then((m) => ({ default: m.AorticArchesExplorer }))
+);
+const BrainComparisonViewer = lazy(() =>
+  import('../Interactive/BrainComparisonViewer').then((m) => ({ default: m.BrainComparisonViewer }))
+);
 
 function computeReadingMinutes(sections, concept) {
   let words = 0;
@@ -557,10 +568,12 @@ export function TopicPage({
               onView={onOpenDiagram}
             />
           )}
-          {snakeKey && <SnakeIdentificationKey />}
-          {dentalExplorer && <DentalFormulaExplorer />}
-          {aorticExplorer && <AorticArchesExplorer />}
-          {brainViewer && <BrainComparisonViewer />}
+          <Suspense fallback={null}>
+            {snakeKey && <SnakeIdentificationKey />}
+            {dentalExplorer && <DentalFormulaExplorer />}
+            {aorticExplorer && <AorticArchesExplorer />}
+            {brainViewer && <BrainComparisonViewer />}
+          </Suspense>
           {mindMaps.length > 0 && <MindMapViewer mindMaps={mindMaps} />}
         </section>
       )}
@@ -608,7 +621,11 @@ export function TopicPage({
       {/* ── SECTION 7: PHYSIOLOGICAL MECHANISMS (INLINE SIMULATIONS & WALKTHROUGHS) ── */}
       {(sims.length > 0 || walkthroughs.length > 0) && (
         <section className="space-y-6 pt-6 border-t border-[var(--za-border)]">
-          {sims.length > 0 && <InteractiveSimulation simulations={sims} />}
+          {sims.length > 0 && (
+            <Suspense fallback={null}>
+              <InteractiveSimulation simulations={sims} />
+            </Suspense>
+          )}
           {walkthroughs.map((wt) => (
             <StepWalkthrough key={wt.id} walkthrough={wt} />
           ))}

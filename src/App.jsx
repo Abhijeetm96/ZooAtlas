@@ -1,19 +1,42 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { UNITS } from './data';
 import { UNIT_EXTRAS } from './data/quizAndSpecs';
 import { resolveConceptResources } from './data/conceptMap';
 import { ALL_CONCEPTS, CONCEPTS_BY_ID } from './data/concepts/index';
 import { TopNav } from './components/Layout/TopNav';
 import { ChapterSidebar } from './components/Layout/ChapterSidebar';
-import { CommandSearch } from './components/Layout/CommandSearch';
 import { Dashboard } from './components/Dashboard/Dashboard';
-import { SyllabusPage } from './components/Dashboard/SyllabusPage';
-import { UnitOverviewPage } from './components/Unit/UnitOverviewPage';
-import { TopicPage } from './components/Topic/TopicPage';
-import { ExploreWorkspace } from './components/Workspaces/ExploreWorkspace';
-import { RevisionCentre } from './components/Workspaces/RevisionCentre';
-import { ExamCentre } from './components/Workspaces/ExamCentre';
 import { PointerAccordion } from './components/Interactive/PointerAccordion';
+
+const CommandSearch = lazy(() =>
+  import('./components/Layout/CommandSearch').then((m) => ({ default: m.CommandSearch }))
+);
+const SyllabusPage = lazy(() =>
+  import('./components/Dashboard/SyllabusPage').then((m) => ({ default: m.SyllabusPage }))
+);
+const UnitOverviewPage = lazy(() =>
+  import('./components/Unit/UnitOverviewPage').then((m) => ({ default: m.UnitOverviewPage }))
+);
+const TopicPage = lazy(() =>
+  import('./components/Topic/TopicPage').then((m) => ({ default: m.TopicPage }))
+);
+const ExploreWorkspace = lazy(() =>
+  import('./components/Workspaces/ExploreWorkspace').then((m) => ({ default: m.ExploreWorkspace }))
+);
+const RevisionCentre = lazy(() =>
+  import('./components/Workspaces/RevisionCentre').then((m) => ({ default: m.RevisionCentre }))
+);
+const ExamCentre = lazy(() =>
+  import('./components/Workspaces/ExamCentre').then((m) => ({ default: m.ExamCentre }))
+);
+
+function RouteFallback() {
+  return (
+    <div className="py-12 flex items-center justify-center text-sm text-[var(--za-muted)]">
+      Loading module…
+    </div>
+  );
+}
 
 const STORAGE_REVISED_KEY = 'zoo_b050502t_revised_topics_v1';
 const STORAGE_DARK_KEY = 'zoo_b050502t_dark_mode_v1';
@@ -101,6 +124,17 @@ export function App() {
   const [savedDiagrams, setSavedDiagrams] = useState(() => loadJson(STORAGE_SAVED_DIAG_KEY, {}));
   const [recentDiagrams, setRecentDiagrams] = useState(() => loadJson(STORAGE_RECENT_DIAG_KEY, []));
   const [textSize, setTextSize] = useState(() => loadJson('zoo_atlas_text_size_v1', 'md'));
+
+  useEffect(() => {
+    const onGlobalKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKeyDown);
+    return () => window.removeEventListener('keydown', onGlobalKeyDown);
+  }, []);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -410,6 +444,7 @@ export function App() {
         )}
 
         <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-7">
+          <Suspense fallback={<RouteFallback />}>
           {inChapterContext && !focusMode && sidebarCollapsed && (
             <button
               type="button"
@@ -625,17 +660,22 @@ export function App() {
               onSelectTopic={(uId, tId) => navigateUnit(uId, tId)}
             />
           )}
+          </Suspense>
         </main>
       </div>
 
-      <CommandSearch
-        units={UNITS}
-        unitExtras={UNIT_EXTRAS}
-        isOpen={searchOpen}
-        onOpen={() => setSearchOpen(true)}
-        onClose={() => setSearchOpen(false)}
-        onSelectResult={handleSearchSelect}
-      />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <CommandSearch
+            units={UNITS}
+            unitExtras={UNIT_EXTRAS}
+            isOpen={searchOpen}
+            onOpen={() => setSearchOpen(true)}
+            onClose={() => setSearchOpen(false)}
+            onSelectResult={handleSearchSelect}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

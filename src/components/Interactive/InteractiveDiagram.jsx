@@ -411,6 +411,8 @@ export function InteractiveDiagram({
           <img
             src={diagram.imageUrl}
             alt={diagram.title}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             style={{
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
